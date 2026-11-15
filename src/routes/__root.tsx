@@ -6,6 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
@@ -47,7 +48,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
 
@@ -80,16 +81,17 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   // The defaults every page starts from; a page's own head (src/lib/seo.ts) overrides the title, the
-  // descriptions and the address by name. An address no route answers is the 404, kept out of search.
+  // descriptions and the address by name. An address no route answers is the 404, kept out of search
+  // (the router marks the match that shows it _notFound).
   head: ({ match }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#ffffff" },
       { name: "color-scheme", content: "light" },
-      { title: match.globalNotFound ? NOT_FOUND_TITLE : DEFAULT_TITLE },
+      { title: match._notFound ? NOT_FOUND_TITLE : DEFAULT_TITLE },
       { name: "description", content: DEFAULT_DESCRIPTION },
-      { name: "robots", content: match.globalNotFound ? ROBOTS_NOINDEX : ROBOTS_INDEX },
+      { name: "robots", content: match._notFound ? ROBOTS_NOINDEX : ROBOTS_INDEX },
       { name: "application-name", content: SITE_NAME },
       { name: "apple-mobile-web-app-title", content: SITE_NAME },
       { property: "og:site_name", content: SITE_NAME },
@@ -191,13 +193,18 @@ function RootComponent() {
       if (to.origin !== here.origin || to.hash || to.search !== here.search) return;
       if (path(to.pathname) !== path(here.pathname)) return;
       e.preventDefault();
+      // The click goes no further: the router's own Link would navigate to the address it is already
+      // on, and the router then puts the window back where it was scrolled. What the Link's handlers
+      // would do besides (close the phone menu) the fresh page does anyway.
+      e.stopPropagation();
       // The fresh page tells the router it was drawn, and the router puts back where the old one was
       // scrolled to - so the jump to the top comes once it is in place
       flushSync(() => setVisit((v) => v + 1));
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     };
-    document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
+    // On the window, before the click travels down to the link, so it is seen ahead of React's handlers
+    window.addEventListener("click", onClick, true);
+    return () => window.removeEventListener("click", onClick, true);
   }, []);
 
   return (
