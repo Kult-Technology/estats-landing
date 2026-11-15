@@ -1,445 +1,367 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import type { ReactNode } from "react";
 
-import { CompanyAddress, LegalDocument, type LegalSection } from "../components/legal-document";
+import { CompanyAddress } from "../components/company-address";
+import { SiteFooter } from "../components/site-footer";
+import { SiteNav } from "../components/site-nav";
 import { COMPANY } from "../lib/company";
-import { SITE_URL } from "../lib/seo";
-
-const TITLE = "Polityka prywatności";
-const DESCRIPTION =
-  "Jak Kult Technology sp. z o.o. przetwarza dane osobowe w Estats: w aplikacji, na stronie estats.pl i w Centrum opinii.";
-
-const email = (
-  <a href={`mailto:${COMPANY.email}`} className="whitespace-nowrap">
-    {COMPANY.email}
-  </a>
-);
-
-type PurposeProps = {
-  title: string;
-  rows: [term: string, value: ReactNode][];
-};
-
-function Purpose({ title, rows }: PurposeProps) {
-  return (
-    <div className="legal-card">
-      <h3>{title}</h3>
-      <dl>
-        {rows.map(([term, value]) => (
-          <div key={term}>
-            <dt>{term}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  );
-}
-
-const sections: LegalSection[] = [
-  {
-    id: "administrator",
-    title: "1. Administrator danych",
-    body: (
-      <>
-        <p>
-          Administratorem Twoich danych osobowych jest {COMPANY.legalName} z siedzibą w Białymstoku,{" "}
-          <CompanyAddress />, wpisana do rejestru przedsiębiorców KRS pod numerem {COMPANY.krs}, NIP{" "}
-          {COMPANY.nip} („my").
-        </p>
-        <p>
-          W sprawach dotyczących danych osobowych napisz na {email} albo na adres siedziby. Nie
-          wyznaczyliśmy inspektora ochrony danych.
-        </p>
-      </>
-    ),
-  },
-  {
-    id: "zakres",
-    title: "2. Czego dotyczy polityka",
-    body: (
-      <>
-        <p>Polityka opisuje, jak przetwarzamy dane osobowe osób, które:</p>
-        <ul>
-          <li>odwiedzają stronę estats.pl lub zapisują się na Listę oczekujących;</li>
-          <li>korzystają z aplikacji Estats (app.estats.pl) albo otrzymały Zaproszenie;</li>
-          <li>korzystają z Centrum opinii (feedback.estats.pl);</li>
-          <li>kontaktują się z nami.</li>
-        </ul>
-        <p>
-          Pojęcia pisane wielką literą mają znaczenie nadane im w{" "}
-          <Link to="/regulamin">Regulaminie</Link>.
-        </p>
-      </>
-    ),
-  },
-  {
-    id: "dane-w-przestrzeniach",
-    title: "3. Dane w Przestrzeniach",
-    body: (
-      <>
-        <p>
-          Dane, które Użytkownicy wprowadzają do Przestrzeni - na przykład dane klientów kupujących
-          mieszkania, inwestorów i wykonawców, dokumenty i zdjęcia - należą do Klienta, który
-          prowadzi Przestrzeń. Ich administratorem jest Klient, a my przetwarzamy je w jego imieniu,
-          na podstawie umowy powierzenia zawartej w{" "}
-          <Link to="/regulamin" hash="powierzenie-danych">
-            § 15 Regulaminu
-          </Link>
-          .
-        </p>
-        <p>
-          Jeśli Twoje dane znalazły się w czyjejś Przestrzeni, z prośbą o informację, sprostowanie
-          lub usunięcie zwróć się do tego Klienta. Jeżeli napiszesz do nas, przekażemy Twoją prośbę
-          Klientowi.
-        </p>
-        <p>
-          Z danych w Przestrzeniach korzystamy wyłącznie po to, by świadczyć usługę. Nie sprzedajemy
-          ich, nie wykorzystujemy do reklamy ani do trenowania modeli sztucznej inteligencji.
-        </p>
-      </>
-    ),
-  },
-  {
-    id: "cele",
-    title: "4. Cele, podstawy prawne i okres przetwarzania",
-    body: (
-      <>
-        <div className="legal-cards">
-          <Purpose
-            title="Lista oczekujących"
-            rows={[
-              ["Dane", "adres e-mail"],
-              ["Cel", "informacja o starcie Estats i wczesnym dostępie, wiadomość powitalna"],
-              ["Podstawa prawna", "Twoja zgoda (art. 6 ust. 1 lit. a RODO)"],
-              [
-                "Jak długo",
-                "do wycofania zgody - linkiem w wiadomości albo e-mailem do nas - lub do zakończenia zapisów. Po wypisaniu zachowujemy sam adres na liście osób, do których nie piszemy, aby uszanować Twoją rezygnację (art. 6 ust. 1 lit. f RODO).",
-              ],
-            ]}
-          />
-          <Purpose
-            title="Konto w Estats"
-            rows={[
-              [
-                "Dane",
-                "adres e-mail, imię i nazwisko, hasło (wyłącznie w postaci skrótu), a jeśli je podasz - numer telefonu i zdjęcie profilowe; ustawienia Konta; Przestrzenie i Role, które masz",
-              ],
-              [
-                "Cel",
-                "prowadzenie Konta, logowanie, świadczenie usług i wiadomości o usłudze, np. reset hasła i zmiany Regulaminu",
-              ],
-              ["Podstawa prawna", "wykonanie umowy (art. 6 ust. 1 lit. b RODO)"],
-              [
-                "Jak długo",
-                "do usunięcia Konta, a potem tylko w zakresie potrzebnym do ustalenia, dochodzenia lub obrony roszczeń - do ich przedawnienia (art. 6 ust. 1 lit. f RODO)",
-              ],
-            ]}
-          />
-          <Purpose
-            title="Zaproszenia"
-            rows={[
-              [
-                "Dane",
-                "adres e-mail osoby zapraszanej, Rola i miejsce, do którego prowadzi Zaproszenie, imię i nazwisko osoby zapraszającej",
-              ],
-              ["Skąd je mamy", "od osoby, która Cię zaprasza"],
-              ["Cel", "wysłanie Zaproszenia i założenie Konta"],
-              [
-                "Podstawa prawna",
-                "przetwarzamy je w imieniu Klienta, który wysyła Zaproszenie (punkt 3); po jego przyjęciu - wykonanie umowy (art. 6 ust. 1 lit. b RODO)",
-              ],
-              [
-                "Jak długo",
-                "link działa 7 dni; Zaproszenie pozostaje na liście zaproszeń Przestrzeni do czasu jego przyjęcia albo usunięcia",
-              ],
-            ]}
-          />
-          <Purpose
-            title="Bezpieczeństwo i działanie usług"
-            rows={[
-              [
-                "Dane",
-                "adres IP, informacje o przeglądarce, data, godzina i adres żądania (logi serwera), nieudane próby logowania na dany adres e-mail, raporty błędów Aplikacji",
-              ],
-              [
-                "Cel",
-                "ochrona przed nadużyciami i atakami, m.in. czasowa blokada logowania po kilku nieudanych próbach, wykrywanie i usuwanie błędów",
-              ],
-              [
-                "Podstawa prawna",
-                "nasz prawnie uzasadniony interes - bezpieczeństwo i poprawne działanie Estats (art. 6 ust. 1 lit. f RODO)",
-              ],
-              [
-                "Jak długo",
-                "logi serwera i raporty błędów - do 90 dni; zapis nieudanych logowań - do udanego logowania, nie dłużej niż 30 dni",
-              ],
-            ]}
-          />
-          <Purpose
-            title="Kontakt i reklamacje"
-            rows={[
-              ["Dane", "adres e-mail, imię i nazwisko i inne dane, które podasz w wiadomości"],
-              ["Cel", "odpowiedź na wiadomość, rozpatrzenie reklamacji lub zgłoszenia"],
-              [
-                "Podstawa prawna",
-                "prawnie uzasadniony interes - prowadzenie korespondencji (art. 6 ust. 1 lit. f RODO), a przy reklamacjach także obowiązek prawny (art. 6 ust. 1 lit. c RODO)",
-              ],
-              [
-                "Jak długo",
-                "do zakończenia sprawy, a następnie do przedawnienia ewentualnych roszczeń",
-              ],
-            ]}
-          />
-          <Purpose
-            title="Centrum opinii"
-            rows={[
-              [
-                "Dane",
-                "identyfikator Konta, adres e-mail, imię i nazwisko oraz zdjęcie profilowe przekazywane przy logowaniu przez Estats; Twoje wpisy, komentarze i głosy",
-              ],
-              ["Cel", "zbieranie opinii i pomysłów, rozwój Estats"],
-              [
-                "Podstawa prawna",
-                "prawnie uzasadniony interes - rozwój produktu (art. 6 ust. 1 lit. f RODO)",
-              ],
-              [
-                "Jak długo",
-                "do usunięcia wpisów lub konta w Centrum opinii - na Twoje żądanie - albo do zamknięcia portalu. Wpisy są widoczne dla odwiedzających portal wraz z imieniem, nazwiskiem i zdjęciem autora.",
-              ],
-            ]}
-          />
-          <Purpose
-            title="Statystyki odwiedzin Strony"
-            rows={[
-              [
-                "Dane",
-                "adres odwiedzanej podstrony, strona odsyłająca, kraj, typ urządzenia, system operacyjny i przeglądarka - bez plików cookies i bez łączenia odwiedzin z Twoją tożsamością",
-              ],
-              ["Cel", "liczba odwiedzin i ulepszanie Strony"],
-              [
-                "Podstawa prawna",
-                "prawnie uzasadniony interes - analiza ruchu (art. 6 ust. 1 lit. f RODO)",
-              ],
-              ["Jak długo", "dane zagregowane, przechowywane przez dostawcę usługi statystyk"],
-            ]}
-          />
-        </div>
-        <p>
-          Dane przetwarzamy też wtedy, gdy wymaga tego prawo, np. na żądanie uprawnionych organów
-          (art. 6 ust. 1 lit. c RODO).
-        </p>
-      </>
-    ),
-  },
-  {
-    id: "zrodla",
-    title: "5. Skąd mamy dane i czy musisz je podać",
-    body: (
-      <>
-        <p>
-          Dane pochodzą przede wszystkim od Ciebie. Adres e-mail w Zaproszeniu podaje osoba
-          zapraszająca, a dane w Przestrzeniach - ich Użytkownicy (punkt 3).
-        </p>
-        <p>
-          Podanie danych jest dobrowolne, ale bez adresu e-mail nie można założyć Konta ani zapisać
-          się na Listę oczekujących.
-        </p>
-      </>
-    ),
-  },
-  // Providers are named by category alone. One that fits no category below is added before it
-  // is used, and the terms' § 15 announces it to customers 7 days ahead.
-  {
-    id: "odbiorcy",
-    title: "6. Odbiorcy danych",
-    body: (
-      <>
-        <p>
-          Aplikacja i jej baza danych działają na serwerach zlokalizowanych w Polsce. Korzystamy też
-          z dostawców, którzy przetwarzają dane w naszym imieniu i na nasze polecenie - są to
-          dostawcy usług:
-        </p>
-        <ul>
-          <li>przechowywania plików - dokumentów i zdjęć - na serwerach w Unii Europejskiej;</li>
-          <li>wysyłki wiadomości e-mail;</li>
-          <li>monitorowania błędów Aplikacji;</li>
-          <li>obsługi Centrum opinii;</li>
-          <li>hostingu Strony i statystyk odwiedzin;</li>
-          <li>przechowywania Listy oczekujących;</li>
-          <li>poczty elektronicznej.</li>
-        </ul>
-        <p>
-          Dane mogą otrzymać także podmioty świadczące nam usługi prawne i księgowe oraz organy
-          publiczne, gdy wymaga tego prawo.
-        </p>
-        <p>
-          Inni Użytkownicy Przestrzeni, do których należysz, mogą widzieć - zależnie od swojej Roli
-          - Twoje imię i nazwisko, adres e-mail i zdjęcie profilowe. Twój numer telefonu widzą
-          wyłącznie Flipperzy tych Przestrzeni.
-        </p>
-      </>
-    ),
-  },
-  {
-    id: "przekazywanie",
-    title: "7. Przekazywanie danych poza Europejski Obszar Gospodarczy",
-    body: (
-      <p>
-        Część dostawców ma siedzibę w USA. Przekazujemy im dane na podstawie decyzji Komisji
-        Europejskiej stwierdzającej odpowiedni stopień ochrony (EU-US Data Privacy Framework) -
-        wobec dostawców, którzy do niej przystąpili - a w pozostałych przypadkach na podstawie
-        standardowych klauzul umownych przyjętych przez Komisję Europejską. Kopię zabezpieczeń
-        możesz otrzymać, pisząc do nas.
-      </p>
-    ),
-  },
-  {
-    id: "uslugi-zewnetrzne",
-    title: "8. Usługi zewnętrzne wywoływane przez przeglądarkę",
-    body: (
-      <>
-        <p>Dwie funkcje korzystają z usług niezależnych dostawców:</p>
-        <ul>
-          <li>
-            <strong>Czcionki na Stronie</strong> są pobierane z serwerów zewnętrznego dostawcy,
-            któremu przeglądarka przekazuje wtedy adres IP i informacje o przeglądarce.
-          </li>
-          <li>
-            <strong>Podpowiedź kodu pocztowego w Aplikacji.</strong> Gdy wpisujesz adres
-            nieruchomości, przeglądarka wysyła nazwę miejscowości i ulicy do zewnętrznej usługi
-            wyszukiwania adresów, która otrzymuje przy tym także Twój adres IP. Innych danych z
-            Aplikacji nie przekazujemy.
-          </li>
-        </ul>
-      </>
-    ),
-  },
-  {
-    id: "cookies",
-    title: "9. Pliki cookies i pamięć przeglądarki",
-    body: (
-      <>
-        <ul>
-          <li>
-            Nie używamy plików cookies reklamowych ani śledzących. Statystyki odwiedzin Strony
-            działają bez plików cookies.
-          </li>
-          <li>
-            <strong>Plik cookie w domenie estats.pl</strong> (do 30 dni) informuje Stronę, że w tej
-            przeglądarce trwa sesja w Aplikacji - dzięki temu Strona od razu otwiera Aplikację. Nie
-            zawiera danych, które pozwalają Cię zidentyfikować.
-          </li>
-          <li>
-            <strong>Pamięć przeglądarki w Aplikacji</strong> przechowuje dane sesji, dzięki którym
-            nie musisz logować się ponownie (do 30 dni), ustawienia widoku, np. szerokość panelu
-            bocznego, oraz niedokończone szkice formularzy. Dane sesji usuwa wylogowanie, pozostałe
-            - wyczyszczenie danych przeglądarki.
-          </li>
-          <li>
-            <strong>Centrum opinii</strong> korzysta z plików cookies swojego dostawcy, potrzebnych
-            do logowania.
-          </li>
-        </ul>
-        <p>
-          Te mechanizmy są niezbędne do świadczenia usług, z których korzystasz, dlatego nie
-          wymagają zgody. Możesz je zablokować w ustawieniach przeglądarki, ale Aplikacja nie będzie
-          wtedy działać.
-        </p>
-      </>
-    ),
-  },
-  {
-    id: "prawa",
-    title: "10. Twoje prawa",
-    body: (
-      <>
-        <p>Masz prawo:</p>
-        <ul>
-          <li>dostępu do swoich danych i otrzymania ich kopii;</li>
-          <li>sprostowania danych;</li>
-          <li>usunięcia danych;</li>
-          <li>ograniczenia przetwarzania;</li>
-          <li>przenoszenia danych przetwarzanych na podstawie zgody lub umowy;</li>
-          <li>sprzeciwu wobec przetwarzania opartego na naszym prawnie uzasadnionym interesie;</li>
-          <li>
-            wycofania zgody w dowolnym momencie - bez wpływu na zgodność z prawem przetwarzania
-            przed jej wycofaniem.
-          </li>
-        </ul>
-        <p>Aby skorzystać z tych praw, napisz na {email}. Odpowiemy w ciągu miesiąca.</p>
-        <p>
-          Masz też prawo wnieść skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2,
-          00-193 Warszawa,{" "}
-          <a href="https://uodo.gov.pl" target="_blank" rel="noopener noreferrer">
-            uodo.gov.pl
-          </a>
-          ).
-        </p>
-      </>
-    ),
-  },
-  {
-    id: "decyzje",
-    title: "11. Zautomatyzowane decyzje",
-    body: (
-      <p>
-        Nie podejmujemy decyzji opartych wyłącznie na zautomatyzowanym przetwarzaniu, w tym
-        profilowaniu, które wywoływałyby wobec Ciebie skutki prawne lub w podobny sposób istotnie na
-        Ciebie wpływały.
-      </p>
-    ),
-  },
-  {
-    id: "bezpieczenstwo",
-    title: "12. Bezpieczeństwo",
-    body: (
-      <>
-        <p>Stosujemy środki techniczne i organizacyjne odpowiednie do ryzyka, w szczególności:</p>
-        <ul>
-          <li>szyfrowane połączenia;</li>
-          <li>hasła przechowywane wyłącznie w postaci skrótów;</li>
-          <li>
-            dostęp do danych w Przestrzeniach ograniczony Rolami i uprawnieniami nadanymi przez
-            Klienta;
-          </li>
-          <li>czasową blokadę logowania po kilku nieudanych próbach;</li>
-          <li>
-            usuwanie ze zdjęć metadanych, w tym informacji o miejscu ich wykonania - zachowujemy
-            jedynie datę wykonania zdjęcia;
-          </li>
-          <li>linki do plików ważne przez ograniczony czas.</li>
-        </ul>
-      </>
-    ),
-  },
-  {
-    id: "zmiany",
-    title: "13. Zmiany polityki",
-    body: (
-      <p>
-        Politykę aktualizujemy, gdy zmieniają się funkcje Estats, dostawcy lub przepisy. O istotnych
-        zmianach informujemy Użytkowników e-mailem lub w Aplikacji. Aktualna wersja jest zawsze
-        dostępna pod adresem estats.pl/prywatnosc.
-      </p>
-    ),
-  },
-];
+import { pageHead } from "../lib/seo";
+import pageCss from "../styles/pages/legal.css?url";
 
 export const Route = createFileRoute("/prywatnosc")({
-  head: () => ({
-    meta: [
-      { title: `${TITLE} - Estats` },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: `${TITLE} - Estats` },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:url", content: `${SITE_URL}/prywatnosc` },
-    ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/prywatnosc` }],
-  }),
+  head: () =>
+    pageHead({
+      path: "/prywatnosc",
+      title: "Estats | Polityka prywatności",
+      description:
+        "Jakie dane osobowe przetwarza Estats, w jakim celu i jak długo je przechowujemy, komu je powierzamy oraz jakie prawa Ci przysługują.",
+      crumb: "Polityka prywatności",
+      stylesheet: pageCss,
+    }),
   component: PrivacyPage,
 });
 
 function PrivacyPage() {
-  return <LegalDocument title={TITLE} sections={sections} />;
+  return (
+    <div className="es legal">
+      <SiteNav />
+      <main className="lgw">
+        <article className="lga">
+          <div className="lgb">
+            <h1 className="lgt">Polityka prywatności</h1>
+            <p className="lgm">Ostatnia aktualizacja: 12 listopada 2026 r.</p>
+          </div>
+          <div className="lgb">
+            <p>
+              W Estats Twoje dane służą jednemu: działaniu Twojej przestrzeni. Poniżej opisujemy,
+              jakie dane zbieramy, po co i jak długo je przechowujemy oraz jakie masz prawa.
+            </p>
+            <div className="lgs">
+              <span className="lgse">W skrócie</span>
+              <ul>
+                <li>
+                  Nie sprzedajemy danych, nie wyświetlamy reklam i nie trenujemy na Twoich danych
+                  modeli AI.
+                </li>
+                <li>
+                  Dane, które wprowadzasz do przestrzeni, należą do Ciebie. Przetwarzamy je
+                  wyłącznie w Twoim imieniu.
+                </li>
+                <li>
+                  Założyciele i twórcy Estats nie wykorzystują danych użytkowników do własnych
+                  celów.
+                </li>
+                <li>
+                  Aplikacja i baza danych działają na serwerach w Polsce, a pliki przechowujemy w
+                  Unii Europejskiej.
+                </li>
+                <li>Nie używamy reklamowych ani śledzących plików cookies.</li>
+                <li>Konto i wszystkie dane usuniesz w każdej chwili.</li>
+                <li>
+                  Na pytania odpowiadamy pod adresem{" "}
+                  <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <section className="lgb" id="s1">
+            <h2>1. Kto odpowiada za Twoje dane</h2>
+            <p>
+              Administratorem danych osobowych jest {COMPANY.legalName} z siedzibą w Białymstoku,{" "}
+              <CompanyAddress />, wpisana do rejestru przedsiębiorców KRS pod numerem {COMPANY.krs},
+              NIP {COMPANY.nip} (dalej: „my”).
+            </p>
+            <p>
+              W sprawach danych osobowych napisz na{" "}
+              <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a> albo na adres siedziby. Nie
+              wyznaczyliśmy inspektora ochrony danych.
+            </p>
+          </section>
+          <section className="lgb" id="s2">
+            <h2>2. Kogo dotyczy polityka</h2>
+            <ul>
+              <li>
+                <b>Odwiedzających estats.pl</b> i osób zapisanych na listę oczekujących.
+              </li>
+              <li>
+                <b>Użytkowników aplikacji</b> (app.estats.pl), także zaproszonych do cudzej
+                przestrzeni.
+              </li>
+              <li>
+                <b>Osób, które się z nami kontaktują.</b>
+              </li>
+            </ul>
+          </section>
+          <section className="lgb" id="s3">
+            <h2>3. Dane w Twojej przestrzeni</h2>
+            <p>
+              Dane, które Ty i Twój zespół wpisujecie do przestrzeni - flipy, koszty, dane
+              kupujących, inwestorów i wykonawców, dokumenty i zdjęcia - należą do osoby lub firmy,
+              która założyła przestrzeń. To ona jest ich administratorem. My przetwarzamy je w jej
+              imieniu, na podstawie umowy powierzenia zawartej w § 15 Regulaminu.
+            </p>
+            <p>
+              Jeśli Twoje dane znalazły się w czyjejś przestrzeni, z żądaniem zwróć się do
+              właściciela tej przestrzeni. Żądanie, które trafi do nas, przekażemy mu.
+            </p>
+            <p>
+              Założyciele i twórcy Estats nie wykorzystują danych użytkowników do własnych celów.
+              Twoje nieruchomości, ceny, koszty, kontakty i dokumenty przetwarzamy wyłącznie po to,
+              żeby aplikacja działała dla Ciebie. Nie analizujemy ich na własny użytek i nie używamy
+              ich we własnej działalności.
+            </p>
+            <p>
+              Tych danych nie sprzedajemy, nie używamy do reklam i nie trenujemy na nich modeli AI.
+            </p>
+          </section>
+          <section className="lgb" id="s4">
+            <h2>4. Jakie dane zbieramy, po co i jak długo</h2>
+            <ul>
+              <li>
+                <b>Lista oczekujących.</b> Adres e-mail, aby poinformować Cię o starcie i
+                wcześniejszym dostępie. Podstawa: Twoja zgoda. Przechowujemy go do wycofania zgody
+                albo zamknięcia listy. Po wypisaniu adres zostaje na liście wykluczeń, żebyśmy
+                więcej do Ciebie nie pisali.
+              </li>
+              <li>
+                <b>Konto.</b> Adres e-mail, imię i nazwisko, hasło w postaci skrótu
+                kryptograficznego, opcjonalnie numer telefonu i zdjęcie profilowe, a także
+                ustawienia konta i role. Podstawa: umowa. Przechowujemy je do usunięcia konta, a
+                potem tylko tyle, ile wymaga obrona przed roszczeniami.
+              </li>
+              <li>
+                <b>Zaproszenia.</b> Adres e-mail zaproszonej osoby, rola i imię zapraszającego.
+                Podstawa: przetwarzanie w imieniu klienta, a po przyjęciu zaproszenia umowa. Link
+                działa 7 dni. Zaproszenie pozostaje w przestrzeni do przyjęcia albo usunięcia.
+              </li>
+              <li>
+                <b>Bezpieczeństwo i działanie usługi.</b> Adres IP, dane przeglądarki, logi serwera,
+                nieudane próby logowania i raporty błędów. Podstawa: nasz prawnie uzasadniony
+                interes. Logi i raporty błędów przechowujemy do 90 dni, a zapisy nieudanych logowań
+                do udanego logowania, nie dłużej niż 30 dni.
+              </li>
+              <li>
+                <b>Kontakt i reklamacje.</b> Adres e-mail, imię i nazwisko oraz treść wiadomości.
+                Podstawa: prawnie uzasadniony interes, a przy reklamacjach obowiązek prawny.
+                Przechowujemy je do zamknięcia sprawy, a potem do przedawnienia roszczeń.
+              </li>
+              <li>
+                <b>Statystyki strony.</b> Odwiedzona podstrona, źródło wejścia, kraj, urządzenie,
+                system i przeglądarka - bez plików cookies i bez łączenia z Twoją tożsamością.
+                Podstawa: prawnie uzasadniony interes. Dostawca statystyk przechowuje je jako dane
+                zbiorcze.
+              </li>
+            </ul>
+            <p>
+              Dane możemy też przetwarzać, gdy wymaga tego prawo, na przykład na żądanie
+              uprawnionego organu.
+            </p>
+          </section>
+          <section className="lgb" id="s5">
+            <h2>5. Skąd mamy dane</h2>
+            <p>
+              Większość danych podajesz samodzielnie. Adres e-mail w zaproszeniu podaje osoba, która
+              Cię zaprasza, a dane w przestrzeni wpisują jej użytkownicy. Podanie danych jest
+              dobrowolne, ale bez adresu e-mail nie założysz konta ani nie zapiszesz się na listę
+              oczekujących.
+            </p>
+          </section>
+          <section className="lgb" id="s6">
+            <h2>6. Komu przekazujemy dane</h2>
+            <p>
+              Aplikacja i jej baza danych działają na serwerach w Polsce. Korzystamy z dostawców,
+              którzy przetwarzają dane w naszym imieniu:
+            </p>
+            <ul>
+              <li>przechowywanie plików (dokumentów i zdjęć) w Unii Europejskiej,</li>
+              <li>wysyłka wiadomości e-mail,</li>
+              <li>monitorowanie błędów,</li>
+              <li>hosting strony i statystyk,</li>
+              <li>obsługa listy oczekujących i poczty.</li>
+            </ul>
+            <p>
+              Dane mogą też otrzymać doradcy prawni i księgowi oraz organy publiczne, gdy wymaga
+              tego prawo.
+            </p>
+            <p>
+              Inni członkowie przestrzeni widzą Twoje imię i nazwisko, adres e-mail i zdjęcie w
+              zakresie, na jaki pozwala ich rola. Numer telefonu widzą tylko Flipperzy danej
+              przestrzeni.
+            </p>
+          </section>
+          <section className="lgb" id="s7">
+            <h2>7. Przekazywanie danych poza EOG</h2>
+            <p>
+              Część dostawców ma siedzibę w USA. Dane przekazujemy im na podstawie Ram ochrony
+              danych UE-USA (Data Privacy Framework), jeśli dostawca do nich przystąpił, a w
+              pozostałych przypadkach na podstawie standardowych klauzul umownych Komisji
+              Europejskiej. Kopię zabezpieczeń udostępnimy na prośbę.
+            </p>
+          </section>
+          <section className="lgb" id="s8">
+            <h2>8. Usługi zewnętrzne w przeglądarce</h2>
+            <ul>
+              <li>
+                <b>Czcionki</b> na stronie ładują się od zewnętrznego dostawcy, który otrzymuje Twój
+                adres IP i dane przeglądarki.
+              </li>
+              <li>
+                <b>Podpowiedź kodu pocztowego</b> w aplikacji wysyła wpisaną ulicę i miejscowość do
+                zewnętrznej wyszukiwarki adresów, która otrzymuje też Twój adres IP.
+              </li>
+            </ul>
+            <p>Żadnych innych danych z aplikacji nie udostępniamy w ten sposób.</p>
+          </section>
+          <section className="lgb" id="s9">
+            <h2>9. Pliki cookies i pamięć przeglądarki</h2>
+            <p>
+              Nie używamy reklamowych ani śledzących plików cookies, a statystyki działają bez nich.
+            </p>
+            <ul>
+              <li>
+                <b>Plik cookie na estats.pl</b> jest ważny do 30 dni i wskazuje tylko, że masz
+                aktywną sesję w aplikacji.
+              </li>
+              <li>
+                <b>Pamięć przeglądarki w aplikacji</b> przechowuje sesję do 30 dni, ustawienia
+                widoków i wersje robocze formularzy. Wylogowanie usuwa dane sesji.
+              </li>
+            </ul>
+            <p>
+              To pliki niezbędne do działania, dlatego nie prosimy o zgodę. Jeśli je zablokujesz,
+              aplikacja nie będzie działać.
+            </p>
+          </section>
+          <section className="lgb" id="s10">
+            <h2>10. Twoje prawa</h2>
+            <p>Masz prawo do:</p>
+            <ul>
+              <li>dostępu do danych i otrzymania ich kopii,</li>
+              <li>sprostowania danych,</li>
+              <li>usunięcia danych,</li>
+              <li>ograniczenia przetwarzania,</li>
+              <li>przeniesienia danych przetwarzanych na podstawie zgody albo umowy,</li>
+              <li>sprzeciwu wobec przetwarzania opartego na prawnie uzasadnionym interesie,</li>
+              <li>wycofania zgody w dowolnym momencie.</li>
+            </ul>
+            <p>
+              Napisz na <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>. Odpowiadamy w ciągu
+              72 godzin. Możesz też wnieść skargę do Prezesa Urzędu Ochrony Danych Osobowych, ul.
+              Stawki 2, 00-193 Warszawa.
+            </p>
+          </section>
+          <section className="lgb" id="s11">
+            <h2>11. Zautomatyzowane decyzje</h2>
+            <p>
+              Nie podejmujemy wobec Ciebie decyzji opartych wyłącznie na zautomatyzowanym
+              przetwarzaniu, w tym profilowaniu, które wywoływałyby skutki prawne albo podobnie
+              istotnie na Ciebie wpływały.
+            </p>
+          </section>
+          <section className="lgb" id="s12">
+            <h2>12. Bezpieczeństwo</h2>
+            <ul>
+              <li>Połączenia z Estats są szyfrowane.</li>
+              <li>Hasła przechowujemy wyłącznie w postaci skrótu kryptograficznego.</li>
+              <li>
+                Dostęp do danych przestrzeni zależy od roli i jest sprawdzany przy każdym żądaniu.
+              </li>
+              <li>Po serii nieudanych prób logowanie jest czasowo blokowane.</li>
+              <li>Możesz włączyć logowanie dwuetapowe i wylogować wszystkie sesje.</li>
+              <li>Ze zdjęć usuwamy dane o lokalizacji. Zostaje tylko data wykonania.</li>
+              <li>Linki do plików wygasają po określonym czasie.</li>
+            </ul>
+          </section>
+          <section className="lgb" id="s13">
+            <h2>13. Usuwanie danych</h2>
+            <ul>
+              <li>
+                <b>Kosz.</b> Usunięty flip, dokument lub koszt trafia do Kosza i przez 30 dni można
+                go przywrócić. Potem usuwamy go trwale, razem z plikami.
+              </li>
+              <li>
+                <b>Konto i przestrzeń.</b> Usuniesz je w każdej chwili w ustawieniach. Zamykamy je
+                od razu, a dane usuwamy trwale w ciągu 30 dni. Z kopii zapasowych dane znikają w
+                ciągu kolejnych 30 dni, chyba że prawo wymaga dłuższego przechowywania.
+              </li>
+            </ul>
+          </section>
+          <section className="lgb" id="s14">
+            <h2>14. Zmiany polityki</h2>
+            <p>
+              Politykę aktualizujemy, gdy zmieniają się funkcje, dostawcy albo przepisy. O istotnych
+              zmianach informujemy e-mailem albo w aplikacji. Aktualna wersja jest zawsze dostępna
+              pod adresem estats.pl/prywatnosc.
+            </p>
+          </section>
+          <section className="lgb" id="s15">
+            <h2>15. Kontakt</h2>
+            <p>
+              {COMPANY.name}, <CompanyAddress />. E-mail:{" "}
+              <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.
+            </p>
+          </section>
+        </article>
+        <aside className="lgx">
+          <nav className="lgxn" aria-label="Dokumenty i spis treści">
+            <Link className="lgtab" to="/regulamin">
+              Regulamin
+            </Link>
+            <Link className="lgtab on" to="/prywatnosc">
+              Polityka prywatności
+            </Link>
+            <Link className="lgtab" to="/bezpieczenstwo">
+              Bezpieczeństwo
+            </Link>
+            <span className="lgxe">Na tej stronie</span>
+            <a className="lgtoc" href="#s1">
+              1. Kto odpowiada za Twoje dane
+            </a>
+            <a className="lgtoc" href="#s2">
+              2. Kogo dotyczy polityka
+            </a>
+            <a className="lgtoc" href="#s3">
+              3. Dane w Twojej przestrzeni
+            </a>
+            <a className="lgtoc" href="#s4">
+              4. Jakie dane zbieramy, po co i jak długo
+            </a>
+            <a className="lgtoc" href="#s5">
+              5. Skąd mamy dane
+            </a>
+            <a className="lgtoc" href="#s6">
+              6. Komu przekazujemy dane
+            </a>
+            <a className="lgtoc" href="#s7">
+              7. Przekazywanie danych poza EOG
+            </a>
+            <a className="lgtoc" href="#s8">
+              8. Usługi zewnętrzne w przeglądarce
+            </a>
+            <a className="lgtoc" href="#s9">
+              9. Pliki cookies i pamięć przeglądarki
+            </a>
+            <a className="lgtoc" href="#s10">
+              10. Twoje prawa
+            </a>
+            <a className="lgtoc" href="#s11">
+              11. Zautomatyzowane decyzje
+            </a>
+            <a className="lgtoc" href="#s12">
+              12. Bezpieczeństwo
+            </a>
+            <a className="lgtoc" href="#s13">
+              13. Usuwanie danych
+            </a>
+            <a className="lgtoc" href="#s14">
+              14. Zmiany polityki
+            </a>
+            <a className="lgtoc" href="#s15">
+              15. Kontakt
+            </a>
+          </nav>
+        </aside>
+      </main>
+      <SiteFooter />
+    </div>
+  );
 }

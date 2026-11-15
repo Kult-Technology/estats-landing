@@ -14,7 +14,3 @@ export const COMPANY = {
   capital: "5\u00a0100,00\u00a0zł",
   email: "kontakt@kulttechnology.pl",
 } as const;
-
-// The day both documents took effect. A new version moves this date, and the changes clause
-// of the terms decides how far ahead users are told.
-export const LEGAL_EFFECTIVE_DATE = "22 czerwca 2026 r.";

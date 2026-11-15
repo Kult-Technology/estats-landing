@@ -10,7 +10,6 @@ import { SITE_URL } from "../seo";
 
 // Server-side waitlist handlers invoked from the client:
 //   await joinWaitlist({ data: { email: "ada@example.com" } })
-//   await getWaitlistCount()
 // The .handler bodies run server-only, so the Resend client, the Redis
 // credentials and the RESEND_API_KEY never reach the browser bundle.
 
@@ -18,32 +17,12 @@ const WAITLIST_RECIPIENT = "kontakt@kulttechnology.pl";
 const WAITLIST_SENDER = "noreply@estats.pl";
 const WAITLIST_WELCOME_SENDER = "Estats No Reply <noreply@estats.pl>";
 
-// Social-proof baseline added to the real sign-up count before it is shown.
-// Change this single number to adjust the displayed starting point.
-export const WAITLIST_BASE_COUNT = 8;
-
-// Reads the unique sign-up count from Redis and applies the base offset.
-// Returns the base count alone if Redis is unconfigured or unreachable, so the
-// page always renders with a sensible number instead of crashing.
-async function readDisplayCount(): Promise<number> {
-  const redis = getRedis();
-  if (!redis) return WAITLIST_BASE_COUNT;
-
-  try {
-    const count = await redis.scard(WAITLIST_SET_KEY);
-    return WAITLIST_BASE_COUNT + (count ?? 0);
-  } catch (error) {
-    console.error("Failed to read waitlist count from Redis:", error);
-    return WAITLIST_BASE_COUNT;
-  }
-}
-
 export const joinWaitlist = createServerFn({ method: "POST" })
   .inputValidator(z.object({ email: z.string().email() }))
   .handler(async ({ data }) => {
     const email = data.email.trim().toLowerCase();
 
-    // Persist the sign-up first (source of truth for the count). SADD returns 1
+    // Persist the sign-up first (the list of who is waiting). SADD returns 1
     // for a new address and 0 if it was already in the set, so we can both
     // dedupe and detect a returning visitor. Persistence failures are
     // non-fatal: we fall back to treating the sign-up as new.
@@ -109,17 +88,12 @@ export const joinWaitlist = createServerFn({ method: "POST" })
       }
     }
 
-    return { ok: true, alreadyJoined, count: await readDisplayCount() } as const;
+    return { ok: true, alreadyJoined } as const;
   });
-
-export const getWaitlistCount = createServerFn({ method: "GET" }).handler(async () => {
-  return { count: await readDisplayCount() };
-});
 
 // One-click unsubscribe, called from the /wypisz page loader. The HMAC token in
 // the link proves the request is for that exact address, so nobody can remove
-// someone else. Removes the address from the live set (so the count drops too)
-// and records it in a suppression set we never re-contact.
+// someone else. Removes the address from the live set and records it in a suppression set we never re-contact.
 export const unsubscribeFromWaitlist = createServerFn({ method: "POST" })
   .inputValidator(z.object({ email: z.string(), token: z.string() }))
   .handler(async ({ data }) => {

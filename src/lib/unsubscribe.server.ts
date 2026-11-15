@@ -12,7 +12,7 @@ function normalize(email: string): string {
   return email.trim().toLowerCase();
 }
 
-export function createUnsubscribeToken(email: string): string {
+function createUnsubscribeToken(email: string): string {
   return crypto.createHmac("sha256", SECRET).update(normalize(email)).digest("base64url");
 }
 

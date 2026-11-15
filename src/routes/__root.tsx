@@ -7,31 +7,42 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { Analytics } from "@vercel/analytics/react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
-import { OG_IMAGE, OG_IMAGE_ALT } from "../lib/seo";
+import { animateDetails } from "../lib/details-motion";
+import { prefersReducedMotion } from "../lib/ui";
+import {
+  OG_IMAGE,
+  OG_IMAGE_ALT,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_WIDTH,
+  ROBOTS_INDEX,
+  ROBOTS_NOINDEX,
+  SITE_NAME,
+} from "../lib/seo";
 
+const DEFAULT_TITLE = "Estats | Cały biznes nieruchomości w jednym miejscu";
+const DEFAULT_DESCRIPTION =
+  "Estats łączy flipy, finanse, zespół i inwestorów - od zakupu i remontu po sprzedaż i rozliczenie.";
+const NOT_FOUND_TITLE = "Estats | Nie znaleziono strony";
+
+// The 404 and error screens render inside the root shell, so they use only the global stylesheet
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Nie znaleziono strony</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Ta strona nie istnieje albo została przeniesiona.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
+    <div className="es">
+      <main className="w status-page">
+        <p className="eb">Błąd 404</p>
+        <h1 className="h2">Nie znaleziono strony</h1>
+        <p className="sub">Ta strona nie istnieje albo została przeniesiona.</p>
+        <div className="status-actions">
+          <Link className="btn btn-md" to="/">
             Wróć na stronę główną
           </Link>
         </div>
-      </div>
+      </main>
     </div>
   );
 }
@@ -39,78 +50,60 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          Strona nie załadowała się poprawnie
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
+    <div className="es">
+      <main className="w status-page">
+        <h1 className="h2">Strona nie załadowała się poprawnie</h1>
+        <p className="sub">
           Wystąpił błąd po naszej stronie. Spróbuj odświeżyć widok albo wrócić na stronę główną.
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+        <div className="status-actions">
           <button
+            type="button"
+            className="btn btn-md"
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             Spróbuj ponownie
           </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
+          <a className="btn btn-md btn-g" href="/">
             Strona główna
           </a>
         </div>
-      </div>
+      </main>
     </div>
   );
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
+  // The defaults every page starts from; a page's own head (src/lib/seo.ts) overrides the title, the
+  // descriptions and the address by name. An address no route answers is the 404, kept out of search.
+  head: ({ match }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "theme-color", content: "#000000" },
-      { name: "color-scheme", content: "dark light" },
-      { title: "Estats - platforma do zarządzania flipami nieruchomości" },
-      {
-        name: "description",
-        content:
-          "Estats to platforma do zarządzania flipami nieruchomości: tracking projektu, finanse, ROI i aktualizacje z remontów w jednym miejscu dla flippera, inwestora i koordynatora.",
-      },
-      {
-        name: "keywords",
-        content:
-          "flipy nieruchomości, zarządzanie flipami, software dla flipperów, tracking projektu nieruchomości, ROI inwestycje, platforma dla inwestorów, Estats",
-      },
-      { name: "author", content: "Estats" },
-      { name: "robots", content: "index, follow" },
-      { name: "language", content: "Polish" },
-      { property: "og:site_name", content: "Estats" },
+      { name: "theme-color", content: "#ffffff" },
+      { name: "color-scheme", content: "light" },
+      { title: match.globalNotFound ? NOT_FOUND_TITLE : DEFAULT_TITLE },
+      { name: "description", content: DEFAULT_DESCRIPTION },
+      { name: "robots", content: match.globalNotFound ? ROBOTS_NOINDEX : ROBOTS_INDEX },
+      { name: "application-name", content: SITE_NAME },
+      { name: "apple-mobile-web-app-title", content: SITE_NAME },
+      { property: "og:site_name", content: SITE_NAME },
       { property: "og:locale", content: "pl_PL" },
       { property: "og:type", content: "website" },
-      { property: "og:title", content: "Estats - platforma do zarządzania flipami nieruchomości" },
-      {
-        property: "og:description",
-        content:
-          "Tracking projektu, finanse i transparentność dla inwestorów. Wszystko, czego flipperzy potrzebują, w jednym systemie.",
-      },
+      { property: "og:title", content: DEFAULT_TITLE },
+      { property: "og:description", content: DEFAULT_DESCRIPTION },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Estats - platforma do zarządzania flipami nieruchomości" },
-      {
-        name: "twitter:description",
-        content: "Tracking projektu, finanse i transparentność dla inwestorów w jednym systemie.",
-      },
+      { name: "twitter:title", content: DEFAULT_TITLE },
+      { name: "twitter:description", content: DEFAULT_DESCRIPTION },
       { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:type", content: "image/png" },
+      { property: "og:image:width", content: OG_IMAGE_WIDTH },
+      { property: "og:image:height", content: OG_IMAGE_HEIGHT },
       { property: "og:image:alt", content: OG_IMAGE_ALT },
       { name: "twitter:image", content: OG_IMAGE },
       { name: "twitter:image:alt", content: OG_IMAGE_ALT },
@@ -123,11 +116,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", type: "image/png", sizes: "512x512", href: "/favicon-512x512.png" },
       { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
       { rel: "manifest", href: "/site.webmanifest" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      // The fonts are self-hosted (public/fonts); the two every page opens with load ahead of the CSS
       {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Geist:wght@400;500;600;700;800&display=swap",
+        rel: "preload",
+        href: "/fonts/inter-latin.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "preload",
+        href: "/fonts/plus-jakarta-sans-latin.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
       },
       {
         rel: "stylesheet",
@@ -159,9 +161,48 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
+  // Smooth scrolling for links within a page, switched on after the router has put the page where it
+  // belongs (see styles.css)
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    document.documentElement.setAttribute("data-smooth-scroll", "");
+  }, []);
+
+  // The question lists of every page slide open and shut (see details-motion.ts)
+  useEffect(() => {
+    document.addEventListener("click", animateDetails);
+    return () => document.removeEventListener("click", animateDetails);
+  }, []);
+
+  // A link to the page already open opens it again from the top, as ClickUp's site reloads it. The
+  // router has nothing to do for the address it is already on, so the page is mounted afresh here
+  // instead: its menus, tabs and animations start over and the window is at the top at once. A link to
+  // a part of the page (#...) still just scrolls to it.
+  const [visit, setVisit] = useState(0);
+  useEffect(() => {
+    const path = (p: string) => p.replace(/\/+$/, "") || "/";
+    const onClick = (e: MouseEvent) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = (e.target as Element | null)?.closest?.("a[href]");
+      if (!(link instanceof HTMLAnchorElement) || link.hasAttribute("download")) return;
+      if (link.target && link.target !== "_self") return;
+      const to = new URL(link.href);
+      const here = window.location;
+      if (to.origin !== here.origin || to.hash || to.search !== here.search) return;
+      if (path(to.pathname) !== path(here.pathname)) return;
+      e.preventDefault();
+      // The fresh page tells the router it was drawn, and the router puts back where the old one was
+      // scrolled to - so the jump to the top comes once it is in place
+      flushSync(() => setVisit((v) => v + 1));
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
-      <Outlet />
+      <Outlet key={visit} />
     </QueryClientProvider>
   );
 }

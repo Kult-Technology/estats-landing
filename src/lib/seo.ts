@@ -2,11 +2,104 @@
 // production domain changes — every meta tag, canonical, OG/Twitter image and
 // structured-data reference is derived from it.
 
-export const SITE_URL = "https://estats.pl";
+import { COMPANY } from "./company";
+import { FACEBOOK_URL, INSTAGRAM_URL } from "./site";
 
-// Social share image: a dedicated 1200x630 card (public/og-image.png) rendered
-// from the site's own brand (dark theme, brand blue, real logo + headline).
+export const SITE_URL = "https://estats.pl";
+export const SITE_NAME = "Estats";
+
+// Social share image: the brand's 1200x630 share card (public/og-image.png) - the logo, the
+// headline and the product's screens, as the brand page (/marka) presents it.
 export const OG_IMAGE = `${SITE_URL}/og-image.png`;
 export const OG_IMAGE_WIDTH = "1200";
 export const OG_IMAGE_HEIGHT = "630";
-export const OG_IMAGE_ALT = "Estats - platforma do zarządzania flipami nieruchomości";
+export const OG_IMAGE_ALT = "Estats - kontroluj każdy etap flipa w jednym systemie";
+
+// Every indexable page: followed, and its snippet, image and video previews as large as a search
+// engine likes (Google shows the large image preview in Discover only when allowed)
+export const ROBOTS_INDEX =
+  "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+// A page that has no business in search results, its links still followed
+export const ROBOTS_NOINDEX = "noindex, follow";
+
+// Titles follow ClickUp's, the name first and its short description after it: "Estats | Regulamin",
+// "Estats Flipy | Zarządzanie flipami nieruchomości". No trademark sign.
+type PageHead = {
+  // The page's path, e.g. "/flipy" - its canonical address and og:url
+  path: string;
+  title: string;
+  description: string;
+  // The page's name in the breadcrumb search engines show instead of its address ("Estats › Cennik")
+  crumb?: string;
+  // The page's own stylesheet (a `?url` import from src/styles/pages); the global one comes from the root
+  stylesheet?: string;
+};
+
+const pageUrl = (path: string) => `${SITE_URL}${path}`;
+
+// A JSON-LD block for a route's head().scripts
+export const jsonLd = (data: Record<string, unknown>) => ({
+  type: "application/ld+json",
+  children: JSON.stringify({ "@context": "https://schema.org", ...data }),
+});
+
+// The organisation behind the site, named in every graph by this id
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+
+export const organization = {
+  "@type": "Organization",
+  "@id": ORGANIZATION_ID,
+  name: SITE_NAME,
+  legalName: COMPANY.name,
+  url: `${SITE_URL}/`,
+  logo: {
+    "@type": "ImageObject",
+    url: `${SITE_URL}/favicon-512x512.png`,
+    width: 512,
+    height: 512,
+  },
+  email: COMPANY.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: COMPANY.street,
+    postalCode: COMPANY.postcode,
+    addressLocality: COMPANY.city,
+    addressCountry: "PL",
+  },
+  taxID: COMPANY.nip,
+  sameAs: [FACEBOOK_URL, INSTAGRAM_URL],
+};
+
+// The head every page of the site shares: title, description, canonical address, the social cards'
+// texts and the page's breadcrumb. The root route supplies the rest (share image, site name, locale,
+// robots), which these override by name.
+export function pageHead({ path, title, description, crumb, stylesheet }: PageHead) {
+  const url = pageUrl(path);
+  return {
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:url", content: url },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+    ],
+    links: [
+      { rel: "canonical", href: url },
+      ...(stylesheet ? [{ rel: "stylesheet", href: stylesheet }] : []),
+    ],
+    scripts: crumb
+      ? [
+          jsonLd({
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: SITE_NAME, item: `${SITE_URL}/` },
+              { "@type": "ListItem", position: 2, name: crumb, item: url },
+            ],
+          }),
+        ]
+      : [],
+  };
+}

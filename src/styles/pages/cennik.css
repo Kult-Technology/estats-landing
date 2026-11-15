@@ -1,0 +1,42 @@
+/* Cennik: the plans and the questions about them, on the light theme and ClickUp's type scale */
+.cen{color:#646464}
+
+.cenh{padding:72px 0 56px;text-align:center}
+.cenh .eb{display:block;margin-bottom:14px}
+.cenh h1{margin:0 auto;max-width:900px;font-size:60px;line-height:66px;letter-spacing:-2.1px;font-weight:700;color:#202020;text-wrap:balance}
+.censub{margin:16px auto 0;max-width:640px;font-size:22px;line-height:28px;letter-spacing:-.5px;font-weight:400;color:#646464;text-wrap:pretty}
+
+.cenp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:920px;margin:0 auto}
+.cenc{display:flex;flex-direction:column;padding:32px;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 1px #e8e8e8}
+.cenc.on{box-shadow:inset 0 0 0 2px #202020,0 24px 48px -32px rgba(20,30,60,.35)}
+.cent{display:flex;align-items:center;gap:10px;font-family:"Plus Jakarta Sans",-apple-system,Roboto,Helvetica,Arial,sans-serif;font-size:26px;line-height:32.5px;letter-spacing:-.91px;font-weight:650;color:#202020}
+.cenpr{display:flex;align-items:baseline;gap:10px;margin:20px 0 0;font-family:"Plus Jakarta Sans",-apple-system,Roboto,Helvetica,Arial,sans-serif;font-size:48px;line-height:55px;letter-spacing:-1.68px;font-weight:700;color:#202020}
+.cenpr small{font-family:Inter,-apple-system,Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:22px;letter-spacing:-.32px;font-weight:500;color:#838383}
+.cenpr-s{font-size:34px;line-height:55px;letter-spacing:-1.36px;font-weight:650}
+.cend{margin:8px 0 0;font-size:16px;line-height:24px;letter-spacing:-.32px;color:#646464}
+.cenl{display:flex;flex-direction:column;gap:12px;margin:24px 0 28px;padding:24px 0 0;border-top:1px solid #eee;list-style:none}
+.cenl li{display:flex;gap:10px;font-size:15px;line-height:22px;letter-spacing:-.15px;font-weight:500;color:#202020}
+.cenl svg{flex:none;margin-top:2px;color:#0070f3}
+.cenc .btn{margin-top:auto}
+.cennote{margin:20px 0 0;text-align:center;font-size:14px;line-height:20px;letter-spacing:-.15px;color:#838383}
+
+.cenf{padding:120px 0 24px}
+.cenf h2{margin:0;text-align:center;font-size:48px;line-height:60px;letter-spacing:-1.68px;font-weight:650;color:#202020;text-wrap:balance}
+.cenqs{max-width:760px;margin:40px auto 0}
+.cenqa{border-bottom:1px solid #e8e8e8}
+.cenqa summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;list-style:none;cursor:pointer;font-family:"Plus Jakarta Sans",-apple-system,Roboto,Helvetica,Arial,sans-serif;font-size:20px;line-height:26px;letter-spacing:-.6px;font-weight:650;color:#202020}
+.cenqa summary::-webkit-details-marker{display:none}
+.cenqa summary svg{flex:none;color:#707070;transition:transform .25s var(--ease)}
+.cenqa[open]:not([data-closing]) summary svg{transform:rotate(45deg)}
+.cenqa p{margin:-4px 0 24px;max-width:680px;font-size:17px;line-height:24px;letter-spacing:-.34px;color:#646464}
+
+@media (max-width:760px){
+.cenh{padding:48px 0 40px}
+.cenh h1{font-size:40px;line-height:44px;letter-spacing:-1.6px}
+.censub{font-size:18px;line-height:24px;letter-spacing:-.36px}
+.cenp{grid-template-columns:minmax(0,1fr)}
+.cenc{padding:24px}
+.cenf{padding:80px 0 16px}
+.cenf h2{font-size:34px;line-height:40px;letter-spacing:-1.36px}
+.cenqa summary{font-size:18px;line-height:24px;letter-spacing:-.54px}
+}

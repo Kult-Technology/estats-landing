@@ -1,0 +1,27 @@
+/* ---------- buttons ---------- */
+.legal{color:#646464}
+.lgw{display:flex;align-items:flex-start;max-width:1128px;margin:0 auto;padding:96px 24px 120px}
+.lga{flex:1;min-width:0;display:flex;flex-direction:column;gap:96px}
+.lgb{display:flex;flex-direction:column;scroll-margin-top:100px}
+.lgb>*:last-child{margin-bottom:0}
+.lgt{margin:0;font-family:"Plus Jakarta Sans",-apple-system,Roboto,Helvetica,Arial,sans-serif;font-size:48px;line-height:55.2px;letter-spacing:-1.68px;font-weight:700;color:#202020}
+.lgm{margin:16px 0 0;font-family:"Sometype Mono",ui-monospace,Menlo,monospace;font-size:13px;line-height:18px;font-weight:500;text-transform:uppercase;color:#838383}
+.lgb h2{margin:0 0 24px;font-family:"Plus Jakarta Sans",-apple-system,Roboto,Helvetica,Arial,sans-serif;font-size:40px;line-height:48px;letter-spacing:-1.6px;font-weight:650;color:#202020;text-wrap:balance}
+.lgb p{margin:0 0 24px;font-size:18px;line-height:24px;letter-spacing:-.25px;color:#646464}
+.lgb ul{margin:0 0 24px;padding-left:22px;font-size:18px;line-height:24px;letter-spacing:-.25px;color:#646464}
+.lgb li{margin:0 0 8px}
+.lgb li:last-child{margin-bottom:0}
+.lgb b{font-weight:600;color:#202020}
+.lgb a{color:#202020;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.lgs{padding:28px 32px;border-radius:16px;background:#f8f9fa}
+.lgse{display:block;margin-bottom:14px;font-family:"Sometype Mono",ui-monospace,Menlo,monospace;font-size:14px;line-height:18px;font-weight:500;text-transform:uppercase;color:#005ecc}
+.lgs ul{margin:0;color:#202020}
+.lgx{flex:none;position:sticky;top:120px;width:229px;padding-left:48px}
+.lgxn{display:flex;flex-direction:column;gap:2px}
+.lgtab{display:flex;align-items:center;min-height:32px;padding:8px 6px;border-radius:8px;font-size:14px;line-height:16px;font-weight:600;letter-spacing:-.15px;color:#646464;transition:background-color .2s}
+@media (hover:hover){.lgtab:hover{background:#f0f0f0;color:#202020}}
+.lgtab.on{background:#f8f9fa;color:#202020}
+.lgxe{margin:22px 0 6px;padding:0 6px;font-family:"Sometype Mono",ui-monospace,Menlo,monospace;font-size:12px;line-height:16px;font-weight:500;text-transform:uppercase;color:#838383}
+.lgtoc{display:block;padding:4px 6px;border-radius:6px;font-size:13px;line-height:18px;font-weight:500;letter-spacing:-.1px;color:#707070;transition:background-color .2s,color .2s}
+@media (hover:hover){.lgtoc:hover{background:#f0f0f0;color:#202020}}
+@media (max-width:900px){.lgx{display:none}.lgw{padding:72px 20px 96px}.lga{gap:64px}.lgt{font-size:36px;line-height:42px;letter-spacing:-1.2px}.lgb h2{font-size:30px;line-height:36px;letter-spacing:-1.1px}}
