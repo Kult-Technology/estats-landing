@@ -1,7 +1,6 @@
 import { createStart, createMiddleware } from "@tanstack/react-start";
 
 import { renderErrorPage } from "./lib/error-page";
-import { noRedirectCookie, signedInRedirect } from "./lib/session-hint";
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
   try {
@@ -18,22 +17,6 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
   }
 });
 
-// A signed-in visitor of the home page goes on to the app, before anything renders, as an HTTP
-// redirect; a page opened with ?noRedirect=true keeps the home page where it is for the rest of the
-// session (see session-hint.ts)
-const appRedirectMiddleware = createMiddleware().server(async ({ request, next }) => {
-  const redirect = signedInRedirect(request);
-  if (redirect) return redirect;
-
-  const result = await next();
-  const stay = noRedirectCookie(request);
-  if (!stay) return result;
-
-  const response = new Response(result.response.body, result.response);
-  response.headers.append("set-cookie", stay);
-  return response;
-});
-
 export const startInstance = createStart(() => ({
-  requestMiddleware: [errorMiddleware, appRedirectMiddleware],
+  requestMiddleware: [errorMiddleware],
 }));

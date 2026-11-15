@@ -45,7 +45,7 @@ export function Testimonials() {
               <span className="scl">TRBK</span>
             </div>
             <div className="scb">
-              <div className="sct">
+              <figure className="sct">
                 <blockquote className="scq">
                   „Zarządzanie dziesiątkami inwestycji jednocześnie nigdy nie było tak proste.”
                 </blockquote>
@@ -53,7 +53,7 @@ export function Testimonials() {
                   <b>Dominik Torebko</b>
                   <span>TRBK</span>
                 </figcaption>
-              </div>
+              </figure>
               <svg className="scm" viewBox="0 0 43 32" aria-hidden="true">
                 <path d="M0 0h18v13.5C18 23.6 12.4 30 2.6 32v-6.6c4.6-1.6 7-4.7 7.2-9.4H0zM25 0h18v13.5C43 23.6 37.4 30 27.6 32v-6.6c4.6-1.6 7-4.7 7.2-9.4H25z" />
               </svg>
@@ -88,7 +88,7 @@ export function Testimonials() {
               <span className="scl">Kalicki Invest</span>
             </div>
             <div className="scb">
-              <div className="sct">
+              <figure className="sct">
                 <blockquote className="scq">
                   „Mam stały wgląd w postępy i finanse wszystkich moich inwestycji.”
                 </blockquote>
@@ -96,7 +96,7 @@ export function Testimonials() {
                   <b>Dariusz Kalicki</b>
                   <span>Kalicki Invest</span>
                 </figcaption>
-              </div>
+              </figure>
               <svg className="scm" viewBox="0 0 43 32" aria-hidden="true">
                 <path d="M0 0h18v13.5C18 23.6 12.4 30 2.6 32v-6.6c4.6-1.6 7-4.7 7.2-9.4H0zM25 0h18v13.5C43 23.6 37.4 30 27.6 32v-6.6c4.6-1.6 7-4.7 7.2-9.4H25z" />
               </svg>
@@ -132,7 +132,7 @@ export function Testimonials() {
               <span className="scl">Tryb Comfort</span>
             </div>
             <div className="scb">
-              <div className="sct">
+              <figure className="sct">
                 <blockquote className="scq">
                   „System pozwolił nam lepiej organizować pracę i oszczędzać czas.”
                 </blockquote>
@@ -140,7 +140,7 @@ export function Testimonials() {
                   <b>Wiktoria Panasewicz</b>
                   <span>Tryb Comfort</span>
                 </figcaption>
-              </div>
+              </figure>
               <svg className="scm" viewBox="0 0 43 32" aria-hidden="true">
                 <path d="M0 0h18v13.5C18 23.6 12.4 30 2.6 32v-6.6c4.6-1.6 7-4.7 7.2-9.4H0zM25 0h18v13.5C43 23.6 37.4 30 27.6 32v-6.6c4.6-1.6 7-4.7 7.2-9.4H25z" />
               </svg>

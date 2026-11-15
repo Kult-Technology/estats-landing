@@ -334,17 +334,17 @@ function AgencyPage() {
                 <div className="agp3">
                   <div>
                     <p className="agk">Krok 1</p>
-                    <h4>Pozyskanie</h4>
+                    <h3 className="agct">Pozyskanie</h3>
                     <p>Nieruchomość z właścicielem, umową i prowizją od właściciela.</p>
                   </div>
                   <div>
                     <p className="agk">Krok 2</p>
-                    <h4>Prezentacje</h4>
+                    <h3 className="agct">Prezentacje</h3>
                     <p>Klienci i spotkania w jednym kalendarzu, przypisane do nieruchomości.</p>
                   </div>
                   <div>
                     <p className="agk">Krok 3</p>
-                    <h4>Rezerwacja i akt</h4>
+                    <h3 className="agct">Rezerwacja i akt</h3>
                     <p>
                       Rezerwacja z wpłatami, termin aktu i podział prowizji między biurem a
                       pośrednikami.
@@ -574,7 +574,7 @@ function AgencyPage() {
                     <IconHome width="18" height="18" strokeWidth="1.6" aria-hidden="true" />
                   </span>
                   <p className="agk">Nieruchomości</p>
-                  <h4>Oferty i pozyski na jednej liście</h4>
+                  <h3 className="agct">Oferty i pozyski na jednej liście</h3>
                   <p className="agtx">
                     Rodzaj, metraż, cena ofertowa, właściciel i umowa przy każdej nieruchomości.
                   </p>
@@ -584,7 +584,7 @@ function AgencyPage() {
                     <IconUsers width="18" height="18" aria-hidden="true" />
                   </span>
                   <p className="agk">Klienci</p>
-                  <h4>Kupujący, właściciele, tablica</h4>
+                  <h3 className="agct">Kupujący, właściciele, tablica</h3>
                   <p className="agtx">
                     Trzy widoki tej samej bazy klientów, z najbliższym terminem na każdej karcie.
                   </p>
@@ -610,7 +610,7 @@ function AgencyPage() {
                     </svg>
                   </span>
                   <p className="agk">Kalendarz</p>
-                  <h4>Prezentacje, spotkania, akty</h4>
+                  <h3 className="agct">Prezentacje, spotkania, akty</h3>
                   <p className="agtx">
                     Wydarzenia jednorazowe i powtarzające się, także dla kilku nieruchomości naraz.
                   </p>
@@ -620,7 +620,7 @@ function AgencyPage() {
                     <IconKey width="18" height="18" strokeWidth="1.6" aria-hidden="true" />
                   </span>
                   <p className="agk">Rezerwacje</p>
-                  <h4>Rezerwacja z wpłatami</h4>
+                  <h3 className="agct">Rezerwacja z wpłatami</h3>
                   <p className="agtx">
                     Finansowanie, ustalona cena, termin sprzedaży i prowizja od kupującego w jednym
                     oknie.
@@ -631,7 +631,7 @@ function AgencyPage() {
                     <IconPercentage width="18" height="18" aria-hidden="true" />
                   </span>
                   <p className="agk">Prowizje</p>
-                  <h4>Podział między biurem a pośrednikami</h4>
+                  <h3 className="agct">Podział między biurem a pośrednikami</h3>
                   <p className="agtx">Procent ceny albo kwota, od właściciela i od kupującego.</p>
                 </div>
                 <div className="agc" data-rv="1">
@@ -653,7 +653,7 @@ function AgencyPage() {
                     </svg>
                   </span>
                   <p className="agk">Cele i wyniki</p>
-                  <h4>Cele biura i każdego pośrednika</h4>
+                  <h3 className="agct">Cele biura i każdego pośrednika</h3>
                   <p className="agtx">
                     Transakcje miesiąc po miesiącu, wyniki i ranking pośredników.
                   </p>

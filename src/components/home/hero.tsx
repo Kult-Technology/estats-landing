@@ -541,7 +541,11 @@ export function Hero({ view, onShowView, stageRef }: HeroProps) {
                           <span className="fsr">
                             <svg className="rg" viewBox="0 0 36 36" aria-hidden="true">
                               <circle className="rgt" cx="18" cy="18" r="15.9" />
-                              <circle className="rgv" cx="18" cy="18" r="15.9" pathLength="100" />
+                              <path
+                                className="rgv"
+                                d="M33.9 18A15.9 15.9 0 1 1 2.1 18A15.9 15.9 0 1 1 33.9 18"
+                                pathLength="100"
+                              />
                             </svg>
                             <span className="fsv num swap swf">
                               <span className="o">70%</span>

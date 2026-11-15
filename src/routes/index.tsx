@@ -11,7 +11,6 @@ import { Pricing } from "../components/home/pricing";
 import { ProductStrip } from "../components/home/products";
 import { Roles } from "../components/home/roles";
 import { Security } from "../components/home/security";
-import { StepsFan } from "../components/home/steps";
 import { Team } from "../components/home/team";
 import { Testimonials } from "../components/home/testimonials";
 import { ToolsThread } from "../components/home/tools";
@@ -30,6 +29,7 @@ import {
   organization,
   pageHead,
 } from "../lib/seo";
+import { SIGNED_IN_REDIRECT } from "../lib/session-hint";
 import { CHANGELOG_URL } from "../lib/site";
 import pageCss from "../styles/pages/home.css?url";
 
@@ -56,8 +56,10 @@ export const Route = createFileRoute("/")({
     });
     return {
       ...head,
-      // Who stands behind the site, the site itself and the product it offers, as one graph
       scripts: [
+        // A signed-in visitor goes on to the app before the page shows (see session-hint.ts)
+        { children: SIGNED_IN_REDIRECT },
+        // Who stands behind the site, the site itself and the product it offers, as one graph
         jsonLd({
           "@graph": [
             organization,
@@ -101,12 +103,11 @@ function Home() {
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
-  const fanRef = useRef<HTMLElement>(null);
   const bleedRef = useRef<HTMLDivElement>(null);
 
   useReveal(rootRef, { threshold: 0.06, rootMargin: "0px 0px -4% 0px" });
   useStageScale(stageRef);
-  useScrollScenes({ rootRef, sceneRef, stageRef, fanRef, bleedRef });
+  useScrollScenes({ rootRef, sceneRef, stageRef, bleedRef });
 
   // The other pages link to sections of this one (/#cena, /#role). The router's scroll restoration
   // leaves the page at the top, so the jump to the section is made once the page is on screen. Links
@@ -155,7 +156,6 @@ function Home() {
       <Features />
       <Team sceneRef={sceneRef} />
       <Numbers />
-      <StepsFan fanRef={fanRef} />
       <Security bleedRef={bleedRef} />
       <Roles />
       <Pricing />

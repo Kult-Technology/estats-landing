@@ -4,6 +4,12 @@ import { prefersReducedMotion } from "../lib/ui";
 
 type RevealOptions = { threshold?: number; rootMargin?: string };
 
+// On a phone a block is revealed a little before it scrolls into view rather than once it is well inside
+// the window: pushed along by a thumb, a section otherwise sat as an empty space for a moment and then
+// popped in. The short rise the stylesheets give it there is over, or nearly, by the time it arrives.
+const PHONE = "(max-width: 760px)";
+const PHONE_REVEAL: IntersectionObserverInit = { threshold: 0, rootMargin: "0px 0px 25% 0px" };
+
 // Scroll reveal: an element marked data-rv rises into place the first time it comes into view. The
 // stylesheet hides such elements only under [data-js], which is set here, so without script (or with
 // reduced motion) the page is simply shown as it is.
@@ -15,6 +21,7 @@ export function useReveal(
     const root = rootRef.current;
     if (!root || prefersReducedMotion() || !("IntersectionObserver" in window)) return;
 
+    const phone = window.matchMedia(PHONE).matches;
     let reported = false;
     const observer = new IntersectionObserver(
       (entries) => {
@@ -25,7 +32,7 @@ export function useReveal(
           observer.unobserve(entry.target);
         }
       },
-      { threshold, rootMargin },
+      phone ? PHONE_REVEAL : { threshold, rootMargin },
     );
     const watch = () => {
       for (const el of root.querySelectorAll("[data-rv]:not([data-in]):not([data-ob])")) {
@@ -34,8 +41,9 @@ export function useReveal(
       }
     };
 
-    // What the server already painted on screen stays put, rather than vanishing and rising back in
-    const vh = window.innerHeight;
+    // What the server already painted on screen stays put, rather than vanishing and rising back in - on a
+    // phone, so does what is about to scroll in
+    const vh = window.innerHeight * (phone ? 1.25 : 1);
     for (const el of root.querySelectorAll("[data-rv]")) {
       const r = el.getBoundingClientRect();
       if (r.top < vh && r.bottom > 0) el.setAttribute("data-in", "1");

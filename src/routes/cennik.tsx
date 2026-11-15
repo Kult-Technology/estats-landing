@@ -74,7 +74,7 @@ function PricingPage() {
           </div>
         </section>
 
-        <section className="cenps">
+        <div className="cenps">
           <div className="w">
             <div className="cenp">
               <div className="cenc on">
@@ -116,7 +116,7 @@ function PricingPage() {
             </div>
             <p className="cennote">Rejestracja rusza wkrótce. Zaproszenie przyjdzie e-mailem.</p>
           </div>
-        </section>
+        </div>
 
         <section className="cenf">
           <div className="w">

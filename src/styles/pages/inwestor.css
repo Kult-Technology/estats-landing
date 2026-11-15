@@ -48,6 +48,9 @@
 .ivb.s{height:32px;padding:0 12px;border-radius:8px;font-size:14px;line-height:20px;font-weight:600;letter-spacing:-.15px}
 .iv[data-js] [data-rv]{opacity:0;transform:translateY(20px)}
 .iv[data-js] [data-rv][data-in]{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.23,1,.32,1),transform .8s cubic-bezier(.23,1,.32,1);transition-delay:calc(var(--d,0) * 90ms)}
+/* on a phone a block is revealed a little before it scrolls in (use-reveal.ts), with a short, soft rise and
+   no stagger: what is left of the motion as it enters reads as settling, never as an empty space filling in */
+@media (max-width:760px){.iv[data-js] [data-rv]{transform:translateY(12px)}.iv[data-js] [data-rv][data-in]{transform:none;transition-duration:.6s,.7s;transition-delay:0s}}
 @keyframes ivrise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
 @keyframes ivup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}

@@ -14,6 +14,7 @@ import { Analytics } from "@vercel/analytics/react";
 
 import appCss from "../styles.css?url";
 import { animateDetails } from "../lib/details-motion";
+import { loadImagesAhead } from "../lib/images-ahead";
 import { prefersReducedMotion } from "../lib/ui";
 import {
   OG_IMAGE,
@@ -175,6 +176,9 @@ function RootComponent() {
     document.addEventListener("click", animateDetails);
     return () => document.removeEventListener("click", animateDetails);
   }, []);
+
+  // Pictures load and decode before they scroll into view (see images-ahead.ts)
+  useEffect(() => loadImagesAhead(), []);
 
   // A link to the page already open opens it again from the top, as ClickUp's site reloads it. The
   // router has nothing to do for the address it is already on, so the page is mounted afresh here

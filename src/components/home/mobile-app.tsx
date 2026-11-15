@@ -159,7 +159,11 @@ export function MobileApp() {
                       <span className="mqrg">
                         <svg viewBox="0 0 44 44" aria-hidden="true">
                           <circle className="t" cx="22" cy="22" r="18" />
-                          <circle className="v" cx="22" cy="22" r="18" pathLength="100" />
+                          <path
+                            className="v"
+                            d="M40 22A18 18 0 1 1 4 22A18 18 0 1 1 40 22"
+                            pathLength="100"
+                          />
                         </svg>
                         <b>70%</b>
                       </span>

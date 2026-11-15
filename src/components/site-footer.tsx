@@ -141,13 +141,13 @@ export function SiteFooter({ variant = "light" }: SiteFooterProps) {
             <Link className="fl" to="/agencja">
               Agencja<span className="tag">Wkrótce</span>
             </Link>
-            <span className="fl dis" aria-disabled="true">
+            <span className="fl dis">
               Deweloper<span className="tag">Wkrótce</span>
             </span>
           </Column>
           <Column {...column("Funkcje")}>
             {FEATURES.map((feature) => (
-              <span key={feature} className="fl dis" aria-disabled="true">
+              <span key={feature} className="fl dis">
                 {feature === "Faktury" ? (
                   <>
                     Faktury z <i className="ksg" />

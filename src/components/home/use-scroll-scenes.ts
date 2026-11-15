@@ -8,8 +8,6 @@ type ScrollScenes = {
   sceneRef: RefObject<HTMLElement | null>;
   // The product window in the hero: --mp is how far it has risen into view
   stageRef: RefObject<HTMLElement | null>;
-  // The rows of step pills: --fo slides them apart while the section passes
-  fanRef: RefObject<HTMLElement | null>;
   // The dark security band: --bleed takes it from a card to full width while it fills the window
   bleedRef: RefObject<HTMLElement | null>;
 };
@@ -18,21 +16,25 @@ const clamp = (v: number) => Math.max(0, Math.min(1, v));
 
 // The home page's scroll-linked motion. Every value eases towards its target on animation frames
 // and the loop stops once everything has settled, to start again on the next scroll.
-export function useScrollScenes({ rootRef, sceneRef, stageRef, fanRef, bleedRef }: ScrollScenes) {
+export function useScrollScenes({ rootRef, sceneRef, stageRef, bleedRef }: ScrollScenes) {
   useEffect(() => {
     const root = rootRef.current;
     if (!root || prefersReducedMotion()) return;
 
-    // Elements marked data-par drift against the scroll by their factor
-    const parallax = [...root.querySelectorAll<HTMLElement>("[data-par]")].map((el) => ({
-      el,
-      factor: parseFloat(el.getAttribute("data-par") ?? "") || 0,
-      offset: 0,
-    }));
+    // Elements marked data-par drift against the scroll by their factor - not on a phone, where the
+    // stylesheet keeps them still (styles.css)
+    const still = window.matchMedia("(max-width: 760px)").matches;
+    const parallax = (still ? [] : [...root.querySelectorAll<HTMLElement>("[data-par]")]).map(
+      (el) => ({
+        el,
+        factor: parseFloat(el.getAttribute("data-par") ?? "") || 0,
+        offset: 0,
+      }),
+    );
 
     // -1: not measured yet. Each value starts where it belongs, so a page restored mid-way on reload
     // is drawn in place rather than easing into it
-    const current = { sp: -1, st: -1, mp: -1, fo: -1, bleed: -1 };
+    const current = { sp: -1, st: -1, mp: -1, bleed: -1 };
     let gutter = -1;
     let frame = 0;
 
@@ -40,12 +42,10 @@ export function useScrollScenes({ rootRef, sceneRef, stageRef, fanRef, bleedRef 
       const vh = window.innerHeight || 800;
       const scene = sceneRef.current;
       const stage = stageRef.current;
-      const fan = fanRef.current;
       const bleed = bleedRef.current;
       let sp = 0;
       let st = 1;
       let mp = 1;
-      let fo = 0.5;
       let r: DOMRect;
 
       if (scene) {
@@ -56,10 +56,6 @@ export function useScrollScenes({ rootRef, sceneRef, stageRef, fanRef, bleedRef 
       if (stage) {
         r = stage.getBoundingClientRect();
         mp = clamp((vh - r.top) / (vh * 0.3));
-      }
-      if (fan) {
-        r = fan.getBoundingClientRect();
-        fo = clamp((vh - r.top) / (vh + r.height));
       }
 
       // The dark card is full width while its top is above 24% of the window and its bottom below
@@ -89,18 +85,15 @@ export function useScrollScenes({ rootRef, sceneRef, stageRef, fanRef, bleedRef 
       if (current.sp < 0) current.sp = sp;
       if (current.mp < 0) current.mp = mp;
       if (current.st < 0) current.st = st;
-      if (current.fo < 0) current.fo = fo;
       current.sp += (sp - current.sp) * 0.12;
       current.st += (st - current.st) * 0.12;
       current.mp += (mp - current.mp) * 0.14;
-      current.fo += (fo - current.fo) * 0.14;
 
       if (scene) {
         scene.style.setProperty("--sp", current.sp.toFixed(4));
         scene.style.setProperty("--st", current.st.toFixed(4));
       }
       if (stage) stage.style.setProperty("--mp", current.mp.toFixed(4));
-      if (fan) fan.style.setProperty("--fo", current.fo.toFixed(4));
 
       for (const p of parallax) {
         r = p.el.getBoundingClientRect();
@@ -116,7 +109,6 @@ export function useScrollScenes({ rootRef, sceneRef, stageRef, fanRef, bleedRef 
         Math.abs(sp - current.sp) < 0.001 &&
         Math.abs(st - current.st) < 0.001 &&
         Math.abs(mp - current.mp) < 0.001 &&
-        Math.abs(fo - current.fo) < 0.001 &&
         Math.abs(bt - current.bleed) < 0.001;
       frame = settled ? 0 : requestAnimationFrame(tick);
     };
@@ -133,7 +125,7 @@ export function useScrollScenes({ rootRef, sceneRef, stageRef, fanRef, bleedRef 
       window.removeEventListener("scroll", wake, { capture: true });
       window.removeEventListener("resize", wake);
     };
-  }, [rootRef, sceneRef, stageRef, fanRef, bleedRef]);
+  }, [rootRef, sceneRef, stageRef, bleedRef]);
 }
 
 // The product window is drawn at 1080 px and scaled to the width it gets (--ws)

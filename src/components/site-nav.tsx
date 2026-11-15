@@ -428,7 +428,7 @@ export function SiteNav({ variant = "light" }: SiteNavProps) {
         {body}
       </Link>
     ) : (
-      <span key={item.title} className={`${className} dis`} aria-disabled="true">
+      <span key={item.title} className={`${className} dis`}>
         {body}
       </span>
     );
@@ -458,7 +458,7 @@ export function SiteNav({ variant = "light" }: SiteNavProps) {
   );
 
   const feature = (item: (typeof FEATURES)[number]["items"][number], mobile: boolean) => (
-    <span key={item.label} className={mobile ? "nvmf dis" : "nvfi dis"} aria-disabled="true">
+    <span key={item.label} className={mobile ? "nvmf dis" : "nvfi dis"}>
       <span className="nvic">{item.icon}</span>
       {item.label}
     </span>

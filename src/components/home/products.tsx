@@ -1,6 +1,6 @@
 export function ProductStrip() {
   return (
-    <section style={{ padding: "56px 0 150px" }}>
+    <div style={{ padding: "56px 0 150px" }}>
       <div className="w">
         <div className="pstrip">
           <span className="eb eb-g">W jednej przestrzeni</span>
@@ -26,6 +26,6 @@ export function ProductStrip() {
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

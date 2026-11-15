@@ -580,6 +580,8 @@ function FlipsPage() {
                   type="button"
                   className="fprb"
                   role="tab"
+                  id="fp-role-tab-0"
+                  aria-controls="fp-role-panel"
                   data-on={flag(role === 0)}
                   aria-selected={role === 0}
                   onClick={() => setRole(0)}
@@ -591,6 +593,8 @@ function FlipsPage() {
                   type="button"
                   className="fprb"
                   role="tab"
+                  id="fp-role-tab-1"
+                  aria-controls="fp-role-panel"
                   data-on={flag(role === 1)}
                   aria-selected={role === 1}
                   onClick={() => setRole(1)}
@@ -602,6 +606,8 @@ function FlipsPage() {
                   type="button"
                   className="fprb"
                   role="tab"
+                  id="fp-role-tab-2"
+                  aria-controls="fp-role-panel"
                   data-on={flag(role === 2)}
                   aria-selected={role === 2}
                   onClick={() => setRole(2)}
@@ -613,6 +619,8 @@ function FlipsPage() {
                   type="button"
                   className="fprb"
                   role="tab"
+                  id="fp-role-tab-3"
+                  aria-controls="fp-role-panel"
                   data-on={flag(role === 3)}
                   aria-selected={role === 3}
                   onClick={() => setRole(3)}
@@ -621,7 +629,12 @@ function FlipsPage() {
                   <span>Widzi wyłącznie to, co mu udostępnisz.</span>
                 </button>
               </div>
-              <div className="fpwin">
+              <div
+                className="fpwin"
+                role="tabpanel"
+                id="fp-role-panel"
+                aria-labelledby={`fp-role-tab-${role}`}
+              >
                 {role === 0 && (
                   <>
                     {" "}

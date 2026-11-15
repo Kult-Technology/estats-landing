@@ -147,7 +147,7 @@ function SecurityPage() {
         </div>
       </section>
       <div className="w sxw">
-        <article className="sxa">
+        <div className="sxa">
           <section className="sxs" id="zgodnosc" data-sx="0">
             <h2>Zgodność</h2>
             <div className="sxcmp">
@@ -1088,7 +1088,7 @@ function SecurityPage() {
               </details>
             </div>
           </section>
-        </article>
+        </div>
         <aside className="sxx">
           <nav className="sxnav" aria-label="Na tej stronie">
             <a className="sxnl" href="#zgodnosc" data-on={flag(section === 0)}>

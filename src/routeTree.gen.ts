@@ -9,72 +9,27 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as WypiszRouteImport } from './routes/wypisz'
-import { Route as WaitlistaRouteImport } from './routes/waitlista'
-import { Route as RegulaminRouteImport } from './routes/regulamin'
-import { Route as PrywatnoscRouteImport } from './routes/prywatnosc'
-import { Route as ONasRouteImport } from './routes/o-nas'
-import { Route as MarkaRouteImport } from './routes/marka'
-import { Route as InwestorRouteImport } from './routes/inwestor'
-import { Route as FlipyRouteImport } from './routes/flipy'
-import { Route as CennikRouteImport } from './routes/cennik'
-import { Route as BezpieczenstwoRouteImport } from './routes/bezpieczenstwo'
-import { Route as AgencjaRouteImport } from './routes/agencja'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as PorownajEstatsVsWhatsappRouteImport } from './routes/porownaj/estats-vs-whatsapp'
-import { Route as PorownajEstatsVsTrelloRouteImport } from './routes/porownaj/estats-vs-trello'
-import { Route as PorownajEstatsVsKalendarzGoogleRouteImport } from './routes/porownaj/estats-vs-kalendarz-google'
-import { Route as PorownajEstatsVsDyskGoogleRouteImport } from './routes/porownaj/estats-vs-dysk-google'
+import { Route as AgencjaRouteImport } from './routes/agencja'
+import { Route as BezpieczenstwoRouteImport } from './routes/bezpieczenstwo'
+import { Route as CennikRouteImport } from './routes/cennik'
+import { Route as FlipyRouteImport } from './routes/flipy'
+import { Route as InwestorRouteImport } from './routes/inwestor'
+import { Route as MarkaRouteImport } from './routes/marka'
+import { Route as ONasRouteImport } from './routes/o-nas'
+import { Route as PrywatnoscRouteImport } from './routes/prywatnosc'
+import { Route as RegulaminRouteImport } from './routes/regulamin'
+import { Route as WaitlistaRouteImport } from './routes/waitlista'
+import { Route as WypiszRouteImport } from './routes/wypisz'
 import { Route as PorownajEstatsVsArkuszeGoogleRouteImport } from './routes/porownaj/estats-vs-arkusze-google'
+import { Route as PorownajEstatsVsDyskGoogleRouteImport } from './routes/porownaj/estats-vs-dysk-google'
+import { Route as PorownajEstatsVsKalendarzGoogleRouteImport } from './routes/porownaj/estats-vs-kalendarz-google'
+import { Route as PorownajEstatsVsTrelloRouteImport } from './routes/porownaj/estats-vs-trello'
+import { Route as PorownajEstatsVsWhatsappRouteImport } from './routes/porownaj/estats-vs-whatsapp'
 
-const WypiszRoute = WypiszRouteImport.update({
-  id: '/wypisz',
-  path: '/wypisz',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WaitlistaRoute = WaitlistaRouteImport.update({
-  id: '/waitlista',
-  path: '/waitlista',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RegulaminRoute = RegulaminRouteImport.update({
-  id: '/regulamin',
-  path: '/regulamin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrywatnoscRoute = PrywatnoscRouteImport.update({
-  id: '/prywatnosc',
-  path: '/prywatnosc',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ONasRoute = ONasRouteImport.update({
-  id: '/o-nas',
-  path: '/o-nas',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MarkaRoute = MarkaRouteImport.update({
-  id: '/marka',
-  path: '/marka',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InwestorRoute = InwestorRouteImport.update({
-  id: '/inwestor',
-  path: '/inwestor',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FlipyRoute = FlipyRouteImport.update({
-  id: '/flipy',
-  path: '/flipy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CennikRoute = CennikRouteImport.update({
-  id: '/cennik',
-  path: '/cennik',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BezpieczenstwoRoute = BezpieczenstwoRouteImport.update({
-  id: '/bezpieczenstwo',
-  path: '/bezpieczenstwo',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AgencjaRoute = AgencjaRouteImport.update({
@@ -82,26 +37,60 @@ const AgencjaRoute = AgencjaRouteImport.update({
   path: '/agencja',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const BezpieczenstwoRoute = BezpieczenstwoRouteImport.update({
+  id: '/bezpieczenstwo',
+  path: '/bezpieczenstwo',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PorownajEstatsVsWhatsappRoute =
-  PorownajEstatsVsWhatsappRouteImport.update({
-    id: '/porownaj/estats-vs-whatsapp',
-    path: '/porownaj/estats-vs-whatsapp',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const PorownajEstatsVsTrelloRoute = PorownajEstatsVsTrelloRouteImport.update({
-  id: '/porownaj/estats-vs-trello',
-  path: '/porownaj/estats-vs-trello',
+const CennikRoute = CennikRouteImport.update({
+  id: '/cennik',
+  path: '/cennik',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PorownajEstatsVsKalendarzGoogleRoute =
-  PorownajEstatsVsKalendarzGoogleRouteImport.update({
-    id: '/porownaj/estats-vs-kalendarz-google',
-    path: '/porownaj/estats-vs-kalendarz-google',
+const FlipyRoute = FlipyRouteImport.update({
+  id: '/flipy',
+  path: '/flipy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InwestorRoute = InwestorRouteImport.update({
+  id: '/inwestor',
+  path: '/inwestor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarkaRoute = MarkaRouteImport.update({
+  id: '/marka',
+  path: '/marka',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ONasRoute = ONasRouteImport.update({
+  id: '/o-nas',
+  path: '/o-nas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrywatnoscRoute = PrywatnoscRouteImport.update({
+  id: '/prywatnosc',
+  path: '/prywatnosc',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegulaminRoute = RegulaminRouteImport.update({
+  id: '/regulamin',
+  path: '/regulamin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WaitlistaRoute = WaitlistaRouteImport.update({
+  id: '/waitlista',
+  path: '/waitlista',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WypiszRoute = WypiszRouteImport.update({
+  id: '/wypisz',
+  path: '/wypisz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PorownajEstatsVsArkuszeGoogleRoute =
+  PorownajEstatsVsArkuszeGoogleRouteImport.update({
+    id: '/porownaj/estats-vs-arkusze-google',
+    path: '/porownaj/estats-vs-arkusze-google',
     getParentRoute: () => rootRouteImport,
   } as any)
 const PorownajEstatsVsDyskGoogleRoute =
@@ -110,10 +99,21 @@ const PorownajEstatsVsDyskGoogleRoute =
     path: '/porownaj/estats-vs-dysk-google',
     getParentRoute: () => rootRouteImport,
   } as any)
-const PorownajEstatsVsArkuszeGoogleRoute =
-  PorownajEstatsVsArkuszeGoogleRouteImport.update({
-    id: '/porownaj/estats-vs-arkusze-google',
-    path: '/porownaj/estats-vs-arkusze-google',
+const PorownajEstatsVsKalendarzGoogleRoute =
+  PorownajEstatsVsKalendarzGoogleRouteImport.update({
+    id: '/porownaj/estats-vs-kalendarz-google',
+    path: '/porownaj/estats-vs-kalendarz-google',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PorownajEstatsVsTrelloRoute = PorownajEstatsVsTrelloRouteImport.update({
+  id: '/porownaj/estats-vs-trello',
+  path: '/porownaj/estats-vs-trello',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PorownajEstatsVsWhatsappRoute =
+  PorownajEstatsVsWhatsappRouteImport.update({
+    id: '/porownaj/estats-vs-whatsapp',
+    path: '/porownaj/estats-vs-whatsapp',
     getParentRoute: () => rootRouteImport,
   } as any)
 
@@ -257,74 +257,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/wypisz': {
-      id: '/wypisz'
-      path: '/wypisz'
-      fullPath: '/wypisz'
-      preLoaderRoute: typeof WypiszRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/waitlista': {
-      id: '/waitlista'
-      path: '/waitlista'
-      fullPath: '/waitlista'
-      preLoaderRoute: typeof WaitlistaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/regulamin': {
-      id: '/regulamin'
-      path: '/regulamin'
-      fullPath: '/regulamin'
-      preLoaderRoute: typeof RegulaminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/prywatnosc': {
-      id: '/prywatnosc'
-      path: '/prywatnosc'
-      fullPath: '/prywatnosc'
-      preLoaderRoute: typeof PrywatnoscRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/o-nas': {
-      id: '/o-nas'
-      path: '/o-nas'
-      fullPath: '/o-nas'
-      preLoaderRoute: typeof ONasRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/marka': {
-      id: '/marka'
-      path: '/marka'
-      fullPath: '/marka'
-      preLoaderRoute: typeof MarkaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/inwestor': {
-      id: '/inwestor'
-      path: '/inwestor'
-      fullPath: '/inwestor'
-      preLoaderRoute: typeof InwestorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/flipy': {
-      id: '/flipy'
-      path: '/flipy'
-      fullPath: '/flipy'
-      preLoaderRoute: typeof FlipyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cennik': {
-      id: '/cennik'
-      path: '/cennik'
-      fullPath: '/cennik'
-      preLoaderRoute: typeof CennikRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/bezpieczenstwo': {
-      id: '/bezpieczenstwo'
-      path: '/bezpieczenstwo'
-      fullPath: '/bezpieczenstwo'
-      preLoaderRoute: typeof BezpieczenstwoRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/agencja': {
@@ -334,32 +271,81 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AgencjaRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/bezpieczenstwo': {
+      id: '/bezpieczenstwo'
+      path: '/bezpieczenstwo'
+      fullPath: '/bezpieczenstwo'
+      preLoaderRoute: typeof BezpieczenstwoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/porownaj/estats-vs-whatsapp': {
-      id: '/porownaj/estats-vs-whatsapp'
-      path: '/porownaj/estats-vs-whatsapp'
-      fullPath: '/porownaj/estats-vs-whatsapp'
-      preLoaderRoute: typeof PorownajEstatsVsWhatsappRouteImport
+    '/cennik': {
+      id: '/cennik'
+      path: '/cennik'
+      fullPath: '/cennik'
+      preLoaderRoute: typeof CennikRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/porownaj/estats-vs-trello': {
-      id: '/porownaj/estats-vs-trello'
-      path: '/porownaj/estats-vs-trello'
-      fullPath: '/porownaj/estats-vs-trello'
-      preLoaderRoute: typeof PorownajEstatsVsTrelloRouteImport
+    '/flipy': {
+      id: '/flipy'
+      path: '/flipy'
+      fullPath: '/flipy'
+      preLoaderRoute: typeof FlipyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/porownaj/estats-vs-kalendarz-google': {
-      id: '/porownaj/estats-vs-kalendarz-google'
-      path: '/porownaj/estats-vs-kalendarz-google'
-      fullPath: '/porownaj/estats-vs-kalendarz-google'
-      preLoaderRoute: typeof PorownajEstatsVsKalendarzGoogleRouteImport
+    '/inwestor': {
+      id: '/inwestor'
+      path: '/inwestor'
+      fullPath: '/inwestor'
+      preLoaderRoute: typeof InwestorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marka': {
+      id: '/marka'
+      path: '/marka'
+      fullPath: '/marka'
+      preLoaderRoute: typeof MarkaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/o-nas': {
+      id: '/o-nas'
+      path: '/o-nas'
+      fullPath: '/o-nas'
+      preLoaderRoute: typeof ONasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prywatnosc': {
+      id: '/prywatnosc'
+      path: '/prywatnosc'
+      fullPath: '/prywatnosc'
+      preLoaderRoute: typeof PrywatnoscRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/regulamin': {
+      id: '/regulamin'
+      path: '/regulamin'
+      fullPath: '/regulamin'
+      preLoaderRoute: typeof RegulaminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/waitlista': {
+      id: '/waitlista'
+      path: '/waitlista'
+      fullPath: '/waitlista'
+      preLoaderRoute: typeof WaitlistaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wypisz': {
+      id: '/wypisz'
+      path: '/wypisz'
+      fullPath: '/wypisz'
+      preLoaderRoute: typeof WypiszRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/porownaj/estats-vs-arkusze-google': {
+      id: '/porownaj/estats-vs-arkusze-google'
+      path: '/porownaj/estats-vs-arkusze-google'
+      fullPath: '/porownaj/estats-vs-arkusze-google'
+      preLoaderRoute: typeof PorownajEstatsVsArkuszeGoogleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/porownaj/estats-vs-dysk-google': {
@@ -369,11 +355,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PorownajEstatsVsDyskGoogleRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/porownaj/estats-vs-arkusze-google': {
-      id: '/porownaj/estats-vs-arkusze-google'
-      path: '/porownaj/estats-vs-arkusze-google'
-      fullPath: '/porownaj/estats-vs-arkusze-google'
-      preLoaderRoute: typeof PorownajEstatsVsArkuszeGoogleRouteImport
+    '/porownaj/estats-vs-kalendarz-google': {
+      id: '/porownaj/estats-vs-kalendarz-google'
+      path: '/porownaj/estats-vs-kalendarz-google'
+      fullPath: '/porownaj/estats-vs-kalendarz-google'
+      preLoaderRoute: typeof PorownajEstatsVsKalendarzGoogleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/porownaj/estats-vs-trello': {
+      id: '/porownaj/estats-vs-trello'
+      path: '/porownaj/estats-vs-trello'
+      fullPath: '/porownaj/estats-vs-trello'
+      preLoaderRoute: typeof PorownajEstatsVsTrelloRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/porownaj/estats-vs-whatsapp': {
+      id: '/porownaj/estats-vs-whatsapp'
+      path: '/porownaj/estats-vs-whatsapp'
+      fullPath: '/porownaj/estats-vs-whatsapp'
+      preLoaderRoute: typeof PorownajEstatsVsWhatsappRouteImport
       parentRoute: typeof rootRouteImport
     }
   }

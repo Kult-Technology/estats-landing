@@ -2357,7 +2357,7 @@ function InvestorPage() {
             </div>
           </div>
         </section>
-        <section className="ivs">
+        <div className="ivs">
           <div className="ivw ivnum">
             <div data-rv="1">
               <span className="ive">Jedno konto, nie kilka arkuszy</span>
@@ -2523,7 +2523,7 @@ function InvestorPage() {
               </div>
             </div>
           </div>
-        </section>
+        </div>
         <section className="ivend">
           <div className="ivw">
             <h2 data-rv="1">
