@@ -43,6 +43,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://estats.pl/ambasador</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://estats.pl/waitlista</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>monthly</changefreq>

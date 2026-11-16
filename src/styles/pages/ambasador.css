@@ -1,0 +1,407 @@
+/*
+ * Program ambasadorów (/ambasador): the referral programme's page, laid out as ClickUp's affiliates page -
+ * the offer, the terms, how it works, the ambassador app, who it is for, the guidelines, the questions and
+ * the application. Every rule hangs on the page's own "am" classes, so the sheet changes nothing on the
+ * pages visited after it.
+ * Phone rules sit at the site's 760px; every hover rule is for a mouse only.
+ */
+
+/* ---------- the page: sections 160px apart, as on ClickUp's affiliates page ---------- */
+.am{color:#646464}
+/* a block rises into place the first time it scrolls in (use-reveal.ts); on a phone it rises less and
+   all at once, so nothing waits in an empty space */
+.am[data-js] [data-rv]{opacity:0;transform:translateY(20px)}
+.am[data-js] [data-rv][data-in]{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.23,1,.32,1),transform .8s cubic-bezier(.23,1,.32,1);transition-delay:calc(var(--d,0) * 90ms)}
+@media (max-width:760px){.am[data-js] [data-rv]{transform:translateY(12px)}.am[data-js] [data-rv][data-in]{transform:none;transition-duration:.6s,.7s;transition-delay:0s}}
+/* a card in a row that swipes sideways is shown as it is: one waiting off to the side would only rise in
+   mid-swipe */
+@media (max-width:1000px){.am[data-js] .amj3 [data-rv],.am[data-js] .amd3 [data-rv]{opacity:1;transform:none;transition:none}}
+.ams{padding:80px 0}
+.amhd{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:900px;margin:0 auto;text-align:center}
+.amhd .sub{max-width:680px;margin-top:2px}
+@media (max-width:760px){.ams{padding:40px 0}.am .h2{font-size:34px;line-height:40px;letter-spacing:-1.2px}.am .sub{font-size:16px;line-height:22px;letter-spacing:-.32px}}
+.amcard{border-radius:14px;background:#fff;box-shadow:rgba(79,79,79,.04) 0 12px 12px -6px,rgba(79,79,79,.04) 0 6px 6px -3px,rgba(79,79,79,.04) 0 3px 3px -1.5px,rgba(79,79,79,.04) 0 1px 1px -.5px,rgba(79,79,79,.07) 0 0 0 1px}
+.amlbl{font-family:"Sometype Mono",ui-monospace,Menlo,monospace;font-size:11px;line-height:16px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#4a4d55}
+.ammk{display:block;flex:none;width:22px;height:22px}
+/* the dotted ground behind a visual, as the home page's team diagram has it */
+.amdots{position:absolute;z-index:-1;left:0;top:0;right:0;bottom:0;background:radial-gradient(circle,rgba(16,42,90,.16) 1px,transparent 1.4px) 0 0/16px 16px;pointer-events:none}
+/* a commission's status, as the ambassador's panel colours it: in the hold, to be paid, paid */
+.ampl{display:inline-flex;flex:none;align-items:center;gap:5px;height:20px;padding:0 7px 0 6px;border-radius:5px;font-size:11.5px;line-height:16px;font-weight:500;letter-spacing:0;white-space:nowrap}
+.ampl::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:currentColor}
+.ampl svg{width:12px;height:12px;margin:0 -1px 0 -2px}
+.ampl-c::before{display:none}
+.ampl-b{background:rgba(0,112,243,.13);color:#005ecc}
+.ampl-b::before{background:#0070f3}
+.ampl-w{background:rgba(217,119,6,.1);color:#b45309}
+.ampl-w::before{background:#d97706}
+.ampl-s{background:rgba(22,163,74,.09);color:#107937}
+.ampl-s::before{background:#16a34a}
+.ampl-n{background:#f0f1f3;color:#4a4d55}
+.ampl-n::before{background:#9aa1ad}
+
+/* ---------- 1. hero: the offer, and the link with the accounts it brings ---------- */
+.amh{padding:72px 0 88px}
+.amhw{display:grid;grid-template-columns:minmax(0,1fr) 540px;align-items:center;gap:48px}
+@media (max-width:1000px){.amhw{grid-template-columns:minmax(0,1fr);gap:48px}.amhs{max-width:560px}}
+.amht{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.amh1{margin:0;font-size:60px;line-height:66px;letter-spacing:-2.1px;font-weight:700;color:#202020;text-wrap:balance}
+.amhs{margin:18px 0 0;max-width:470px;font-size:20px;line-height:28px;letter-spacing:-.4px;color:#646464;text-wrap:pretty}
+.amhb{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.amhn{margin:22px 0 0;font-size:14px;line-height:20px;letter-spacing:-.15px;color:#838383}
+.amhn a{color:#202020;font-weight:500;text-decoration:underline;text-decoration-color:#cdd0d5;text-underline-offset:3px}
+@media (hover:hover){.amhn a:hover{color:#202020;text-decoration-color:#202020}}
+.amhv{position:relative;width:540px;max-width:100%;aspect-ratio:540/510;--ws:.5}
+.amst{position:absolute;left:0;top:0;width:540px;height:510px;transform:scale(calc(var(--ws) * 2));transform-origin:0 0;border-radius:24px;overflow:hidden;isolation:isolate;background:radial-gradient(60% 70% at 50% 108%,rgba(0,112,243,.3),transparent 70%),radial-gradient(40% 50% at 8% 10%,rgba(124,58,237,.12),transparent 70%),radial-gradient(40% 50% at 94% 22%,rgba(20,184,166,.12),transparent 70%),linear-gradient(#f4f8ff,#dcebff)}
+.amst .amdots{-webkit-mask-image:radial-gradient(80% 70% at 50% 42%,#000 20%,transparent 85%);mask-image:radial-gradient(80% 70% at 50% 42%,#000 20%,transparent 85%)}
+.amwire{position:absolute;left:0;top:0;width:540px;height:510px;overflow:visible}
+.amwire path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.amwire .wl{stroke:#b4bfd0;stroke-width:1.5}
+.amwire .wp{stroke:#0070f3;stroke-width:2.4;stroke-dasharray:16 100;stroke-dashoffset:16;opacity:0}
+.amlk{position:absolute;left:50px;top:60px;width:440px;padding:14px 14px 0 16px}
+.amlkh{display:flex;align-items:center;gap:9px;font-size:13px;line-height:18px;font-weight:600;letter-spacing:-.1px;color:#202020}
+.amlkh .amlbl{display:inline-flex;align-items:center;height:22px;margin-left:auto;padding:0 8px;border-radius:6px;background:#f2f4f7}
+.amurl{display:flex;align-items:center;gap:10px;height:46px;margin-top:12px;padding:0 6px 0 12px;border-radius:10px;background:#f6f8fb;box-shadow:inset 0 0 0 1px #e5e9f0;font-size:14px;line-height:20px;letter-spacing:-.15px;color:#646464;white-space:nowrap}
+.amu{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.amu b{font-weight:600;color:#0070f3}
+.amcopy{display:grid;flex:none;margin-left:auto;height:34px;padding:0 12px;border-radius:8px;background:#202020;color:#fff;font-size:13px;line-height:16px;font-weight:600;letter-spacing:-.1px}
+.amcopy>span{grid-area:1/1;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.amcopy svg{width:14px;height:14px}
+.amcopy .c2{opacity:0}
+.amlkf{display:flex;align-items:center;justify-content:space-between;height:44px;margin-top:12px;border-top:1px solid #eef0f3;font-size:12.5px;line-height:16px;color:#838383}
+.amlkf b{font-weight:600;color:#202020}
+.amac{position:absolute;top:312px;width:148px;padding:12px}
+.amac1{left:26px}
+.amac2{left:196px}
+.amac3{left:366px}
+.amach{display:flex;align-items:center;justify-content:space-between}
+.amav{display:block;width:36px;height:36px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(79,79,79,.12)}
+.amac b{display:block;margin-top:10px;font-size:13px;line-height:18px;font-weight:600;letter-spacing:-.1px;color:#202020}
+.amac small{display:block;font-size:11.5px;line-height:16px;color:#838383;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amac .ampl{margin-top:10px}
+/* the loop, 8s: the link is copied, it runs down to the accounts and each lights as it arrives */
+.amst .c1{animation:amC1 8s var(--ease) infinite}
+.amst .c2{animation:amC2 8s var(--ease) infinite}
+.amwire .wp{animation:amWire 8s cubic-bezier(.45,0,.25,1) infinite}
+.amst .amac{animation:amHit 8s ease-out infinite}
+.amh[data-go="0"] .amst *{animation-play-state:paused}
+@keyframes amC1{0%,11%{opacity:1}13%,46%{opacity:0}48%,100%{opacity:1}}
+@keyframes amC2{0%,11%{opacity:0}13%,46%{opacity:1}48%,100%{opacity:0}}
+@keyframes amWire{0%,14%{stroke-dashoffset:16;opacity:0}15%{opacity:1}35%{stroke-dashoffset:-100;opacity:1}36%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes amHit{0%,34%{box-shadow:rgba(79,79,79,.04) 0 12px 12px -6px,rgba(79,79,79,.04) 0 6px 6px -3px,rgba(79,79,79,.07) 0 0 0 1px,0 0 0 0 rgba(0,112,243,0)}37%{box-shadow:rgba(79,79,79,.04) 0 12px 12px -6px,rgba(79,79,79,.04) 0 6px 6px -3px,rgba(0,112,243,.55) 0 0 0 1px,0 0 0 5px rgba(0,112,243,.14)}60%,100%{box-shadow:rgba(79,79,79,.04) 0 12px 12px -6px,rgba(79,79,79,.04) 0 6px 6px -3px,rgba(79,79,79,.07) 0 0 0 1px,0 0 0 0 rgba(0,112,243,0)}}
+@media (max-width:760px){
+.amh{padding:40px 0 0}
+.amhw{grid-template-columns:minmax(0,1fr);gap:40px}
+.amh1{font-size:40px;line-height:44px;letter-spacing:-1.6px;font-weight:650}
+.amhs{margin-top:14px;font-size:16px;line-height:22px;letter-spacing:-.32px}
+.amhb{width:100%;gap:10px;margin-top:28px}
+.amhb .btn{flex:1 1 100%}
+.amhn{margin-top:18px}
+/* the visual goes edge to edge, as ClickUp's hero image does on a phone */
+.amhv{width:auto;max-width:none;margin:0 -24px;--ws:.3611}
+.amst{border-radius:0}
+}
+
+/* ---------- 2. wynagrodzenie: the terms in four columns, as the home page's plans ---------- */
+.amtr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:56px}
+.amtc{display:flex;flex-direction:column;gap:10px;padding:6px 22px 10px;border-left:1px solid #e1e4e8}
+.amtc b{font-family:"Plus Jakarta Sans",-apple-system,Roboto,Helvetica,Arial,sans-serif;font-size:34px;line-height:1.2;letter-spacing:-.04em;font-weight:650;color:#000}
+.amtc p{margin:0;font-size:13.5px;line-height:19px;color:#646464;text-wrap:pretty}
+@media (max-width:760px){
+.amtr{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 0;margin-top:36px}
+.amtc{padding:4px 14px 6px}
+.amtc b{font-size:26px}
+}
+
+/* ---------- 3 and 5. cards with a visual on top: the steps, the audiences ---------- */
+.amj3,.amd3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
+.amjc{display:flex;flex-direction:column;min-width:0;padding:8px;border-radius:20px;background:#f6f7f9}
+.amjv{position:relative;display:flex;align-items:center;justify-content:center;height:244px;padding:16px;border-radius:14px;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#fbfcfe,#ecf1fa);box-shadow:inset 0 0 0 1px rgba(15,23,42,.05)}
+.amjv .amdots{opacity:.8;-webkit-mask-image:linear-gradient(180deg,transparent,#000 70%);mask-image:linear-gradient(180deg,transparent,#000 70%)}
+.amjt{padding:18px 16px 14px}
+.amjn{display:block;font-family:"Sometype Mono",ui-monospace,Menlo,monospace;font-size:12px;line-height:16px;font-weight:500;letter-spacing:.06em;color:#838383}
+.amjt h3{display:flex;align-items:center;gap:10px;margin:8px 0 0;font-size:20px;line-height:26px;letter-spacing:-.6px;font-weight:650;color:#202020}
+.amjt p{margin:6px 0 0;font-size:15px;line-height:22px;letter-spacing:-.15px;color:#646464;text-wrap:pretty}
+.amjt h3 i{display:flex;flex:none;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:#fff;box-shadow:0 0 0 1px rgba(15,23,42,.08);color:#202020}
+.amjt h3 svg{width:16px;height:16px}
+.amtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.amtags span{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px #e6e8ec;font-size:12.5px;line-height:16px;font-weight:500;color:#4a4d55}
+/* a piece of the ambassador's panel, drawn small */
+.ammini{width:100%;max-width:300px;padding:12px;font-size:12px;line-height:16px;color:#4a4d55;text-align:left}
+.ammh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 9px;border-bottom:1px solid #eef0f3;font-size:12.5px;line-height:18px;font-weight:600;color:#202020}
+.ammh em{font-style:normal;font-family:"Sometype Mono",ui-monospace,Menlo,monospace;font-size:11px;font-weight:500;color:#9a9a9a}
+.amrow{display:flex;align-items:center;gap:9px;min-height:46px;padding:0 2px;border-bottom:1px solid #f2f3f5}
+.amrow:last-child{border-bottom:0}
+.amrow>i{display:flex;flex:none;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:#f1f4f9;color:#4a4d55}
+.amrow>i svg{width:14px;height:14px}
+.amrow>span:not([class]){display:flex;flex:1 1 auto;flex-direction:column;min-width:0}
+.amrow b{font-size:12.5px;line-height:17px;font-weight:600;color:#202020;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amrow small{font-size:11px;line-height:15px;color:#8a8f98;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amrow small u{text-decoration:none;font-weight:500;color:#0070f3}
+.amrow.new{margin:0 -12px;padding:0 14px;background:#f3f7ff}
+.amib{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:4px;height:26px;min-width:26px;padding:0 7px;border-radius:7px;box-shadow:inset 0 0 0 1px #e3e6eb;font-size:11px;line-height:14px;font-weight:600;color:#4a4d55}
+.amib svg{width:13px;height:13px}
+.amib.on{background:#202020;box-shadow:none;color:#fff}
+.amhold{display:flex;align-items:center;gap:8px;margin-top:8px}
+.ambar{display:block;flex:none;width:64px;height:4px;border-radius:2px;background:rgba(10,10,10,.1);overflow:hidden}
+.ambar i{display:block;height:100%;border-radius:inherit;background:#0070f3}
+.amterm{font-size:11px;line-height:15px;color:#5d5d63;white-space:nowrap}
+.amcs{padding:12px 2px 2px}
+.amxfer{display:flex;align-items:center;gap:9px;margin-top:12px;padding:10px;border-radius:10px;background:#f7f9fc;box-shadow:inset 0 0 0 1px #e8ecf2}
+.amxfer>i{display:flex;flex:none;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:#fff;box-shadow:0 0 0 1px #e3e7ee;color:#202020}
+.amxfer>i svg{width:15px;height:15px}
+.amxfer>span:not([class]){display:flex;flex:1 1 auto;flex-direction:column;min-width:0}
+.amxfer b{font-size:12.5px;line-height:17px;font-weight:600;color:#202020}
+.amxfer small{font-size:11px;line-height:15px;color:#8a8f98;white-space:nowrap}
+/* a row of cards swipes sideways with the next one peeking, as ClickUp's do on a phone - and below
+   1000px, where three cards no longer fit their previews */
+@media (max-width:1000px){
+.amj3,.amd3{display:flex;gap:12px;margin:48px -24px 0;padding:0 24px 4px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;scrollbar-width:none}
+.amj3::-webkit-scrollbar,.amd3::-webkit-scrollbar{display:none}
+.amjc{flex:0 0 340px;scroll-snap-align:start}
+}
+@media (max-width:760px){
+.amj3,.amd3{margin-top:32px}
+.amjc{flex:0 0 90%}
+.amjv{height:224px;padding:10px}
+.ammini{padding:10px}
+.amrow{gap:8px}
+.amrow.new{margin:0 -10px;padding:0 12px}
+.amjt{padding:16px 12px 12px}
+}
+
+/* ---------- 4. panel ambasadora: the app's three views, walked by tabs ---------- */
+.amtabs{display:flex;justify-content:center;gap:8px;min-width:0;margin:36px 0 0;padding:0;border:0}
+.amtab{display:inline-flex;flex:none;align-items:center;gap:8px;height:40px;padding:0 16px 0 10px;border:0;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1px #e4e6ea;font-family:inherit;font-size:15px;line-height:20px;font-weight:550;letter-spacing:-.2px;color:#646464;cursor:pointer;transition:background-color .25s,color .25s,box-shadow .25s}
+.amtab[data-on="1"]{background:#202020;box-shadow:none;color:#fff}
+@media (hover:hover){.amtab:not([data-on="1"]):hover{background:rgba(0,0,0,.04)}}
+.amdial{display:block;width:20px;height:20px}
+.amdial svg{display:block;width:20px;height:20px;transform:rotate(-90deg)}
+.amdial circle{fill:none;stroke:currentColor;stroke-width:2.4}
+.amdial .tr{opacity:.25}
+.amdial .fl{stroke-linecap:round;stroke-dasharray:50.3 50.3;stroke-dashoffset:50.3}
+.amtab[data-on="1"] .amdial .fl{stroke-dashoffset:calc(50.3 * (1 - var(--vp,0)));transition:stroke-dashoffset .1s linear}
+@media (prefers-reduced-motion:reduce){.amtab[data-on="1"] .amdial .fl{stroke-dashoffset:0}}
+.amwin{position:relative;margin-top:24px;border-radius:16px;overflow:hidden;background:#eeeef0;box-shadow:0 40px 80px -40px rgba(10,30,80,.35),0 0 0 1px rgba(10,10,10,.08);text-align:left}
+.amwb{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;background:#f7f7f8;border-bottom:1px solid rgba(10,10,10,.07)}
+.amwb>i{width:10px;height:10px;border-radius:50%;background:#dcdde1}
+.amwb>span{display:flex;align-items:center;gap:6px;height:24px;margin:0 auto;padding:0 12px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 1px rgba(10,10,10,.08);font-size:12px;line-height:16px;color:#5d5d63}
+.amwb>span svg{width:12px;height:12px}
+.amapp{font-size:13px;line-height:18px;color:#0a0a0a}
+.amah{display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 14px}
+.amah>span{display:inline-flex;align-items:center;gap:10px;font-size:15px;line-height:20px;font-weight:600;letter-spacing:-.01em}
+.amah .ammk{width:24px;height:24px}
+.amah>div{display:flex;align-items:center;gap:10px}
+.ammenu{display:none;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(10,10,10,.12);font-size:12.5px;font-weight:500;color:#0a0a0a}
+.ammenu svg{width:14px;height:14px}
+.amme{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#0070f3;font-size:10.5px;font-weight:600;color:#fff}
+.amab{display:flex;gap:8px;padding:0 8px 8px}
+.amside{display:flex;flex:0 0 216px;flex-direction:column;padding:4px 4px 8px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgba(10,10,10,.1),0 1px 2px rgba(9,9,11,.05)}
+.amside>b{padding:10px 10px 4px;font-size:15px;line-height:20px;font-weight:600}
+.amnav{display:flex;flex-direction:column;gap:2px;padding:6px 2px 0}
+.amnv{display:flex;align-items:center;gap:8px;height:30px;padding:0 8px;border-radius:7px;font-size:13.5px;line-height:20px;color:#5d5d63}
+.amnv svg{width:16px;height:16px}
+.amnv em{margin-left:auto;font-style:normal;font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:500;color:#a1a1a1}
+.amsep{margin:8px 8px 4px;border-top:1px solid rgba(10,10,10,.08)}
+.amwin[data-view="o"] .amnv-o,.amwin[data-view="l"] .amnv-l,.amwin[data-view="a"] .amnv-a{background:rgba(10,10,10,.08);color:#0a0a0a}
+.ammain{display:grid;flex:1 1 auto;min-width:0;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgba(10,10,10,.1),0 1px 2px rgba(9,9,11,.05)}
+/* the three views share one cell, so the window keeps the tallest one's height as they change */
+.amv{position:relative;grid-area:1/1;min-width:0;padding:16px 24px 22px;visibility:hidden;opacity:0;transition:opacity .35s var(--ease),visibility 0s linear .35s}
+.amwin[data-view="o"] .amv-o,.amwin[data-view="l"] .amv-l,.amwin[data-view="a"] .amv-a{visibility:visible;opacity:1;transition:opacity .35s var(--ease)}
+.amcr{font-size:12px;line-height:16px;color:#5d5d63}
+.amvt{margin:10px 0 0;font-size:20px;line-height:26px;font-weight:600;letter-spacing:-.02em;color:#0a0a0a}
+.amvl{margin:2px 0 0;color:#5d5d63}
+.amvl b{font-weight:600;color:#0a0a0a}
+.amlb{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 12px 12px 16px;border-radius:12px;background:rgba(0,112,243,.06);box-shadow:inset 0 0 0 1px rgba(0,112,243,.12)}
+.amlb>span:not([class]){display:flex;flex:1 1 auto;flex-direction:column;min-width:0}
+.amlb small{font-size:12px;line-height:16px;color:#5d5d63}
+.amlb b{font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amlb b u{text-decoration:none;color:#0070f3}
+.ambt{display:inline-flex;flex:none;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:8px;background:#202020;font-size:12.5px;line-height:16px;font-weight:600;color:#fff;white-space:nowrap}
+.ambt svg{width:14px;height:14px}
+.ambt-g{background:#fff;box-shadow:inset 0 0 0 1px rgba(10,10,10,.12);color:#0a0a0a}
+.amfig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.amfg{padding:12px 14px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(10,10,10,.1)}
+.amfg small{display:block;font-size:12px;line-height:16px;color:#5d5d63}
+.amfg b{display:block;margin-top:4px;font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.amfg span{display:block;font-size:12px;line-height:16px;color:#5d5d63}
+.amcols{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.amsh{padding:12px 14px 4px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(10,10,10,.1)}
+.amsh>b{display:block;margin-bottom:6px;font-size:13px;line-height:18px;font-weight:600}
+.amev{display:flex;align-items:center;gap:10px;min-height:46px;border-top:1px solid rgba(10,10,10,.06)}
+.amev>i{display:flex;flex:none;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:#f1f3f6;color:#4a4d55}
+.amev>i svg{width:15px;height:15px}
+.amev>span:not([class]){display:flex;flex:1 1 auto;flex-direction:column;min-width:0}
+.amev>span:not([class]) b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amev>span:not([class]) small{font-size:12px;line-height:16px;color:#5d5d63}
+.amev time{font-size:12px;line-height:16px;color:#5d5d63;white-space:nowrap}
+.amtool{display:flex;align-items:center;gap:8px;margin-top:14px}
+.amseg2{display:inline-flex;padding:2px;border-radius:8px;background:#f1f2f4}
+.amseg2>span{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:6px;font-size:12.5px;line-height:16px;font-weight:500;color:#5d5d63;white-space:nowrap}
+.amseg2>span.on{background:#fff;box-shadow:0 1px 2px rgba(9,9,11,.08),0 0 0 1px rgba(10,10,10,.06);color:#0a0a0a}
+.amseg2 em{font-style:normal;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#a1a1a1}
+.amsrch{display:inline-flex;align-items:center;gap:6px;width:200px;height:30px;margin-left:auto;padding:0 10px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(10,10,10,.12);font-size:12.5px;color:#a1a1a1}
+.amsrch svg{width:14px;height:14px}
+.amtb{margin-top:12px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(10,10,10,.1);overflow:hidden}
+.amtrw{display:grid;align-items:center;gap:12px;min-height:50px;padding:0 14px;border-top:1px solid rgba(10,10,10,.06)}
+.amtrw:first-child{border-top:0}
+.amtrw.amth{min-height:34px;background:#f9f9f9;font-size:12px;color:#5d5d63}
+.amtl .amtrw{grid-template-columns:minmax(0,1fr) minmax(0,2fr) 90px 86px}
+.amta .amtrw{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 72px minmax(0,1.6fr)}
+.amtrw>b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amtrw>span{min-width:0;color:#5d5d63;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amtrw>span u{text-decoration:none;font-weight:500;color:#0070f3}
+.amtrw .amact{display:flex;justify-content:flex-end;gap:6px}
+.amcst{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:8px 0}
+.amcst .amhold{margin-top:0}
+.amqr{position:absolute;right:24px;bottom:22px;width:212px;padding:12px;border-radius:12px;background:#fff;box-shadow:0 0 1px 0 rgba(10,10,10,.3),0 16px 32px -12px rgba(9,9,11,.25)}
+.amqr>b{display:block;font-size:12.5px;line-height:16px;font-weight:600}
+.amqr>small{display:block;font-size:11.5px;line-height:15px;color:#5d5d63}
+.amqr svg{display:block;width:96px;height:96px;margin:10px auto}
+.amqr>span{display:flex;gap:4px}
+.amqr>span i{flex:1;display:flex;align-items:center;justify-content:center;height:24px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(10,10,10,.12);font-style:normal;font-size:11px;font-weight:500;color:#0a0a0a}
+.amqr>span i.on{background:#202020;box-shadow:none;color:#fff}
+@media (max-width:899px){.amside{display:none}.ammenu{display:inline-flex}}
+@media (max-width:760px){
+.amtabs{gap:6px;margin-top:28px}
+.amtab{height:38px;padding:0 12px;font-size:14px}
+.amdial{display:none}
+.amwin{margin:18px -8px 0;border-radius:14px}
+.amwb{height:34px}
+.amwb>span{font-size:11.5px}
+.amab{padding:0 6px 6px}
+.amv{padding:14px 14px 16px}
+.amcols{grid-template-columns:minmax(0,1fr)}
+.amlb{flex-wrap:wrap;padding:12px}
+.amlb>span:not([class]){flex-basis:100%;margin-bottom:2px}
+.amcols .amsh:last-child,.amsrch,.amqr,.amtrw .amact,.amtl .amth,.amta .amth{display:none}
+.amtl .amtrw{grid-template-columns:minmax(0,1fr) auto;row-gap:0;padding:8px 14px}
+.amtl .amtrw>span{grid-column:1/-1;grid-row:2}
+.amta .amtrw{grid-template-columns:minmax(0,1fr) auto;row-gap:6px;padding:12px 14px}
+.amta .amtrw>span:nth-child(2),.amta .amtrw>span:nth-child(3){display:none}
+.amta .amcst{display:contents}
+.amta .amcst>.ampl{grid-column:2;grid-row:1}
+.amta .amcst>.amhold,.amta .amcst>.amterm{grid-column:1/-1;grid-row:2}
+.amta .amtrw:nth-child(n+6),.amtl .amtrw:nth-child(n+5){display:none}
+.amv-a .amseg2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+.amv-a .amseg2>span{justify-content:center;padding:0 4px;font-size:12px}
+.amv-a .amseg2 em{display:none}
+}
+
+/* ---------- 5. dla kogo: three audiences and how each shares the link ---------- */
+.amslide{position:relative;width:100%;max-width:300px;aspect-ratio:16/9;padding:14px 16px;border-radius:12px;overflow:hidden;background:radial-gradient(90% 100% at 90% 115%,rgba(0,112,243,.55),transparent 60%),linear-gradient(160deg,#16233f,#0a1226);box-shadow:0 24px 40px -22px rgba(4,12,40,.7);color:#fff;text-align:left}
+.amslide .amlbl{color:#9fc6ff}
+.amslide>b{display:block;max-width:min(160px,calc(100% - 80px));margin-top:8px;font-family:"Plus Jakarta Sans",-apple-system,Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:21px;font-weight:700;letter-spacing:-.4px}
+.amcam{position:absolute;left:14px;bottom:12px;width:46px;height:46px;border-radius:10px;object-fit:cover;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.amqrb{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 7px 5px;border-radius:9px;background:#fff;color:#202020;font-size:9px;line-height:11px;font-weight:600;letter-spacing:-.05px}
+.amqrb svg{display:block;width:62px;height:62px}
+.amchat{display:flex;flex-direction:column;gap:8px;width:100%;max-width:300px;text-align:left}
+.ammsg{display:flex;align-items:flex-end;gap:8px}
+.ammsg img{width:26px;height:26px;border-radius:50%;object-fit:cover}
+.ammsg p{margin:0;max-width:230px;padding:9px 12px;border-radius:14px 14px 14px 4px;background:#fff;box-shadow:rgba(79,79,79,.06) 0 4px 10px -4px,rgba(79,79,79,.08) 0 0 0 1px;font-size:12.5px;line-height:17px;color:#202020}
+.ammsg.out{justify-content:flex-end}
+.ammsg.out p{border-radius:14px 14px 4px 14px;background:#0070f3;box-shadow:none;color:#fff}
+.ammsg.out u{display:block;margin-top:3px;text-decoration:underline;text-underline-offset:2px;font-weight:600}
+.ampv{display:flex;align-items:center;gap:8px;margin:6px -4px -3px;padding:7px 8px;border-radius:9px;background:rgba(255,255,255,.14)}
+.ampv img{width:22px;height:22px}
+.ampv span{display:flex;flex-direction:column;min-width:0;font-size:11px;line-height:14px}
+.ampv b{font-weight:600}
+.amseg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin-top:10px;padding:2px;border-radius:8px;background:#f1f2f4}
+.amseg span{display:flex;align-items:center;justify-content:center;height:28px;border-radius:6px;font-size:12px;font-weight:500;color:#5d5d63}
+.amseg span.on{background:#fff;box-shadow:0 1px 2px rgba(9,9,11,.08),0 0 0 1px rgba(10,10,10,.06);color:#0a0a0a}
+.amkv{display:flex;flex-direction:column;margin-top:10px;padding:0 2px}
+.amkv small{font-size:11px;line-height:15px;color:#8a8f98}
+.amkv b{font-size:13px;line-height:18px;font-weight:600;color:#202020}
+.amfile{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 10px;border-radius:9px;box-shadow:inset 0 0 0 1px #e6e9ef;font-size:12px;line-height:16px;color:#202020}
+.amfile svg{width:16px;height:16px;color:#d93025}
+.amfile>span:not([class]){flex:1 1 auto;min-width:0;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- 6. zasady polecania: do and do not, as ClickUp's guidelines ---------- */
+.amz2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:48px}
+.amzc{padding:34px 40px 38px;border-radius:20px;background:#f8f9fa}
+.amzc h3{display:flex;align-items:center;gap:12px;margin:0;font-size:22px;line-height:28px;letter-spacing:-.6px;font-weight:650;color:#202020}
+.amzc h3 i{display:flex;flex:none;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%}
+.amzc h3 svg{width:16px;height:16px}
+.amzy h3 i{background:rgba(22,163,74,.12);color:#15803d}
+.amzn h3 i{background:rgba(220,38,38,.1);color:#c11f1f}
+.amzc ul{display:flex;flex-direction:column;gap:14px;margin:22px 0 0;padding:0;list-style:none}
+.amzc li{display:flex;gap:12px;font-size:16px;line-height:24px;letter-spacing:-.2px;color:#4a4d55;text-wrap:pretty}
+.amzc li svg{width:18px;height:18px;margin-top:3px}
+.amzy li svg{color:#16a34a}
+.amzn li svg{color:#dc2626}
+.amzc li a{color:#202020;text-decoration:underline;text-decoration-color:#cdd0d5;text-underline-offset:3px}
+@media (max-width:760px){
+.amz2{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:32px}
+.amzc{padding:26px 22px 28px}
+.amzc h3{font-size:20px;line-height:26px}
+.amzc li{font-size:15px;line-height:22px}
+}
+
+/* ---------- 7. pytania: the answers in cards, three to a row of even height ---------- */
+.amfq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
+.amfc{padding:26px 28px 28px;border-radius:14px;background:#fff;border:1px solid #e8e8e8;box-shadow:0 4px 10px rgba(0,0,0,.05)}
+.amfc h3{margin:0;font-size:17px;line-height:24px;letter-spacing:-.4px;font-weight:650;color:#202020}
+.amfc p{margin:10px 0 0;font-size:15px;line-height:22px;letter-spacing:-.15px;color:#646464;text-wrap:pretty}
+.amfc a{font-weight:500}
+@media (max-width:1000px){.amfq{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.amfq{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:32px}.amfc{padding:22px 22px 24px}}
+/* the line under a section: where to go next */
+.amfoot{margin:28px 0 0;text-align:center;font-size:15px;line-height:22px;letter-spacing:-.15px;color:#707070;text-wrap:pretty}
+.amfoot a{font-weight:600}
+@media (max-width:760px){.amfoot{margin-top:20px;font-size:14px}}
+
+/* ---------- 8. zgłoszenie: the application, on the hero's blue ground ---------- */
+.amgp{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 500px;gap:56px;align-items:start;padding:72px 64px;border-radius:32px;overflow:hidden;isolation:isolate;background:radial-gradient(60% 70% at 30% 112%,rgba(0,112,243,.26),transparent 70%),radial-gradient(40% 50% at 6% 8%,rgba(124,58,237,.1),transparent 70%),linear-gradient(#f4f8ff,#dcebff)}
+.amgp .amdots{-webkit-mask-image:radial-gradient(70% 80% at 25% 40%,#000 15%,transparent 80%);mask-image:radial-gradient(70% 80% at 25% 40%,#000 15%,transparent 80%)}
+.amgl{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-top:6px}
+.amgl .sub{max-width:430px;margin-top:2px}
+.amsteps{display:flex;flex-direction:column;margin:26px 0 0;padding:0;list-style:none}
+.amstep{display:flex;gap:14px}
+.amrail{display:flex;flex-direction:column;align-items:center}
+.amrail b{display:flex;flex:none;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,112,243,.22);font-family:"Sometype Mono",ui-monospace,Menlo,monospace;font-size:12px;line-height:1;font-weight:600;color:#005ecc}
+.amrail i{flex:1;width:1px;margin:4px 0;background:rgba(0,112,243,.35)}
+.amstep>span{display:flex;flex-direction:column;padding:3px 0 20px}
+.amstep:last-child>span{padding-bottom:0}
+.amstep strong{font-size:16px;line-height:22px;font-weight:600;letter-spacing:-.2px;color:#202020}
+.amstep small{font-size:14px;line-height:20px;color:#646464}
+.amform{display:grid;padding:30px 34px 28px;border-radius:24px;background:#fff;box-shadow:0 30px 60px -30px rgba(4,20,70,.35),0 0 0 1px rgba(10,30,90,.06)}
+/* the form and its answer share one cell, so the card keeps its height when it is sent */
+.amform>form,.amform>.amdone{grid-area:1/1;min-width:0}
+.amform[data-sent="1"]>form,.amform:not([data-sent="1"])>.amdone{visibility:hidden}
+.amfl{display:block;margin:16px 0 6px;font-size:12px;line-height:16px;font-weight:500;color:#646464}
+.amfl:first-child{margin-top:0}
+.amfl i{font-style:normal;color:#d93025}
+.amfl em{font-style:normal;color:#a1a1a1}
+.amin{display:block;width:100%;height:44px;padding:10px 14px;border:1px solid #d6d8e4;border-radius:10px;outline:0;background:#fff;font-family:inherit;font-size:14px;line-height:22px;font-weight:500;color:#2a2e34}
+.amin::placeholder{color:#a9adb6;font-weight:400}
+textarea.amin{height:80px;resize:none}
+@media (hover:hover){.amin:hover{border-color:#b4b4d8}}
+.amin:focus{border-color:#202020;box-shadow:0 0 0 3px rgba(32,32,32,.08)}
+.amin[data-bad="1"]{border-color:#d93025;box-shadow:0 0 0 3px rgba(217,48,37,.1)}
+.amer{display:none;margin:6px 0 0;font-size:12px;line-height:16px;color:#b42318}
+.amer[data-on="1"]{display:block}
+.amck[data-bad="1"]{color:#b42318}
+.amchips{display:flex;flex-wrap:wrap;gap:6px}
+.amchip{position:relative;display:inline-flex;align-items:center;height:34px;padding:0 12px;border-radius:9px;box-shadow:inset 0 0 0 1px #d6d8e4;font-size:13px;line-height:18px;font-weight:500;color:#4a4d55;cursor:pointer}
+.amchip input{position:absolute;opacity:0;pointer-events:none}
+.amchip[data-on="1"]{background:#202020;box-shadow:none;color:#fff}
+.amchip:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.amck{display:flex;align-items:flex-start;gap:10px;margin-top:18px;font-size:13.5px;line-height:20px;color:#646464}
+.amck input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:#202020}
+.amck a{color:#333;text-decoration:underline;text-underline-offset:3px}
+.amgo{display:flex;align-items:center;justify-content:center;width:100%;height:48px;margin-top:20px;border:0;border-radius:12px;background:#202020;font-family:inherit;font-size:18px;line-height:24px;font-weight:650;letter-spacing:-.36px;color:#fff;cursor:pointer;transition:background-color .08s,transform .12s}
+.amgo[disabled]{cursor:default;opacity:.7}
+@media (hover:hover){.amgo:not([disabled]):hover{background:#000}.amgo:not([disabled]):active{transform:scale(.985)}.amchip:not([data-on="1"]):hover{box-shadow:inset 0 0 0 1px #b4b8c8}}
+.amnote{margin:12px 0 0;text-align:center;font-size:12px;line-height:18px;color:#838383}
+.amdone{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 8px;text-align:center}
+.amdone>i{display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin-bottom:16px;border-radius:50%;background:#e6f7ef;color:#08724f}
+.amdone>i svg{width:26px;height:26px}
+.amdone h3{margin:0 0 6px;font-size:24px;line-height:30px;font-weight:700;letter-spacing:-.04em;color:#202020}
+.amdone p{margin:0;max-width:340px;font-size:15px;line-height:23px;color:#646464}
+.amdone p b{font-weight:600;color:#202020}
+.amdone a{margin-top:18px;font-size:14px;line-height:20px;font-weight:600}
+@media (max-width:1000px){.amgp{grid-template-columns:minmax(0,1fr);gap:40px}.amform{max-width:560px}}
+@media (max-width:760px){
+.amgp{grid-template-columns:minmax(0,1fr);gap:32px;margin:0 -12px;padding:40px 16px 16px;border-radius:24px}
+.amgl{padding:0 4px}
+.amform{padding:24px 20px 22px;border-radius:20px}
+}

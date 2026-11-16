@@ -170,6 +170,9 @@ export function SiteFooter({ variant = "light" }: SiteFooterProps) {
               O nas
             </Link>
             <Away href={KULT_TECHNOLOGY_URL}>Kult Technology</Away>
+            <Link className="fl" to="/ambasador">
+              Ambasadorzy
+            </Link>
             <Link className="fl" to="/cennik">
               Cennik
             </Link>

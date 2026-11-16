@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AgencjaRouteImport } from './routes/agencja'
+import { Route as AmbasadorRouteImport } from './routes/ambasador'
 import { Route as BezpieczenstwoRouteImport } from './routes/bezpieczenstwo'
 import { Route as CennikRouteImport } from './routes/cennik'
 import { Route as FlipyRouteImport } from './routes/flipy'
@@ -35,6 +36,11 @@ const IndexRoute = IndexRouteImport.update({
 const AgencjaRoute = AgencjaRouteImport.update({
   id: '/agencja',
   path: '/agencja',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AmbasadorRoute = AmbasadorRouteImport.update({
+  id: '/ambasador',
+  path: '/ambasador',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BezpieczenstwoRoute = BezpieczenstwoRouteImport.update({
@@ -120,6 +126,7 @@ const PorownajEstatsVsWhatsappRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/agencja': typeof AgencjaRoute
+  '/ambasador': typeof AmbasadorRoute
   '/bezpieczenstwo': typeof BezpieczenstwoRoute
   '/cennik': typeof CennikRoute
   '/flipy': typeof FlipyRoute
@@ -139,6 +146,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/agencja': typeof AgencjaRoute
+  '/ambasador': typeof AmbasadorRoute
   '/bezpieczenstwo': typeof BezpieczenstwoRoute
   '/cennik': typeof CennikRoute
   '/flipy': typeof FlipyRoute
@@ -159,6 +167,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/agencja': typeof AgencjaRoute
+  '/ambasador': typeof AmbasadorRoute
   '/bezpieczenstwo': typeof BezpieczenstwoRoute
   '/cennik': typeof CennikRoute
   '/flipy': typeof FlipyRoute
@@ -180,6 +189,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/agencja'
+    | '/ambasador'
     | '/bezpieczenstwo'
     | '/cennik'
     | '/flipy'
@@ -199,6 +209,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/agencja'
+    | '/ambasador'
     | '/bezpieczenstwo'
     | '/cennik'
     | '/flipy'
@@ -218,6 +229,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/agencja'
+    | '/ambasador'
     | '/bezpieczenstwo'
     | '/cennik'
     | '/flipy'
@@ -238,6 +250,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AgencjaRoute: typeof AgencjaRoute
+  AmbasadorRoute: typeof AmbasadorRoute
   BezpieczenstwoRoute: typeof BezpieczenstwoRoute
   CennikRoute: typeof CennikRoute
   FlipyRoute: typeof FlipyRoute
@@ -269,6 +282,13 @@ declare module '@tanstack/react-router' {
       path: '/agencja'
       fullPath: '/agencja'
       preLoaderRoute: typeof AgencjaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ambasador': {
+      id: '/ambasador'
+      path: '/ambasador'
+      fullPath: '/ambasador'
+      preLoaderRoute: typeof AmbasadorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bezpieczenstwo': {
@@ -382,6 +402,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AgencjaRoute: AgencjaRoute,
+  AmbasadorRoute: AmbasadorRoute,
   BezpieczenstwoRoute: BezpieczenstwoRoute,
   CennikRoute: CennikRoute,
   FlipyRoute: FlipyRoute,

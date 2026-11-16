@@ -3,6 +3,10 @@
 export const APP_URL = "https://app.estats.pl";
 export const APP_LOGIN_URL = `${APP_URL}/login`;
 
+// The ambassador programme is its own app: its sign-in, and the rules anyone can read before joining
+export const AMBASSADOR_URL = "https://ambassador.estats.pl";
+export const AMBASSADOR_RULES_URL = `${AMBASSADOR_URL}/rules`;
+
 // Help centre and the public feedback board (ideas and the changelog), linked from the
 // navigation and the footer of every page
 export const HELP_URL = "https://help.estats.pl";
