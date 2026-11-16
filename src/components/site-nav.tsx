@@ -9,9 +9,6 @@ import {
   IconChevronDown,
   IconFolder,
   IconLayoutList,
-  IconProductAgency,
-  IconProductFlips,
-  IconProductInvestor,
   IconShieldCheck,
   type IconProps,
 } from "./icons";
@@ -41,33 +38,99 @@ const featureIcon = (children: ReactNode) => (
   </svg>
 );
 
-const tileIcon = (children: ReactNode) => (
-  <svg width="22" height="22" strokeWidth="1.5" {...stroke}>
-    {children}
-  </svg>
-);
+// ClickUp's menu icons: a solid black glyph standing on its own, no tile, 40px. Under the pointer it turns
+// Estats blue (ClickUp swaps in an "-active" picture). Drawn on a 24-unit grid: the products'
+// own marks and a developer's buildings. "line" parts are strokes, "even" ones have holes cut out.
+type Shape = { d: string; even?: boolean; line?: boolean };
+const GLYPHS = {
+  flips: [
+    {
+      even: true,
+      d: "M10.05 2.75a3 3 0 0 1 3.9 0l7.6 6.6c1.45 1.25.6 3.6-1.25 3.75v5.4A3.5 3.5 0 0 1 16.8 22H7.2a3.5 3.5 0 0 1-3.5-3.5v-5.4c-1.85-.15-2.7-2.5-1.25-3.75z M12 10.2c.4 2.1 1.6 3.3 3.7 3.7-2.1.4-3.3 1.6-3.7 3.7-.4-2.1-1.6-3.3-3.7-3.7 2.1-.4 3.3-1.6 3.7-3.7z",
+    },
+  ],
+  investor: [
+    {
+      even: true,
+      d: "M9.4 8.5a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0-13 0z M13.25 10.3a.9.9 0 0 0 1.27 1.27l2.48-2.48V10a.9.9 0 0 0 1.8 0V6.6a.9.9 0 0 0-.9-.9h-3.4a.9.9 0 0 0 0 1.8h1.23z",
+    },
+    { d: "M8.51 9.78A4.6 4.6 0 1 0 14.36 15.84A7.5 7.5 0 0 1 8.51 9.78z" },
+    { d: "M4.63 15.3A3 3 0 1 0 8.17 19.36A5.6 5.6 0 0 1 4.63 15.3z" },
+  ],
+  agency: [
+    { line: true, d: "M4 21V10a8 8 0 0 1 16 0v11" },
+    {
+      even: true,
+      d: "M8.3 6.25l7.6 2.2A1.5 1.5 0 0 1 17 9.9v11.6a1.5 1.5 0 0 1-1.9 1.45l-7.6-2.2A1.5 1.5 0 0 1 6.4 19.3V7.7a1.5 1.5 0 0 1 1.9-1.45zM14 13.6a1 1 0 0 0-1 1v1a1 1 0 1 0 2 0v-1a1 1 0 0 0-1-1z",
+    },
+  ],
+  developer: [
+    {
+      even: true,
+      d: "M5.1 3h6.8a1.6 1.6 0 0 1 1.6 1.6V21.5h-10V4.6A1.6 1.6 0 0 1 5.1 3z M5.6 6h2v2h-2z M9.4 6h2v2h-2z M5.6 9.8h2v2h-2z M9.4 9.8h2v2h-2z M5.6 13.6h2v2h-2z M9.4 13.6h2v2h-2z M7.4 17.6h2.2v3.9h-2.2z M16.2 9h2.7a1.6 1.6 0 0 1 1.6 1.6V21.5h-5.9V10.6A1.6 1.6 0 0 1 16.2 9z M16.55 12h2v2h-2z M16.55 15.6h2v2h-2z",
+    },
+  ],
+} satisfies Record<string, Shape[]>;
+type Glyph = keyof typeof GLYPHS;
+
+// The glyph twice: in the ink, and in Estats blue, which fades in over it on hover
+function NavGlyph({ name }: { name: Glyph }) {
+  const shapes: readonly Shape[] = GLYPHS[name];
+  const draw = (layer: "k" | "g") => (
+    <g className={layer}>
+      {shapes.map((s, i) =>
+        s.line ? (
+          <path
+            key={i}
+            className="s"
+            d={s.d}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+          />
+        ) : (
+          <path key={i} d={s.d} fill="currentColor" fillRule={s.even ? "evenodd" : undefined} />
+        ),
+      )}
+    </g>
+  );
+  return (
+    <span className="nvgl" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="40" height="40">
+        {draw("k")}
+        {draw("g")}
+      </svg>
+    </span>
+  );
+}
 
 const PRODUCTS = [
   {
     to: "/flipy",
-    tile: "t-f",
-    icon: <IconProductFlips width="22" height="22" aria-hidden="true" />,
+    glyph: "flips",
     title: "Flipy",
-    desc: "Mieszkania od zakupu po sprzedaż",
+    desc: "Zarządzanie flipami nieruchomości",
   },
   {
     to: "/inwestor",
-    tile: "t-i",
-    icon: <IconProductInvestor width="22" height="22" aria-hidden="true" />,
+    glyph: "investor",
     title: "Inwestor",
-    desc: "Twoje inwestycje, zysk i kapitał",
+    desc: "Zarządzanie inwestycjami we flipy",
   },
   {
     to: "/agencja",
-    tile: "t-a",
-    icon: <IconProductAgency width="22" height="22" aria-hidden="true" />,
+    glyph: "agency",
     title: "Agencja",
-    desc: "Klienci, kalendarz i prowizje",
+    desc: "Zarządzanie biurem nieruchomości",
+    soon: true,
+  },
+  // No page yet: listed, not linked
+  {
+    to: null,
+    glyph: "developer",
+    title: "Deweloper",
+    desc: "Zarządzanie wykańczanymi lokalami",
     soon: true,
   },
 ] as const;
@@ -190,55 +253,24 @@ const FEATURES = [
   },
 ] as const;
 
-// "Rozwiązania": who Estats is for. Each audience leads to the page of its product; developers have
-// no page yet.
-const AUDIENCES = [
+// "Rozwiązania": what Estats takes the place of - each leads to its comparison page - and what partners
+// need. Plain links, as ClickUp's Solutions columns are; the products have their own menu.
+const SOLUTIONS = [
   {
-    title: "Dla kogo",
+    title: "Zamiast…",
     items: [
-      {
-        to: "/flipy",
-        tile: "t-f",
-        icon: <IconProductFlips width="22" height="22" aria-hidden="true" />,
-        title: "Dla flipperów",
-        desc: "Więcej flipów naraz, bez chaosu",
-      },
-      {
-        to: "/inwestor",
-        tile: "t-i",
-        icon: <IconProductInvestor width="22" height="22" aria-hidden="true" />,
-        title: "Dla inwestorów",
-        desc: "Wkład i zysk bez dopytywania flippera",
-      },
+      { to: "/porownaj/estats-vs-arkusze-google", label: "Arkuszy Google" },
+      { to: "/porownaj/estats-vs-whatsapp", label: "WhatsAppa" },
+      { to: "/porownaj/estats-vs-trello", label: "Trello" },
+      { to: "/porownaj/estats-vs-dysk-google", label: "Dysku Google" },
+      { to: "/porownaj/estats-vs-kalendarz-google", label: "Kalendarza Google" },
     ],
   },
   {
-    title: "Już niedługo",
+    title: "Dla partnerów",
     items: [
-      {
-        to: "/agencja",
-        tile: "t-a",
-        icon: <IconProductAgency width="22" height="22" aria-hidden="true" />,
-        title: "Dla biur nieruchomości",
-        desc: "Klienci, rezerwacje i prowizje",
-        soon: true,
-      },
-      {
-        to: null,
-        tile: "t-d",
-        icon: (
-          <svg width="20" height="20" strokeWidth="1.8" {...stroke}>
-            <path d="M8 9l5 5v7h-5v-4m0 4h-5v-7l5 -5m1 1v-6a1 1 0 0 1 1 -1h10a1 1 0 0 1 1 1v17h-8" />
-            <path d="M13 7l0 .01" />
-            <path d="M17 7l0 .01" />
-            <path d="M17 11l0 .01" />
-            <path d="M17 15l0 .01" />
-          </svg>
-        ),
-        title: "Deweloper",
-        desc: "Dla deweloperów i firm wykończeniowych",
-        soon: true,
-      },
+      { to: "/ambasador", label: "Program ambasadorów" },
+      { to: "/marka", label: "Materiały marki" },
     ],
   },
 ] as const;
@@ -250,28 +282,10 @@ const HELP = [
       {
         href: HELP_URL,
         title: "Centrum pomocy",
-        desc: "Wdrożenie, filmy i artykuły",
-        icon: tileIcon(
-          <>
-            <path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
-            <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
-            <path d="M15 15l3.35 3.35" />
-            <path d="M9 15l-3.35 3.35" />
-            <path d="M5.65 5.65l3.35 3.35" />
-            <path d="M18.35 5.65l-3.35 3.35" />
-          </>,
-        ),
       },
       {
         href: CONTACT_URL,
         title: "Kontakt",
-        desc: "Napisz do zespołu Estats",
-        icon: tileIcon(
-          <>
-            <path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" />
-            <path d="M3 7l9 6l9 -6" />
-          </>,
-        ),
       },
     ],
   },
@@ -281,22 +295,10 @@ const HELP = [
       {
         href: CHANGELOG_URL,
         title: "Co nowego",
-        desc: "Ważne zmiany w Estats",
-        icon: tileIcon(
-          <path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245" />,
-        ),
       },
       {
         href: FEEDBACK_URL,
         title: "Zgłoś pomysł",
-        desc: "Głosuj na kolejne funkcje",
-        icon: tileIcon(
-          <>
-            <path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7" />
-            <path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3" />
-            <path d="M9.7 17l4.6 0" />
-          </>,
-        ),
       },
     ],
   },
@@ -409,10 +411,17 @@ export function SiteNav({ variant = "light" }: SiteNavProps) {
     };
   }, []);
 
-  const audience = (item: (typeof AUDIENCES)[number]["items"][number], mobile: boolean) => {
+  const solution = (item: (typeof SOLUTIONS)[number]["items"][number], mobile: boolean) => (
+    <Link key={item.to} className={mobile ? "nvmf" : "nvfi"} to={item.to}>
+      {item.label}
+    </Link>
+  );
+
+  const product = (item: (typeof PRODUCTS)[number], mobile: boolean) => {
+    const className = mobile ? "nvmp" : "nvpi";
     const body = (
       <>
-        <span className={`ptile ${item.tile}`}>{item.icon}</span>
+        <NavGlyph name={item.glyph} />
         <span className="nvpc">
           <span className={mobile ? "nvmt" : "nvpt"}>
             {item.title}
@@ -422,7 +431,6 @@ export function SiteNav({ variant = "light" }: SiteNavProps) {
         </span>
       </>
     );
-    const className = mobile ? "nvmp" : "nvpi";
     return item.to ? (
       <Link key={item.title} className={className} to={item.to}>
         {body}
@@ -434,26 +442,10 @@ export function SiteNav({ variant = "light" }: SiteNavProps) {
     );
   };
 
-  const product = (item: (typeof PRODUCTS)[number], mobile: boolean) => (
-    <Link key={item.to} className={mobile ? "nvmp" : "nvpi"} to={item.to}>
-      <span className={`ptile ${item.tile}`}>{item.icon}</span>
-      <span className="nvpc">
-        <span className={mobile ? "nvmt" : "nvpt"}>
-          {item.title}
-          {"soon" in item && soonBadge}
-        </span>
-        <span className="nvpd">{item.desc}</span>
-      </span>
-    </Link>
-  );
-
+  // Help is a list of plain links, as ClickUp's Learn menu is
   const helpItem = (item: (typeof HELP)[number]["items"][number], mobile: boolean) => (
-    <a key={item.href} className={mobile ? "nvmp" : "nvpi"} href={item.href}>
-      <span className="nvtile">{item.icon}</span>
-      <span className="nvpc">
-        <span className={mobile ? "nvmt" : "nvpt"}>{item.title}</span>
-        <span className="nvpd">{item.desc}</span>
-      </span>
+    <a key={item.href} className={mobile ? "nvmf" : "nvfi"} href={item.href}>
+      {item.title}
     </a>
   );
 
@@ -577,12 +569,10 @@ export function SiteNav({ variant = "light" }: SiteNavProps) {
         </div>
 
         <div className="nvp nvp-s" id="nv-s" data-on={flag(menu === "s")}>
-          {AUDIENCES.map((group, i) => (
-            <div key={group.title} className={`nvcol nvcol-h d${i + 1}`}>
+          {SOLUTIONS.map((group, i) => (
+            <div key={group.title} className={`nvcol nvcol-n d${i + 1}`}>
               <p className="nvcap">{group.title}</p>
-              <div className="nvlist nvlist-w">
-                {group.items.map((item) => audience(item, false))}
-              </div>
+              <div className="nvlist">{group.items.map((item) => solution(item, false))}</div>
             </div>
           ))}
           <div className="nvcol nvcol-c d3">
@@ -599,11 +589,9 @@ export function SiteNav({ variant = "light" }: SiteNavProps) {
 
         <div className="nvp nvp-h" id="nv-h" data-on={flag(menu === "h")}>
           {HELP.map((group, i) => (
-            <div key={group.title} className={`nvcol nvcol-h d${i + 1}`}>
+            <div key={group.title} className={`nvcol nvcol-n d${i + 1}`}>
               <p className="nvcap">{group.title}</p>
-              <div className="nvlist nvlist-w">
-                {group.items.map((item) => helpItem(item, false))}
-              </div>
+              <div className="nvlist">{group.items.map((item) => helpItem(item, false))}</div>
             </div>
           ))}
           <div className="nvcol nvcol-n d3">
@@ -682,10 +670,12 @@ export function SiteNav({ variant = "light" }: SiteNavProps) {
         {mobileOpen && sub === "s" && (
           <>
             <div className="nvms" onClick={closeMobile}>
-              {AUDIENCES.map((group) => (
+              {SOLUTIONS.map((group) => (
                 <div key={group.title} className="nvmsec">
                   <p className="nvcap">{group.title}</p>
-                  <div className="nvmlist">{group.items.map((item) => audience(item, true))}</div>
+                  <div className="nvmlist nvmlist-t">
+                    {group.items.map((item) => solution(item, true))}
+                  </div>
                 </div>
               ))}
             </div>
@@ -703,7 +693,9 @@ export function SiteNav({ variant = "light" }: SiteNavProps) {
               {HELP.map((group) => (
                 <div key={group.title} className="nvmsec">
                   <p className="nvcap">{group.title}</p>
-                  <div className="nvmlist">{group.items.map((item) => helpItem(item, true))}</div>
+                  <div className="nvmlist nvmlist-t">
+                    {group.items.map((item) => helpItem(item, true))}
+                  </div>
                 </div>
               ))}
               <div className="nvmsec">

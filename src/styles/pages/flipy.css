@@ -17,8 +17,8 @@
 .nav.dk .nvfi,.nav.dk .nvpi,.nav.dk .nvpt,.nav.dk .nvmt,.nav.dk .nvwt,.nav.dk .nvmp,.nav.dk .nvmf,.nav.dk .nvct{color:#eee}
 @media (hover:hover){.nav.dk .nvfi:hover,.nav.dk .nvpi:hover,.nav.dk .nvwn:hover,.nav.dk .nvmp:hover,.nav.dk .nvmf:hover{background-color:rgba(255,255,255,.06);color:#fff}}
 .nav.dk .nvic{color:#d6d6d6}
-.nav.dk .ptile{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-.nav.dk .nvtile{background-color:#1c1c1c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:#eee}
+.nav.dk .nvgl{color:#f2f2f2}
+.nav.dk .dis .nvgl{color:#5c5c5c}
 .nav.dk .nvpd,.nav.dk .nvwd,.nav.dk .nvcd{color:#9a9a9a}
 .nav.dk .nvbdg{background-color:rgba(0,112,243,.22);color:#8fc0ff}
 .nav.dk .nvnew{border-top-color:rgba(255,255,255,.1)}

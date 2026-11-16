@@ -178,7 +178,15 @@ a{color:#005ecc;text-decoration:none}
 @media (hover:hover){.nvfi:hover,.nvpi:hover,.nvwn:hover,.nvmp:hover,.nvmf:hover{background-color:rgba(0,0,0,.04);color:#000}}
 .nvic{display:flex;flex:none;align-items:center;justify-content:center;width:24px;height:24px;color:#202020}
 .nvpi{display:flex;align-items:center;gap:12px;padding:6px;border-radius:12px;color:#000;transition:background-color .2s}
-.nvtile{display:flex;flex:none;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;background-color:#fff;box-shadow:0 0 1.1px rgba(0,0,0,.27),0 1.1px 2.2px rgba(0,0,0,.05);color:#202020}
+/* ClickUp's menu icons: a solid black glyph on its own, 40px, turning Estats blue under the pointer */
+.nvgl{display:flex;flex:none;width:40px;height:40px;color:#000}
+.nvgl svg{display:block;width:40px;height:40px}
+.nvgl .k,.nvgl .g{transition:opacity .2s}
+.nvgl .g{opacity:0}
+.nvgl .g path{fill:#0070f3}
+.nvgl .g .s{fill:none;stroke:#0070f3}
+@media (hover:hover){.nvpi:not(.dis):hover .nvgl .g{opacity:1}.nvpi:not(.dis):hover .nvgl .k{opacity:0}}
+.dis .nvgl{color:#b9b9b9}
 .nvpc{display:flex;flex:1 1 0;flex-direction:column;min-width:0}
 .nvpt,.nvmt{display:flex;align-items:center;gap:6px;font-size:14px;line-height:20px;font-weight:500;letter-spacing:-.15px;color:#000;white-space:nowrap}
 .nvpd{font-size:14px;line-height:20px;font-weight:400;letter-spacing:-.15px;color:#646464}
