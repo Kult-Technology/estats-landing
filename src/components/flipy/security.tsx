@@ -52,6 +52,7 @@ const Undo = () => (
 // ClickUp's "Agentic User Security": a picture of access split in two - the people on one side, the
 // money on the other - then three cells. Only what the site already promises. The history runs by like
 // ClickUp's audit log, and the bin's four steps take turns as a light circles them, like its Reflection.
+// The circle and the light are drawn in SVG at a fixed size, so every browser puts them in the same place.
 export function Security() {
   const cellsRef = useRef<HTMLDivElement>(null);
   useLive(cellsRef);
@@ -163,11 +164,29 @@ export function Security() {
             <h3>Kosz na 30 dni</h3>
             <p>Usunięty flip, plik czy koszt wraca jednym kliknięciem.</p>
             <div className="fysbin" aria-hidden="true">
-              <i className="ring" />
-              <i className="orb">
-                <i className="trail" />
-                <i className="head" />
-              </i>
+              <svg className="ring" viewBox="0 0 180 180" width="180" height="180">
+                <circle cx="90" cy="90" r="89.5" />
+              </svg>
+              <div className="orb">
+                <svg viewBox="0 0 180 180" width="180" height="180">
+                  <defs>
+                    <linearGradient
+                      id="fys-trail"
+                      gradientUnits="userSpaceOnUse"
+                      x1="2"
+                      y1="106"
+                      x2="90"
+                      y2="0"
+                    >
+                      <stop offset="0" stopColor="#6ee7b7" stopOpacity="0" />
+                      <stop offset="1" stopColor="#6ee7b7" stopOpacity=".9" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M1.86 105.54A89.5 89.5 0 0 1 90 .5" className="tr" />
+                  <circle cx="90" cy=".5" r="7" className="hg" />
+                  <circle cx="90" cy=".5" r="3.5" className="hd" />
+                </svg>
+              </div>
               <span className="t">Usuń</span>
               <span className="r">Kosz</span>
               <span className="b">Przywróć</span>

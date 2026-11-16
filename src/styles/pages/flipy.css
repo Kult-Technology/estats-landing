@@ -574,11 +574,13 @@
 .fyslog small{display:block;margin-top:2px;font-family:"Sometype Mono",ui-monospace,Menlo,monospace;font-size:11px;line-height:15px;letter-spacing:.3px;color:#8a8a90}
 .fysshield{position:absolute;left:50%;bottom:26px;width:188px;height:198px;margin-left:-94px}
 .fysbin{position:absolute;left:50%;top:158px;width:180px;height:180px;margin-left:-90px}
-.fysbin>i{position:absolute;inset:0;border-radius:50%}
-.fysbin .ring{border:1px dashed #3a3a42}
+.fysbin .ring,.fysbin .orb{position:absolute;left:0;top:0;width:180px;height:180px}
+.fysbin svg{display:block;width:180px;height:180px;overflow:visible}
+.fysbin .ring circle{fill:none;stroke:#3a3a42;stroke-width:1;stroke-dasharray:3 3}
 .fysbin .orb{opacity:0}
-.fysbin .trail{position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(110,231,183,0) 0deg,rgba(110,231,183,0) 210deg,rgba(110,231,183,.35) 300deg,#6ee7b7 360deg);-webkit-mask:radial-gradient(farthest-side,rgba(0,0,0,0) calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,rgba(0,0,0,0) calc(100% - 3px),#000 calc(100% - 2.5px))}
-.fysbin .head{position:absolute;left:50%;top:-3px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#a7f3d0;box-shadow:0 0 12px 3px rgba(110,231,183,.55)}
+.fysbin .tr{fill:none;stroke:url(#fys-trail);stroke-width:2.5;stroke-linecap:round}
+.fysbin .hg{fill:#6ee7b7;opacity:.22}
+.fysbin .hd{fill:#a7f3d0}
 .fysbin span{position:absolute;padding:3px 8px;background:#000;font-family:"Sometype Mono",ui-monospace,Menlo,monospace;font-size:11px;line-height:15px;letter-spacing:1px;text-transform:uppercase;color:#e6e6e6}
 .fysbin .t{left:50%;top:-11px;transform:translateX(-50%)}
 .fysbin .b{left:50%;bottom:-11px;transform:translateX(-50%);color:#6ee7b7}
@@ -587,7 +589,7 @@
 .fysbin p{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;font-family:"Sometype Mono",ui-monospace,Menlo,monospace;color:#fff}
 .fysbin p b{font-size:30px;line-height:32px;font-weight:400}
 .fy[data-js] .fysc[data-in] .fysbin .orb{opacity:1;animation:fyorb 8s linear .4s infinite backwards}
-@keyframes fyorb{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes fyorb{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 .fy[data-js] .fysc[data-in] .fysbin span{animation:fylbl 8s linear infinite}
 .fy[data-js] .fysc[data-in] .fysbin .t{animation-delay:.16s}
 .fy[data-js] .fysc[data-in] .fysbin .r{animation-delay:2.16s}
