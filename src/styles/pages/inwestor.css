@@ -334,6 +334,7 @@
 .ivbeam::after{right:-4px;box-shadow:inset 0 0 0 1.5px #2f7a62}
 .ivbeam>i{position:absolute;left:4px;right:4px;top:50%;height:2px;margin-top:-1px;background:repeating-linear-gradient(90deg,rgba(109,179,255,.6) 0 6px,rgba(109,179,255,0) 6px 12px);animation:ivflow .9s linear infinite}
 @keyframes ivflow{to{background-position:12px 0}}
+@keyframes ivflowv{to{background-position:0 12px}}
 .ivnode{position:absolute;z-index:2;left:50%;top:50%;display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:#101014;box-shadow:inset 0 0 0 1px #2e2e35,0 0 0 5px #000,0 0 28px rgba(0,112,243,.5);color:#8fc0ff}
 .ivpk{display:none;position:absolute;z-index:1;left:0;top:50%;width:28px;height:8px;margin:-4px 0 0 -14px;border-radius:4px;background:linear-gradient(90deg,rgba(109,179,255,0),#9fd0ff 60%,#fff);box-shadow:0 0 16px 4px rgba(109,179,255,.7);opacity:0;text-decoration:none;animation:ivpk .9s cubic-bezier(.5,0,.3,1) 2.15s both}
 @keyframes ivpk{0%{left:0;opacity:0}15%,85%{opacity:1}100%{left:100%;opacity:0}}
@@ -557,13 +558,21 @@
 .ivnl{display:flex;flex-direction:column;gap:10px;margin:22px 0 0;padding:0;list-style:none;font-size:15px;line-height:22px;color:#c9c9cf}
 .ivnl li{display:flex;align-items:flex-start;gap:10px}
 .ivnl svg{flex:none;margin-top:3px;color:#6db3ff}
-.ivcv{display:grid;grid-template-columns:minmax(0,.9fr) 100px minmax(0,1.25fr);align-items:center;font-size:13px;line-height:18px;color:#e6e6e6}
+.ivcv{display:grid;grid-template-columns:minmax(0,1fr) 76px minmax(0,1.25fr);align-items:center;font-size:13px;line-height:18px;color:#e6e6e6}
 .ivcvl{display:flex;flex-direction:column;gap:14px}
 .ivsrc2{display:flex;align-items:center;gap:10px;height:60px;padding:0 14px;border-radius:14px;background:#0c0c0e;box-shadow:inset 0 0 0 1px #232327}
 .ivsrc2>i{flex:none;width:28px;height:28px;border-radius:9px;background:#1090e0}
+.ivlg{display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--lt),#101014)!important;box-shadow:inset 0 0 0 1px var(--lr),inset 0 1px 0 rgba(255,255,255,.14),0 0 16px -5px var(--lg)}
+.ivlg svg{width:17px;height:17px;overflow:visible;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px var(--ll))}
+.ivlg.a svg{stroke-width:2.4}
+.ivlg .h{display:none;stroke:var(--ll);stroke-width:5.6;opacity:.3}
+.ivlg.a{--lt:#1d1f26;--lr:rgba(124,196,255,.22);--lg:rgba(43,123,255,.9);--ll:rgba(80,160,255,.85)}
+.ivlg.b{--lt:#211d2b;--lr:rgba(196,160,255,.22);--lg:rgba(139,92,246,.9);--ll:rgba(167,120,255,.85)}
+.ivlg.c{--lt:#262016;--lr:rgba(253,211,120,.22);--lg:rgba(245,158,11,.9);--ll:rgba(251,176,59,.85)}
+@media (max-width:760px){.ivlg svg{filter:none}.ivlg .h{display:inline}}
 .ivsrc2>span{display:flex;flex-direction:column;min-width:0;font-weight:600;white-space:nowrap}
 .ivsrc2 small{font-size:12px;font-weight:500;color:#8a8a90}
-.ivcvm{display:block;width:100px;height:208px;overflow:visible}
+.ivcvm{display:block;width:76px;height:208px;overflow:visible}
 .ivcvm.ivcvv{display:none}
 .ivcvv path{vector-effect:non-scaling-stroke}
 .ivcvm path{fill:none;stroke:#2a2a30;stroke-width:1.5}
@@ -655,6 +664,8 @@
 .ivhv .ivlc+.ivlc{margin-top:10px;animation-delay:.24s}
 .ivlc.dk{box-shadow:inset 0 0 0 1px #2a2a30,0 30px 50px -24px rgba(10,12,30,.7)}
 @media (max-width:1128px){.ivm::before{left:24px;right:24px;width:auto;margin-left:0}.ivw{margin:0 24px}}
+/* below full width the account diagram gets the wider column, so no card is narrower than its text */
+@media (max-width:1128px){.ivnum{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}}
 @media (max-width:1000px){
 .ivm h2{font-size:48px;line-height:52px;letter-spacing:-1.8px}
 .ivh1{font-size:56px;line-height:60px;letter-spacing:-2.2px}
@@ -687,8 +698,9 @@
 .ivpn{padding-bottom:72px}
 .ivbeam::before{left:50%;top:-4px;margin:0 0 0 -4px}
 .ivbeam::after{left:50%;right:auto;top:auto;bottom:-4px;margin:0 0 0 -4px}
-.ivbeam{height:56px}
-.ivbeam>i{left:50%;right:auto;top:0;bottom:0;width:2px;height:auto;margin:0 0 0 -1px;background:repeating-linear-gradient(180deg,rgba(109,179,255,.55) 0 6px,rgba(109,179,255,0) 6px 12px);animation:none}
+/* stacked on a phone, the two windows are joined by a dashed line long enough to read, running through the eye */
+.ivbeam{height:96px}
+.ivbeam>i{left:50%;right:auto;top:0;bottom:0;width:2px;height:auto;margin:0 0 0 -1px;background:repeating-linear-gradient(180deg,rgba(109,179,255,.55) 0 6px,rgba(109,179,255,0) 6px 12px);animation:ivflowv .9s linear infinite}
 .ivpk{left:50%;top:0;width:8px;height:28px;margin:-14px 0 0 -4px;background:linear-gradient(180deg,rgba(109,179,255,0),#9fd0ff 60%,#fff);animation-name:ivpkv}
 .ivcoins{margin:-32px -20px 0}
 }

@@ -2386,19 +2386,87 @@ function InvestorPage() {
             <div className="ivcv ivxd-1" data-rv="1" aria-hidden="true">
               <div className="ivcvl">
                 <div className="ivsrc2 ivxi-0">
-                  <i />
+                  {/* Each flipper's made-up mark, drawn as glowing glass: on a phone the glow is a wider faint
+                      stroke under the line, because Safari paints filtered layers only once scrolling stops */}
+                  <i className="ivlg a">
+                    <svg viewBox="0 0 24 24">
+                      <defs>
+                        <linearGradient
+                          id="ivlga"
+                          x1="4"
+                          y1="20"
+                          x2="20"
+                          y2="4"
+                          gradientUnits="userSpaceOnUse"
+                        >
+                          <stop offset="0" stopColor="#2b7bff" />
+                          <stop offset="1" stopColor="#9fd6ff" />
+                        </linearGradient>
+                      </defs>
+                      <path className="h" d="M4 16l5-5 4 4 7-7 M15 8h5v5" />
+                      <path d="M4 16l5-5 4 4 7-7 M15 8h5v5" stroke="url(#ivlga)" />
+                    </svg>
+                  </i>
                   <span>
                     Flip Invest<small>450 000 zł</small>
                   </span>
                 </div>
                 <div className="ivsrc2 ivxi-1">
-                  <i style={{ background: "#8b5cf6" }} />
+                  <i className="ivlg b">
+                    <svg viewBox="0 0 24 24">
+                      <defs>
+                        <linearGradient
+                          id="ivlgb"
+                          x1="4"
+                          y1="21"
+                          x2="20"
+                          y2="4"
+                          gradientUnits="userSpaceOnUse"
+                        >
+                          <stop offset="0" stopColor="#8b5cf6" />
+                          <stop offset="1" stopColor="#e2c8ff" />
+                        </linearGradient>
+                      </defs>
+                      <path
+                        className="h"
+                        d="M5 21V8.5L12 4l7 4.5V21 M3.5 21h17 M9 11.5h.01 M15 11.5h.01 M9 15.5h.01 M15 15.5h.01 M10.5 21v-3h3v3"
+                      />
+                      <path
+                        d="M5 21V8.5L12 4l7 4.5V21 M3.5 21h17 M9 11.5h.01 M15 11.5h.01 M9 15.5h.01 M15 15.5h.01 M10.5 21v-3h3v3"
+                        stroke="url(#ivlgb)"
+                      />
+                    </svg>
+                  </i>
                   <span>
                     Kamienica<small>150 000 zł</small>
                   </span>
                 </div>
                 <div className="ivsrc2 ivxi-2">
-                  <i style={{ background: "#f59e0b" }} />
+                  <i className="ivlg c">
+                    <svg viewBox="0 0 24 24">
+                      <defs>
+                        <linearGradient
+                          id="ivlgc"
+                          x1="4"
+                          y1="20"
+                          x2="20"
+                          y2="5"
+                          gradientUnits="userSpaceOnUse"
+                        >
+                          <stop offset="0" stopColor="#f59e0b" />
+                          <stop offset="1" stopColor="#fde68a" />
+                        </linearGradient>
+                      </defs>
+                      <path
+                        className="h"
+                        d="M4 11.5L12 5l8 6.5 M6.5 9.8V20h11V9.8 M12 12a1.7 1.7 0 1 0 0 3.4a1.7 1.7 0 1 0 0 -3.4 M12 15.4V18"
+                      />
+                      <path
+                        d="M4 11.5L12 5l8 6.5 M6.5 9.8V20h11V9.8 M12 12a1.7 1.7 0 1 0 0 3.4a1.7 1.7 0 1 0 0 -3.4 M12 15.4V18"
+                        stroke="url(#ivlgc)"
+                      />
+                    </svg>
+                  </i>
                   <span>
                     Dom i Klucz<small>Zaproszenie czeka</small>
                   </span>
