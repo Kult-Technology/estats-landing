@@ -152,19 +152,19 @@ function AboutPage() {
           <div className="abmc">
             <h3 data-rv="1">Cały biznes nieruchomości w jednym miejscu.</h3>
             <p data-rv="1">
-              Stworzyliśmy Estats, bo flip prowadzi się dziś w zbyt wielu miejscach naraz. Budżet
-              jest w arkuszu, ustalenia w komunikatorze, faktury w skrzynce, a zdjęcia z remontu w
+              Stworzyliśmy Estats, bo flipy prowadzi się dziś w zbyt wielu miejscach naraz. Budżet
+              jest w Excelu, ustalenia na WhatAppie, faktury na mailu, a zdjęcia z remontu w
               telefonie. To, co najważniejsze, ginie gdzieś pomiędzy. Uznaliśmy, że da się to robić
-              prościej, i zbudowaliśmy jedno miejsce, które zastępuje je wszystkie.
+              prościej i zbudowaliśmy jedno miejsce, które zastępuje je wszystkie.
             </p>
             <p data-rv="1">
-              Estats jest dla każdego flippera. Dla osoby, która robi pierwszy flip po godzinach i
+              Estats jest dla każdego flippera. Dla osoby, która robi pierwszego flipa po godzinach
               wszystko ma na własnej głowie. I dla zespołu, w którym koordynator prowadzi remonty,
-              sprzedawca rozmawia z klientami, a inwestorzy czekają na rozliczenie. Zaczynasz w
+              pośrednik rozmawia z klientami, a inwestorzy czekają na rozliczenie. Zaczynasz w
               pojedynkę, a gdy flipów i ludzi przybywa, Estats rośnie razem z Tobą.
             </p>
             <p data-rv="1">
-              Dziś prowadzisz w Estats flip od zakupu do rozliczenia. Budżet, etapy, koszty,
+              Dziś prowadzisz w Estats flipy od zakupu do rozliczenia. Budżet, etapy, koszty,
               dokumenty i zysk są w jednym miejscu, a każdy widzi tylko to, co powinien. Pracujemy
               nad Agencją dla biur nieruchomości i pośredników, a po niej przyjdzie kolej na
               deweloperów.
