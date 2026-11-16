@@ -385,7 +385,11 @@
 .agend h2{font-size:36px;line-height:42px}
 .agfqb{font-size:17px;line-height:24px}
 }
-@media (max-width:420px){.agdg{zoom:.44}.agfb{font-size:14px}}
+@media (max-width:420px){.agfb{font-size:14px}}
+/* On a phone the transaction diagram is a list rather than a drawing shrunk past reading: each place the deal
+   lives in, a dashed line, and the part of the deal kept there; the parts stay joined by a chain broken with
+   red crosses. The labels are the same elements, in the order they come. */
+@media (max-width:600px){.agdg{zoom:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:34px;row-gap:24px;width:auto;height:auto;margin-top:26px}.agdg svg,.agdp{display:none}.agdn,.agdn.dm{position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:46px;font-size:11px;line-height:14px}.agdn small{font-size:9px;line-height:12px}.agdn.dm::after{content:"";position:absolute;left:100%;top:50%;width:34px;border-top:1px dashed #4a4a4a}.agdn:not(.dm):not(:nth-child(3))::before{content:"";position:absolute;left:50%;bottom:100%;height:24px;border-left:1px solid #2c2c2c}.agdn:not(.dm):not(:nth-child(3))::after{content:"\00d7";position:absolute;left:50%;bottom:calc(100% + 12px);transform:translate(-50%,50%);padding:0 3px;background:#0b0b0b;font-size:13px;line-height:1;color:#ff5a4f}}
 @media (prefers-reduced-motion:reduce){.agm *,.agm *::before,.agm *::after{animation:none!important;transition:none!important}.agdp{display:none}.aghv .aghm{display:none}.agpl::before{display:none}.agxc::after{display:none}}
 /* type refinements: ClickUp's scale - display text at 650/700, tracked -.03 to -.04em */
 .agxv{letter-spacing:-.03em}

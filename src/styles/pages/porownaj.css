@@ -326,6 +326,11 @@ img.vsav{display:block;object-fit:cover;background:#e4e4e8;box-shadow:0 0 0 1.5p
 .vsband{padding:28px 24px}
 .vs2>div{padding:28px 4px 4px}
 .vsfly{display:none}
+/* the Estats card in the spreadsheet hero is a little wider on a phone, and a value too long for its row moves
+   under its label instead of running out of the card */
+.vsa2{right:5%;width:72%}
+.vskr{flex-wrap:wrap;row-gap:2px;white-space:nowrap}
+.vskr b{margin-left:auto}
 }
 @media (prefers-reduced-motion:reduce){
 .vsa1g>i s,.vsfly,.vsptr,.vstr em s,.vsgap{display:none}

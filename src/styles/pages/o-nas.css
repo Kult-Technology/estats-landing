@@ -171,9 +171,11 @@
 .abj{padding-top:96px}
 .abjw{padding:0 20px}
 .abm h2.abjt{font-size:52px;line-height:56px;letter-spacing:-2px}
-.abjl{overflow-x:auto;justify-content:flex-start;gap:0;padding-bottom:6px}
-.abjl::before{left:0}
-.abjd,.abjd:first-child,.abjd:last-child{flex:none;align-items:center;width:112px;margin:0}
+/* the five stops fit across a phone as one row: the line runs under every one of them, ends at the last, and
+   nothing scrolls sideways */
+.abjl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.abjl::before{left:0;right:10%}
+.abjd,.abjd:first-child,.abjd:last-child{align-items:center;width:auto;margin:0;font-size:13px;line-height:17px;text-align:center}
 /* the five panels share one cell, so the box keeps the height of the tallest and nothing below it
    jumps as the tabs take turns; each fades in and out as on a wide screen */
 .abjc{display:grid;height:auto}
