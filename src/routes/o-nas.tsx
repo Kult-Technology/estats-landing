@@ -153,7 +153,7 @@ function AboutPage() {
             <h3 data-rv="1">Cały biznes nieruchomości w jednym miejscu.</h3>
             <p data-rv="1">
               Stworzyliśmy Estats, bo flipy prowadzi się dziś w zbyt wielu miejscach naraz. Budżet
-              jest w Excelu, ustalenia na WhatAppie, faktury na mailu, a zdjęcia z remontu w
+              jest w Excelu, ustalenia na WhatsAppie, faktury na mailu, a zdjęcia z remontu w
               telefonie. To, co najważniejsze, ginie gdzieś pomiędzy. Uznaliśmy, że da się to robić
               prościej i zbudowaliśmy jedno miejsce, które zastępuje je wszystkie.
             </p>
