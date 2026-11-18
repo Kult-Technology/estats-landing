@@ -9,6 +9,7 @@ import {
 
 import { useAutoAdvance } from "../../hooks/use-auto-advance";
 import { useEvenSteps } from "../../hooks/use-even-steps";
+import { cubicBezier, prefersReducedMotion } from "../../lib/ui";
 import { IconCheck } from "../icons";
 import {
   GlyphCalendar,
@@ -126,6 +127,72 @@ const onScreen = (el: Element | null) => {
   const r = el.getBoundingClientRect();
   return r.bottom > 0 && r.top < (window.innerHeight || 800);
 };
+
+const UPLOAD_CYCLE = 5200;
+const UPLOAD_EASE = cubicBezier(0.3, 0.1, 0.5, 1);
+
+// The upload in the phone card, "Wysyłanie zdjęć · 3 z 5 · 64%" over its bar: it fills over and over while
+// the card is on screen, starting a tenth of a screen early so it is moving as it arrives. It is drawn by
+// script - from an animated custom property through a CSS counter, Safari never painted the numbers in
+// between. The server draws it two-thirds through, which is how it stays without script or with reduced
+// motion.
+function Upload() {
+  const countRef = useRef<HTMLSpanElement>(null);
+  const shareRef = useRef<HTMLElement>(null);
+  const barRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const count = countRef.current;
+    const share = shareRef.current;
+    const bar = barRef.current;
+    if (!count || !share || !bar || prefersReducedMotion() || !("IntersectionObserver" in window))
+      return;
+    let frame = 0;
+    let start = 0;
+    let shown = -1;
+    const draw = (now: number) => {
+      // Full by 82% of a round, held there for the rest
+      const t = ((now - start) % UPLOAD_CYCLE) / UPLOAD_CYCLE;
+      const p = t < 0.82 ? UPLOAD_EASE(t / 0.82) : 1;
+      const percent = Math.round(p * 100);
+      if (percent !== shown) {
+        shown = percent;
+        count.textContent = String(Math.round(1 + p * 4));
+        share.textContent = `${percent}%`;
+        bar.style.setProperty("--fyup", String(percent));
+      }
+      frame = requestAnimationFrame(draw);
+    };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        cancelAnimationFrame(frame);
+        if (!entry.isIntersecting) return;
+        start = performance.now();
+        frame = requestAnimationFrame(draw);
+      },
+      { rootMargin: "10% 0px 10% 0px" },
+    );
+    observer.observe(bar);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return (
+    <>
+      <p>
+        <span>
+          Wysyłanie zdjęć · <span ref={countRef}>3</span> z 5
+        </span>
+        <b ref={shareRef}>64%</b>
+      </p>
+      <i ref={barRef}>
+        <u />
+      </i>
+    </>
+  );
+}
 
 // ClickUp's "Do more than humanly possible": the everyday actions on the left walk by themselves while
 // the panel is on screen (a pick holds for 20 s), the app on the right shows what each one does, with
@@ -363,15 +430,7 @@ export function Work() {
                 <b>Mokotów 12/3</b>
                 <small>Remont w toku · Instalacje</small>
                 <img src="/img/photos/apartment-2.jpg" alt="" loading="lazy" decoding="async" />
-                <p>
-                  <span>
-                    Wysyłanie zdjęć · <span className="fyupn" /> z 5
-                  </span>
-                  <b className="fyupp" />
-                </p>
-                <i>
-                  <u />
-                </i>
+                <Upload />
                 <span>+ Nowa aktualizacja</span>
               </div>
             </div>

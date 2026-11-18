@@ -64,9 +64,10 @@
 .ag[data-js] [data-rv][data-in]{opacity:1;transform:none;transition:opacity .8s var(--cu),transform 1.1s var(--cu)}
 .ag[data-js] [data-rv].agd1[data-in]{transition-delay:80ms}
 .ag[data-js] [data-rv].agd2[data-in]{transition-delay:160ms}
-/* on a phone a block is revealed a little before it scrolls in (use-reveal.ts), with a short, soft rise and
-   no stagger: what is left of the motion as it enters reads as settling, never as an empty space filling in */
-@media (max-width:760px){.ag[data-js] [data-rv]{transform:translateY(12px)}.ag[data-js] [data-rv][data-in],.ag[data-js] [data-rv].agd1[data-in],.ag[data-js] [data-rv].agd2[data-in]{transition-duration:.6s,.7s;transition-delay:0s}}
+/* on a touch screen a block is simply there, as ClickUp's are on a phone: Safari scrolled by a thumb painted
+   one that started fading in mid-scroll only once the scrolling stopped (use-reveal.ts). What moves there is
+   inside the blocks. */
+@media (max-width:760px),(hover:none) and (pointer:coarse){.ag[data-js] [data-rv]{opacity:1;transform:none}}
 .ag[data-js] [data-rv]:not([data-in]) *,.ag[data-js] [data-rv]:not([data-in]) *::before,.ag[data-js] [data-rv]:not([data-in]) *::after{animation-play-state:paused!important}
 
 @keyframes agpop{from{opacity:0;transform:translateY(10px) scale(.94)}}

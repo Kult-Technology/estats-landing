@@ -6,9 +6,10 @@
 [data-js] [data-rv="4"]{transition-delay:.21s}
 [data-js] [data-rv="5"]{transition-delay:.28s}
 [data-js] [data-rv="6"]{transition-delay:.35s}
-/* on a phone a block is revealed a little before it scrolls in (use-reveal.ts), with a short, soft rise and
-   no stagger: what is left of the motion as it enters reads as settling, never as an empty space filling in */
-@media (max-width:760px){[data-js] [data-rv]{transform:translate3d(0,12px,0);transition-duration:.6s,.7s;transition-delay:0s}}
+/* on a touch screen a block is simply there, as ClickUp's are on a phone: Safari scrolled by a thumb painted
+   one that started fading in mid-scroll only once the scrolling stopped (use-reveal.ts). What moves there is
+   inside the blocks. */
+@media (max-width:760px),(hover:none) and (pointer:coarse){[data-js] [data-rv]{opacity:1;transform:none}}
 @keyframes viewIn{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:none}}
 @keyframes grow{from{transform:scaleX(0)}}
 @keyframes bob2{from{transform:translateY(-6px)}to{transform:translateY(7px)}}
@@ -62,7 +63,6 @@
 .ribx .pc::before{display:block;top:-22px;height:22px}
 .ribx .pc h3{font-size:18px;line-height:24px}
 .ribx .pc p{font-size:14px;line-height:20px}
-[data-js] .ribx:has(.rib[data-in]) .pc[data-rv]{opacity:1;transform:none}
 }
 .pc{position:relative;border-left:1px solid #e1e4e8;padding:8px 20px 8px 24px;display:flex;flex-direction:column;gap:8px}
 .pc::before{content:"";position:absolute;left:-1px;top:-46px;width:1px;height:46px;background:linear-gradient(#fff,#e1e4e8)}
@@ -132,15 +132,6 @@
 .dkz .bhl{color:#a4a4a8;border-color:rgba(255,255,255,.14)}
 .dkz .bh h2{color:#fff}
 .dkz .bh p{color:#b4b4b4}
-
-/* ---------- counters ---------- */
-@property --cnt{syntax:"<integer>";initial-value:0;inherits:false}
-
-.cv{--cnt:0;counter-reset:n var(--cnt);transition:--cnt 2s var(--ease)}
-.cv::before{content:counter(n)}
-.cv200{--cnt:200}
-.cv10{--cnt:10}
-[data-js] [data-rv]:not([data-in]) .cv{--cnt:0}
 
 /* ---------- dark zone ---------- */
 .dkz{position:relative;background:#000;color:#eee}
@@ -684,7 +675,6 @@
 .imf{margin:32px 0 0;font-size:12px;line-height:18px;font-weight:500;color:#707070}
 .imf a{color:#005ecc}
 @media (hover:hover){.imf a:hover{text-decoration:underline}}
-[data-js] .ims:not([data-in]) .cv{--cnt:0}
 
 /* ---------- phones: the frame is an image, the screen is the app drawn live ---------- */
 .mob{background:radial-gradient(60% 70% at 88% 8%,rgba(0,112,243,.13),transparent 70%),radial-gradient(70% 80% at 64% 104%,rgba(0,112,243,.2),transparent 70%),linear-gradient(160deg,#f3f7ff 0%,#edf3ff 60%,#f7faff 100%)}
@@ -1478,8 +1468,6 @@
 .scv{height:168px;padding:20px}
 .sci{width:150px}
 .scl{font-size:19px}
-/* the stories off to the side rise with the first one rather than when swiped in */
-[data-js] .sgrid:has([data-in]) [data-rv]{opacity:1;transform:none}
 }
 /* On a phone the device mockups drop their filtered shadows, and the closing window its blur: Safari draws a
    layer like that only once the scrolling stops, so a mockup sat as an empty space and then appeared at once.

@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 
 import { CHANGELOG_URL } from "../../lib/site";
+import { CountUp } from "../count-up";
 
 export function Numbers() {
   return (
@@ -26,7 +27,7 @@ export function Numbers() {
               <p className="iml">Prowadzone flipy</p>
               <p className="imv">
                 <span role="img" aria-label="ponad 200">
-                  <span className="cv cv200" />+
+                  <CountUp to={200} />+
                 </span>
               </p>
             </div>
@@ -39,7 +40,7 @@ export function Numbers() {
               <p className="iml">Zespoły</p>
               <p className="imv">
                 <span role="img" aria-label="ponad 10">
-                  <span className="cv cv10" />+
+                  <CountUp to={10} />+
                 </span>
               </p>
             </div>
