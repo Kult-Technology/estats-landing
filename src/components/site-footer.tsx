@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 
 import { COMPANY } from "../lib/company";
+import { loadImagesAhead } from "../lib/images-ahead";
 import {
   APP_LOGIN_URL,
   CHANGELOG_URL,
@@ -101,6 +102,12 @@ function Column({
 }
 
 export function SiteFooter({ variant = "light" }: SiteFooterProps) {
+  // Pictures load and decode before they scroll into view (see images-ahead.ts). Started here, inside the
+  // page, because the router hydrates a page in a pass of its own after the root: from the root it switched
+  // pictures to eager loading before React had matched them against the server's HTML, and React warned.
+  // Every page but the bare unsubscribe one has this footer.
+  useEffect(() => loadImagesAhead(), []);
+
   // Which columns are open on a phone; the first starts open
   const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set(["Produkt"]));
   const column = (title: string) => ({
