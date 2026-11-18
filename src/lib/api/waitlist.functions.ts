@@ -18,7 +18,7 @@ const WAITLIST_SENDER = "noreply@estats.pl";
 const WAITLIST_WELCOME_SENDER = "Estats No Reply <noreply@estats.pl>";
 
 export const joinWaitlist = createServerFn({ method: "POST" })
-  .inputValidator(z.object({ email: z.string().email() }))
+  .validator(z.object({ email: z.string().email() }))
   .handler(async ({ data }) => {
     const email = data.email.trim().toLowerCase();
 
@@ -95,7 +95,7 @@ export const joinWaitlist = createServerFn({ method: "POST" })
 // the link proves the request is for that exact address, so nobody can remove
 // someone else. Removes the address from the live set and records it in a suppression set we never re-contact.
 export const unsubscribeFromWaitlist = createServerFn({ method: "POST" })
-  .inputValidator(z.object({ email: z.string(), token: z.string() }))
+  .validator(z.object({ email: z.string(), token: z.string() }))
   .handler(async ({ data }) => {
     const email = data.email.trim().toLowerCase();
 

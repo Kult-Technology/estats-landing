@@ -24,7 +24,7 @@ const application = z.object({
 });
 
 export const applyToAmbassadorProgram = createServerFn({ method: "POST" })
-  .inputValidator(application)
+  .validator(application)
   .handler(async ({ data }) => {
     const apiKey = process.env.RESEND_API_KEY;
     if (!apiKey) {
