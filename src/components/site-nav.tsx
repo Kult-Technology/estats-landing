@@ -116,7 +116,7 @@ const PRODUCTS = [
     to: "/inwestor",
     glyph: "investor",
     title: "Inwestor",
-    desc: "Zarządzanie inwestycjami we flipy",
+    desc: "Zarządzanie portfelem nieruchomości",
   },
   {
     to: "/agencja",
