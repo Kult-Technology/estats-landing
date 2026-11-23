@@ -324,8 +324,9 @@ function SecurityPage() {
             <p>
               Sesja odnawia się w tle co kilkanaście minut. Jeśli ktoś skopiuje dane sesji i
               spróbuje ich użyć, Estats kończy <b>wszystkie sesje konta</b>. Zmiana wrażliwych
-              ustawień wymaga ponownego podania hasła, a w ustawieniach konta jednym kliknięciem
-              wylogujesz się ze wszystkich urządzeń.
+              ustawień wymaga ponownego podania hasła, zalogowania się przez Google albo wpisania
+              kodu z e-maila, a w ustawieniach konta jednym kliknięciem wylogujesz się ze wszystkich
+              urządzeń.
             </p>
             <h3>Uwierzytelnianie dwuskładnikowe</h3>
             <p>
