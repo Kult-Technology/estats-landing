@@ -28,7 +28,7 @@ function PrivacyPage() {
         <article className="lga">
           <div className="lgb">
             <h1 className="lgt">Polityka prywatności</h1>
-            <p className="lgm">Ostatnia aktualizacja: 12 listopada 2026 r.</p>
+            <p className="lgm">Ostatnia aktualizacja: 24 listopada 2026 r.</p>
           </div>
           <div className="lgb">
             <p>
@@ -129,6 +129,16 @@ function PrivacyPage() {
                 potem tylko tyle, ile wymaga obrona przed roszczeniami.
               </li>
               <li>
+                <b>Logowanie przez Google.</b> Jeśli z niego korzystasz, otrzymujemy od Google Twój
+                adres e-mail, imię i nazwisko oraz identyfikator konta Google. Identyfikator
+                zapisujemy, żeby rozpoznać Cię przy kolejnym logowaniu, a gdy zakładasz konto przez
+                Google - także adres oraz imię i nazwisko. Zdjęcia profilowego z Google nie
+                zapisujemy. Nie otrzymujemy Twojego hasła do Google ani dostępu do poczty, plików i
+                kalendarza. Tych danych używamy tylko do założenia konta, zalogowania Cię i
+                potwierdzenia, że to Ty. Podstawa: umowa. Identyfikator przechowujemy do zmiany
+                adresu e-mail albo usunięcia konta, pozostałe dane - do usunięcia konta.
+              </li>
+              <li>
                 <b>Zaproszenia.</b> Adres e-mail zaproszonej osoby, rola i imię zapraszającego.
                 Podstawa: przetwarzanie w imieniu klienta, a po przyjęciu zaproszenia umowa. Link
                 działa 7 dni. Zaproszenie pozostaje w przestrzeni do przyjęcia albo usunięcia.
@@ -160,7 +170,8 @@ function PrivacyPage() {
             <h2>5. Skąd mamy dane</h2>
             <p>
               Większość danych podajesz samodzielnie. Adres e-mail w zaproszeniu podaje osoba, która
-              Cię zaprasza, a dane w przestrzeni wpisują jej użytkownicy. Podanie danych jest
+              Cię zaprasza, a dane w przestrzeni wpisują jej użytkownicy. Jeśli logujesz się przez
+              Google, adres e-mail oraz imię i nazwisko przekazuje nam Google. Podanie danych jest
               dobrowolne, ale bez adresu e-mail nie założysz konta ani nie zapiszesz się na listę
               oczekujących.
             </p>
@@ -207,6 +218,17 @@ function PrivacyPage() {
               <li>
                 <b>Podpowiedź kodu pocztowego</b> w aplikacji wysyła wpisaną ulicę i miejscowość do
                 zewnętrznej wyszukiwarki adresów, która otrzymuje też Twój adres IP.
+              </li>
+              <li>
+                <b>Logowanie przez Google</b> otwiera stronę Google dopiero po kliknięciu przycisku.
+                Google otrzymuje wtedy Twój adres IP i dane przeglądarki oraz informację, że
+                logujesz się do Estats, a przy zaproszeniu i potwierdzaniu zmian na koncie - także
+                adres e-mail, którego dotyczą. Google przetwarza te dane jako osobny administrator,
+                na zasadach{" "}
+                <a href="https://policies.google.com/privacy?hl=pl" rel="noreferrer">
+                  swojej polityki prywatności
+                </a>
+                .
               </li>
             </ul>
             <p>Żadnych innych danych z aplikacji nie udostępniamy w ten sposób.</p>
