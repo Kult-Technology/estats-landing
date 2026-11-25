@@ -16,7 +16,6 @@ export function ProductStrip() {
             <div className="psi">
               <img loading="lazy" decoding="async" src="/img/products/agencja.webp" alt="" />
               <span className="psn">Agencja</span>
-              <span className="pst">Wkrótce</span>
             </div>
             <div className="psi">
               <img loading="lazy" decoding="async" src="/img/products/deweloper.webp" alt="" />

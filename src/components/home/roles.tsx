@@ -7,7 +7,7 @@ import { IconEye, IconPercentage, IconUsers } from "../icons";
 const TABS = [
   { label: "Flipperzy" },
   { label: "Inwestorzy" },
-  { label: "Biura nieruchomości", soon: true },
+  { label: "Biura nieruchomości" },
   { label: "Deweloperzy", soon: true },
 ];
 
@@ -140,7 +140,7 @@ export function Roles() {
               </p>
               <div className="rep">
                 <span className="eb">Zastępuje</span>
-                <span className="mp">Arkusze</span>
+                <span className="mp">Excel</span>
                 <span className="mp">Komunikatory</span>
                 <span className="mp">Segregatory</span>
               </div>
@@ -257,7 +257,7 @@ export function Roles() {
               </p>
               <div className="rep">
                 <span className="eb">Zastępuje</span>
-                <span className="mp">Arkusze</span>
+                <span className="mp">Excel</span>
                 <span className="mp">Raporty w mailach</span>
                 <span className="mp">Telefony z pytaniami</span>
               </div>
@@ -349,7 +349,6 @@ export function Roles() {
                 gap: "18px",
               }}
             >
-              <span className="tag">Wkrótce</span>
               <h3 className="rpt">
                 Sprzedawaj szybciej, <span className="g">całym zespołem</span>
               </h3>
@@ -359,7 +358,7 @@ export function Roles() {
               </p>
               <div className="rep">
                 <span className="eb">Zastępuje</span>
-                <span className="mp">CRM w arkuszu</span>
+                <span className="mp">CRM w Excelu</span>
                 <span className="mp">Kalendarze</span>
                 <span className="mp">Tabele prowizji</span>
               </div>
@@ -368,7 +367,7 @@ export function Roles() {
                 to="/waitlista"
                 style={{ minHeight: "40px", padding: "0 16px" }}
               >
-                Dołącz do listy oczekujących
+                Zacznij
               </Link>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>

@@ -371,7 +371,7 @@ function WaitlistPage() {
                       aria-hidden="true"
                     />
                   </i>
-                  Agencja<em>Wkrótce</em>
+                  Agencja
                 </span>
                 <span>
                   <i className="wzpt wzpt-n">

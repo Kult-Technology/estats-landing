@@ -42,7 +42,7 @@ export function Template() {
             </h2>
             <p>
               Wybierz szablon, a etapy, budżet i zadania startowe są gotowe od pierwszego dnia. Bez
-              arkusza i bez ustawiania.
+              Excela i bez ustawiania.
             </p>
           </div>
           <Link className="btn btn-md btn-w fybnb" to="/waitlista">

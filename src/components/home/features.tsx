@@ -40,7 +40,7 @@ export function Features() {
             Flipy, inwestorzy i sprzedaż <span className="g">w Estats</span>
           </h2>
           <p className="sub" data-rv="2">
-            Jedna przestrzeń zastępuje arkusze, komunikatory i foldery.
+            Jedna przestrzeń zastępuje Excela, komunikatory i foldery.
           </p>
         </div>
       </div>
@@ -185,7 +185,7 @@ export function Features() {
               <span className="ptile t-a">
                 <IconProductAgency width="16" height="16" aria-hidden="true" />
               </span>
-              Agencja<span className="tag">Wkrótce</span>
+              Agencja
             </span>
           </div>
           <div className="fb fb4">

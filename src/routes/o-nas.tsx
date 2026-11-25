@@ -111,9 +111,7 @@ function AboutPage() {
               <li>Pierwszy flip</li>
               <li>Kilka flipów naraz</li>
               <li>Zespół i inwestorzy</li>
-              <li className="abhcs">
-                Biuro nieruchomości<span className="tag">Wkrótce</span>
-              </li>
+              <li>Biuro nieruchomości</li>
               <li className="abhcs">
                 Deweloper<span className="tag">Wkrótce</span>
               </li>
@@ -165,9 +163,9 @@ function AboutPage() {
             </p>
             <p data-rv="1">
               Dziś prowadzisz w Estats flipy od zakupu do rozliczenia. Budżet, etapy, koszty,
-              dokumenty i zysk są w jednym miejscu, a każdy widzi tylko to, co powinien. Pracujemy
-              nad Agencją dla biur nieruchomości i pośredników, a po niej przyjdzie kolej na
-              deweloperów.
+              dokumenty i zysk są w jednym miejscu, a każdy widzi tylko to, co powinien. Biura
+              nieruchomości i pośrednicy prowadzą sprzedaż w Agencji, a następni w kolejce są
+              deweloperzy.
             </p>
             <p data-rv="1">
               Nasza misja jest prosta: cały biznes nieruchomości w jednym miejscu. Chcemy, żeby
@@ -283,7 +281,7 @@ function AboutPage() {
                 </button>
                 <button
                   type="button"
-                  className="abjd abjs"
+                  className="abjd"
                   data-on={flag(tab === 2)}
                   aria-pressed={tab === 2}
                   onClick={() => pickTab(2)}
@@ -331,7 +329,7 @@ function AboutPage() {
                   <div className="abjx">
                     <span className="abjg">Dostępne</span>
                     <h3>Inwestor</h3>
-                    <p>Wkład, zysk i wypłaty inwestora bez arkuszy i bez pytań o stan flipa.</p>
+                    <p>Wkład, zysk i wypłaty inwestora bez Excela i bez pytań o stan flipa.</p>
                     <Link to="/inwestor">
                       Poznaj Inwestora
                       <IconArrowUpRight width="16" height="16" strokeWidth="2" aria-hidden="true" />
@@ -343,7 +341,7 @@ function AboutPage() {
                 </div>
                 <div className="abjp" data-on={flag(tab === 2)}>
                   <div className="abjx">
-                    <span className="abjg abjgs">Wkrótce</span>
+                    <span className="abjg">Dostępne</span>
                     <h3>Agencja</h3>
                     <p>
                       Nieruchomości, klienci, kalendarz i prowizje dla biur nieruchomości i

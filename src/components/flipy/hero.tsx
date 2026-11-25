@@ -21,7 +21,7 @@ export function ProductRow() {
       <Link className="fypi" to="/agencja">
         <IconProductAgency width="24" height="24" aria-hidden="true" />
         Agencja
-        <em>Wkrótce</em>
+        <i />
       </Link>
       <span className="fypi dis">
         <GlyphBuilding width="24" height="24" />

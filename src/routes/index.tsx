@@ -133,8 +133,8 @@ function Home() {
   return (
     <div className="es" ref={rootRef}>
       <a className="ann" href={CHANGELOG_URL}>
-        <span className="annt">Wyniki, cele i ranking w Agencji:</span>
-        <b>Poznaj stronę sprzedawcy</b>
+        <span className="annt">NOWOŚĆ:</span>
+        <b>Wyniki, cele i ranking w Agencji</b>
         <svg
           width="16"
           height="16"

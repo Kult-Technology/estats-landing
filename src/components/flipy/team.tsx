@@ -25,7 +25,6 @@ type Role = {
   does: string[];
   // What stays out of reach; none for a role that sees everything
   hidden: string[];
-  soon?: string;
 };
 
 // The people of a flip, one card each. Who reaches what is the app's own wording for its roles.
@@ -80,7 +79,6 @@ const ROLES: Role[] = [
     access: "Ma dostęp do Agencji w przestrzeni, bez kosztów i zysku.",
     does: ["Oferty i klienci", "Rezerwacje i terminy w kalendarzu", "Dokumenty sprzedaży"],
     hidden: ["Kosztów i zysku"],
-    soon: "Agencja",
   },
   {
     key: "inwestor",
@@ -124,7 +122,7 @@ const ROLES: Role[] = [
   },
 ];
 
-// A sale's facts drawn in place of a screen: the Sprzedawca's work lives in Agencja, still to come
+// A sale's facts drawn in place of a screen: the Sprzedawca's work lives in Agencja
 function SaleCard() {
   return (
     <div className="fycw fysale" aria-hidden="true">
@@ -315,7 +313,6 @@ export function Team() {
                 <role.Glyph width="18" height="18" />
               </span>
               <h3 id="fyrd-title">{role.name}</h3>
-              {role.soon && <span className="tag">{role.soon} · Wkrótce</span>}
             </div>
             <button
               type="button"

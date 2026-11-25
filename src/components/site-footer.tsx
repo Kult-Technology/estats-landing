@@ -146,7 +146,7 @@ export function SiteFooter({ variant = "light" }: SiteFooterProps) {
               Inwestor
             </Link>
             <Link className="fl" to="/agencja">
-              Agencja<span className="tag">Wkrótce</span>
+              Agencja
             </Link>
             <span className="fl dis">
               Deweloper<span className="tag">Wkrótce</span>

@@ -217,8 +217,8 @@
 .abhc li:nth-child(1){grid-area:1/1}
 .abhc li:nth-child(2){grid-area:2/1}
 .abhc li:nth-child(3){grid-area:3/1}
-.abhc li:nth-child(4){grid-area:1/2/3/3}
-.abhc li:nth-child(5){grid-area:3/2/5/3}
+.abhc li:nth-child(4){grid-area:1/2}
+.abhc li:nth-child(5){grid-area:2/2/4/3}
 }
 @media (max-width:360px){
 .abh h1.abgt{font-size:30px;line-height:36px;letter-spacing:-1px}

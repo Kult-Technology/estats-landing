@@ -123,7 +123,6 @@ const PRODUCTS = [
     glyph: "agency",
     title: "Agencja",
     desc: "Zarządzanie biurem nieruchomości",
-    soon: true,
   },
   // No page yet: listed, not linked
   {

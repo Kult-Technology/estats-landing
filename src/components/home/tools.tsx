@@ -28,7 +28,7 @@ export function ToolsThread() {
             className="rib"
             data-rv="2"
             role="img"
-            aria-label="Splątany kabel rozproszonych narzędzi, między którymi gubi się flip: Arkusze Google, WhatsApp, Gmail, Dysk Google, Trello, Kalendarz Google, Otodom i OLX"
+            aria-label="Splątany kabel rozproszonych narzędzi, między którymi gubi się flip: Excel, WhatsApp, Gmail, Dysk Google, Trello, Kalendarz Google, Otodom i OLX"
           >
             <div className="tgw">
               <img
@@ -41,9 +41,9 @@ export function ToolsThread() {
             </div>
             <span className="tw t1" data-par="0.10">
               <span className="tile lg2">
-                <img loading="lazy" decoding="async" src="/img/logos/google-sheets.svg" alt="" />
+                <img loading="lazy" decoding="async" src="/img/logos/excel.svg" alt="" />
               </span>
-              <span className="cap">Arkusze Google</span>
+              <span className="cap">Excel</span>
             </span>
             <span className="tw t2" data-par="0.20">
               <span className="tile lg2">
@@ -103,7 +103,7 @@ export function ToolsThread() {
             <div className="pc" data-rv="1">
               <h3>Przełączanie narzędzi</h3>
               <p>
-                Koszty w arkuszu, zdjęcia w komunikatorze, faktury w skrzynce.{" "}
+                Koszty w Excelu, zdjęcia w komunikatorze, faktury w skrzynce.{" "}
                 <b>Jeden flip, kilka miejsc.</b>
               </p>
             </div>
