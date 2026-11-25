@@ -10,7 +10,7 @@ const EASE = cubicBezier(0.2, 0.7, 0.2, 1);
 // CSS counter from an animated custom property, Safari never painted the numbers in between, so a stat sat
 // at 0 while on screen and then jumped. The server draws the final number, and it stays as drawn without
 // script, under reduced motion, and when it is already on screen as the page starts.
-export function CountUp({ to }: { to: number }) {
+export function CountUp({ to, format }: { to: number; format?: (value: number) => string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [value, setValue] = useState(to);
 
@@ -42,5 +42,5 @@ export function CountUp({ to }: { to: number }) {
     };
   }, [to]);
 
-  return <span ref={ref}>{value}</span>;
+  return <span ref={ref}>{format ? format(value) : value}</span>;
 }
