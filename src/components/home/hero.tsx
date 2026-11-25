@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useRef, type PointerEvent, type Ref } from "react";
+import type { Ref } from "react";
 
-import { flag, prefersReducedMotion } from "../../lib/ui";
+import { flag } from "../../lib/ui";
 import {
   IconChartLine,
   IconCheck,
@@ -28,37 +28,8 @@ type HeroProps = {
 // The hero: the headline, the calls to action and the product window, which walks through the flip
 // list, one flip, the board and the timeline (the view is held by the page, which also drives it)
 export function Hero({ view, onShowView, stageRef }: HeroProps) {
-  const restTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  useEffect(() => () => clearTimeout(restTimer.current), []);
-
-  // The window leans towards the pointer
-  const heroMove = (e: PointerEvent<HTMLElement>) => {
-    // A mouse only: a finger would tilt the window and leave it tilted
-    if (prefersReducedMotion() || e.pointerType !== "mouse") return;
-    const el = e.currentTarget;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty("--hx", (((e.clientX - r.left) / r.width - 0.5) * 2).toFixed(3));
-    el.style.setProperty("--hy", (((e.clientY - r.top) / r.height - 0.5) * 2).toFixed(3));
-    // A pointer left resting lets the window settle flat again, so its text is drawn square to the pixels
-    clearTimeout(restTimer.current);
-    restTimer.current = setTimeout(() => {
-      el.style.setProperty("--hx", "0");
-      el.style.setProperty("--hy", "0");
-    }, 1400);
-  };
-  const heroLeave = (e: PointerEvent<HTMLElement>) => {
-    clearTimeout(restTimer.current);
-    e.currentTarget.style.setProperty("--hx", "0");
-    e.currentTarget.style.setProperty("--hy", "0");
-  };
-
   return (
-    <section
-      id="top"
-      onPointerMove={heroMove}
-      onPointerLeave={heroLeave}
-      style={{ padding: "64px 0 0" }}
-    >
+    <section id="top" style={{ padding: "64px 0 0" }}>
       <div
         className="w"
         style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "6px" }}

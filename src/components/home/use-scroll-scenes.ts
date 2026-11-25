@@ -88,6 +88,8 @@ export function useScrollScenes({ rootRef, sceneRef, stageRef, bleedRef }: Scrol
       current.sp += (sp - current.sp) * 0.12;
       current.st += (st - current.st) * 0.12;
       current.mp += (mp - current.mp) * 0.14;
+      // Once risen, the window lies exactly flat: a tilt of a thousandth would still blur its text
+      if (Math.abs(mp - current.mp) < 0.001) current.mp = mp;
 
       if (scene) {
         scene.style.setProperty("--sp", current.sp.toFixed(4));
