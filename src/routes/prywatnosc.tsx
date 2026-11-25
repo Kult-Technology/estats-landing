@@ -133,10 +133,38 @@ function PrivacyPage() {
                 adres e-mail, imię i nazwisko oraz identyfikator konta Google. Identyfikator
                 zapisujemy, żeby rozpoznać Cię przy kolejnym logowaniu, a gdy zakładasz konto przez
                 Google - także adres oraz imię i nazwisko. Zdjęcia profilowego z Google nie
-                zapisujemy. Nie otrzymujemy Twojego hasła do Google ani dostępu do poczty, plików i
-                kalendarza. Tych danych używamy tylko do założenia konta, zalogowania Cię i
-                potwierdzenia, że to Ty. Podstawa: umowa. Identyfikator przechowujemy do zmiany
-                adresu e-mail albo usunięcia konta, pozostałe dane - do usunięcia konta.
+                zapisujemy. Nie otrzymujemy Twojego hasła do Google, a logowanie nie daje nam
+                dostępu do poczty, plików ani kalendarza. Tych danych używamy tylko do założenia
+                konta, zalogowania Cię i potwierdzenia, że to Ty. Podstawa: umowa. Identyfikator
+                przechowujemy do zmiany adresu e-mail albo usunięcia konta, pozostałe dane - do
+                usunięcia konta.
+              </li>
+              <li>
+                <b>Google Drive.</b> Jeśli go połączysz, otrzymujemy od Google adres e-mail i
+                identyfikator połączonego konta oraz klucz dostępu, który przechowujemy w postaci
+                zaszyfrowanej. Dostęp pozwala odczytać pliki na Twoim Dysku Google, ale nie pozwala
+                ich zmieniać ani usuwać. Korzystamy z niego tylko wtedy, gdy szukasz plików w Estats
+                albo je wybierasz: pytamy wtedy Google o ich nazwy, typy, foldery, daty zmian i
+                adresy i pokazujemy je tylko Tobie. Jeśli jako administrator połączysz go dla całej
+                przestrzeni, jej użytkownicy zobaczą adres e-mail połączonego konta i znajdą w
+                wyszukiwarce tylko te jego pliki, które w Google są dostępne dla każdego, kto ma
+                link, albo dla całej organizacji - bez folderów, w których są. Tej listy nie
+                zapisujemy, a zawartości plików nie pobieramy. Plik, który dodasz, zapisujemy jako
+                link: identyfikator, nazwę, typ i adres. Widzą go osoby, które widzą dokument albo
+                zadanie, a kto może otworzyć sam plik, decyduje jego udostępnienie w Google.
+                Podstawa: umowa. Klucz przechowujemy do odłączenia konta w Aplikacjach albo
+                usunięcia konta, a klucz połączenia przestrzeni najdłużej do odejścia z niej osoby,
+                która je utworzyła, a link - tak długo jak dokument albo zadanie, do którego go
+                dodano. Danych z Google Drive nie sprzedajemy, nie używamy do reklam ani do
+                trenowania modeli AI. Korzystanie przez Estats z informacji otrzymanych z API Google
+                jest zgodne z{" "}
+                <a
+                  href="https://developers.google.com/terms/api-services-user-data-policy"
+                  rel="noreferrer"
+                >
+                  zasadami dotyczącymi danych użytkowników usług API Google
+                </a>
+                , w tym z wymaganiami ograniczonego użycia (Limited Use).
               </li>
               <li>
                 <b>Zaproszenia.</b> Adres e-mail zaproszonej osoby, rola i imię zapraszającego.
@@ -171,9 +199,10 @@ function PrivacyPage() {
             <p>
               Większość danych podajesz samodzielnie. Adres e-mail w zaproszeniu podaje osoba, która
               Cię zaprasza, a dane w przestrzeni wpisują jej użytkownicy. Jeśli logujesz się przez
-              Google, adres e-mail oraz imię i nazwisko przekazuje nam Google. Podanie danych jest
-              dobrowolne, ale bez adresu e-mail nie założysz konta ani nie zapiszesz się na listę
-              oczekujących.
+              Google, adres e-mail oraz imię i nazwisko przekazuje nam Google, a jeśli połączysz
+              Google Drive - także dane plików, których szukasz albo które wybierzesz. Podanie
+              danych jest dobrowolne, ale bez adresu e-mail nie założysz konta ani nie zapiszesz się
+              na listę oczekujących.
             </p>
           </section>
           <section className="lgb" id="s6">
@@ -229,6 +258,13 @@ function PrivacyPage() {
                   swojej polityki prywatności
                 </a>
                 .
+              </li>
+              <li>
+                <b>Google Drive</b> otwiera się w karcie przeglądarki, gdy łączysz konto i gdy
+                otwierasz plik. Google otrzymuje wtedy Twój adres IP i dane przeglądarki oraz
+                informację, że korzystasz z Estats. Gdy szukasz plików albo je wybierasz, o pliki
+                pyta Google nasz serwer, a Google otrzymuje to, czego szukasz. Zasady są te same co
+                przy logowaniu.
               </li>
             </ul>
             <p>Żadnych innych danych z aplikacji nie udostępniamy w ten sposób.</p>
