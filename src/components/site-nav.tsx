@@ -1,5 +1,5 @@
-import { Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Link, useRouter } from "@tanstack/react-router";
+import { useEffect, useRef, useState, type MouseEvent as PressEvent, type ReactNode } from "react";
 
 import { APP_LOGIN_URL, CHANGELOG_URL, CONTACT_URL, FEEDBACK_URL, HELP_URL } from "../lib/site";
 import { flag } from "../lib/ui";
@@ -14,6 +14,14 @@ import {
 } from "./icons";
 
 type Menu = "" | "p" | "s" | "h";
+
+// The pages each part of the phone sheet leads to, loaded as soon as that part is open
+const AHEAD: Record<Menu, string[]> = {
+  "": ["/cennik", "/bezpieczenstwo", "/waitlista"],
+  p: ["/flipy", "/inwestor", "/agencja"],
+  s: [],
+  h: ["/regulamin", "/prywatnosc"],
+};
 
 type SiteNavProps = {
   // Agencja, Flipy and Inwestor open on a dark hero, so their bar is drawn light-on-dark
@@ -312,6 +320,7 @@ const chevronRight = (
 const soonBadge = <span className="nvbdg">Wkrótce</span>;
 
 export function SiteNav({ variant = "light" }: SiteNavProps) {
+  const router = useRouter();
   const navRef = useRef<HTMLElement>(null);
   const [menu, setMenu] = useState<Menu>("");
   // The last menu opened, so the sheet keeps its height while it closes
@@ -350,6 +359,21 @@ export function SiteNav({ variant = "light" }: SiteNavProps) {
     setMobileOpen(false);
     setSub("");
   };
+
+  // A link pressed in the phone sheet leaves the sheet open, its row lit, until the next page is drawn: the
+  // new page comes with its own bar and the sheet shut, so both change in the same frame. Closing the sheet
+  // first showed the old page for a moment before the new one.
+  const markGoing = (e: PressEvent<HTMLElement>) => {
+    const link = (e.target as Element).closest("a[href]");
+    if (link) link.setAttribute("data-go", "1");
+  };
+
+  // The pages the open part of the sheet leads to are fetched ahead, so a press shows the next page at once
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const ahead = sub === "s" ? SOLUTIONS.flatMap((g) => g.items.map((i) => i.to)) : AHEAD[sub];
+    for (const to of ahead) router.preloadRoute({ to }).catch(() => {});
+  }, [mobileOpen, sub, router]);
 
   // A menu shuts when the pointer leaves the bar and its sheet, on Escape, or on a press outside
   useEffect(() => {
@@ -521,7 +545,7 @@ export function SiteNav({ variant = "light" }: SiteNavProps) {
           <a className="nvlog" href={APP_LOGIN_URL}>
             Zaloguj się
           </a>
-          <Link className="nvsign" to="/waitlista" onClick={closeMobile}>
+          <Link className="nvsign" to="/waitlista" onClick={markGoing}>
             Dołącz do listy
           </Link>
           <button
@@ -608,7 +632,7 @@ export function SiteNav({ variant = "light" }: SiteNavProps) {
       </div>
 
       <div className="nvmbk" onClick={closeMobile} />
-      <div className="nvm" id="nv-m" role="dialog" aria-label="Menu">
+      <div className="nvm" id="nv-m" role="dialog" aria-label="Menu" onClick={markGoing}>
         {mobileOpen && sub === "" && (
           <>
             <div className="nvmi">
@@ -624,10 +648,10 @@ export function SiteNav({ variant = "light" }: SiteNavProps) {
                 <span>Pomoc</span>
                 {chevronRight}
               </button>
-              <Link className="nvmb" to="/cennik" onClick={closeMobile}>
+              <Link className="nvmb" to="/cennik">
                 <span>Cennik</span>
               </Link>
-              <Link className="nvmb" to="/bezpieczenstwo" onClick={closeMobile}>
+              <Link className="nvmb" to="/bezpieczenstwo">
                 <span>Bezpieczeństwo</span>
               </Link>
               <a className="nvmb" href={CONTACT_URL}>
@@ -644,7 +668,7 @@ export function SiteNav({ variant = "light" }: SiteNavProps) {
 
         {mobileOpen && sub === "p" && (
           <>
-            <div className="nvms" onClick={closeMobile}>
+            <div className="nvms">
               <div className="nvmsec">
                 <p className="nvcap">Produkty</p>
                 <div className="nvmlist">{PRODUCTS.map((item) => product(item, true))}</div>
@@ -668,7 +692,7 @@ export function SiteNav({ variant = "light" }: SiteNavProps) {
 
         {mobileOpen && sub === "s" && (
           <>
-            <div className="nvms" onClick={closeMobile}>
+            <div className="nvms">
               {SOLUTIONS.map((group) => (
                 <div key={group.title} className="nvmsec">
                   <p className="nvcap">{group.title}</p>

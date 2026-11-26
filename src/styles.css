@@ -250,6 +250,9 @@ a{color:#005ecc;text-decoration:none}
 @keyframes nvDrop{0%{max-height:0}50%{max-height:300px}100%{max-height:500px}}
 @keyframes nvIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
 @keyframes nvSheet{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+/* a link pressed in the phone sheet stays lit until the next page is drawn */
+.nvm a[data-go]{background-color:rgba(0,0,0,.06)}
+.nav.dk .nvm a[data-go]{background-color:rgba(255,255,255,.1)}
 
 /* ---------- status screens: 404, errors, unsubscribing ---------- */
 .status-page{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-top:48px;padding-bottom:48px;text-align:center}
