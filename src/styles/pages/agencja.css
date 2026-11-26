@@ -522,8 +522,11 @@
 
 /* ---------- the last call ---------- */
 .ag-end{position:relative;padding:96px 0 133px;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);text-align:center;overflow:hidden}
-.ag-glow{position:absolute;left:50%;bottom:-260px;width:1160px;height:520px;margin-left:-580px;background:radial-gradient(310px 250px at 30% 50%,rgba(47,107,255,.9),rgba(47,107,255,.32) 48%,rgba(47,107,255,.08) 78%,rgba(47,107,255,0) 100%),radial-gradient(320px 220px at 51% 48%,rgba(160,62,214,.75),rgba(160,62,214,.25) 50%,rgba(160,62,214,0) 100%),radial-gradient(310px 250px at 71% 50%,rgba(255,122,61,.9),rgba(255,122,61,.32) 48%,rgba(255,122,61,.08) 78%,rgba(255,122,61,0) 100%);animation:ag-glow 9s ease-in-out infinite alternate}
-@keyframes ag-glow{from{transform:translateX(-24px) scale(1)}to{transform:translateX(24px) scale(1.05)}}
+/* the same blues as on the investor page: royal at the sides and azure in the middle, still and centred */
+.ag-glow{position:absolute;left:50%;bottom:0;width:1120px;height:400px;margin-left:-560px;background-color:#000;background-image:
+radial-gradient(34% 66% at 30% 108%,rgba(22,86,255,.9) 0,rgba(19,78,243,.79) 18%,rgba(16,71,232,.59) 36%,rgba(13,63,220,.37) 54%,rgba(10,56,208,.17) 72%,rgba(8,49,198,.05) 88%,rgba(6,44,190,0) 100%),
+radial-gradient(40% 80% at 50% 108%,rgba(60,150,255,.98) 0,rgba(49,135,250,.86) 18%,rgba(38,120,246,.64) 36%,rgba(28,105,242,.4) 54%,rgba(17,90,237,.19) 72%,rgba(7,76,233,.05) 88%,rgba(0,66,230,0) 100%),
+radial-gradient(34% 66% at 70% 108%,rgba(22,86,255,.9) 0,rgba(19,78,243,.79) 18%,rgba(16,71,232,.59) 36%,rgba(13,63,220,.37) 54%,rgba(10,56,208,.17) 72%,rgba(8,49,198,.05) 88%,rgba(6,44,190,0) 100%);background-blend-mode:screen;-webkit-mask-image:linear-gradient(90deg,transparent 2%,#000 22%,#000 78%,transparent 98%);mask-image:linear-gradient(90deg,transparent 2%,#000 22%,#000 78%,transparent 98%);pointer-events:none}
 /* the grain over it */
 .ag-end::after{content:"";position:absolute;left:50%;bottom:0;width:1160px;height:260px;margin-left:-580px;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 .ag-end .ag-w{z-index:1;display:flex;flex-direction:column;align-items:center}
@@ -692,7 +695,7 @@
 .ag-end img{width:150px;height:150px}
 .agm .ag-end h2{font-size:34px;line-height:40.8px;letter-spacing:-1.6px;font-weight:650}
 .ag-end .ag-lede{margin:12px 0 26px}
-.ag-glow{zoom:.7}
+.ag-glow{width:760px;margin-left:-380px}
 .ag-lines-faq .ag-head{padding:0 20px}
 .ag-faq{margin-top:32px;padding:0 20px}
 }
