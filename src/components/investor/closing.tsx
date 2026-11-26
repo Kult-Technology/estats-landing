@@ -18,8 +18,8 @@ export function Callout() {
       <div className="iw-w">
         <img loading="lazy" decoding="async" src="/img/products/inwestor.webp" alt="" />
         <h2>
-          Twoje pieniądze pracują.
-          <br /> <em>Ty</em> to widzisz.
+          Twoje pieniądze pracują
+          <br /> na&nbsp;<em>Twoich</em> oczach.
         </h2>
         <JoinSmall />
       </div>

@@ -425,9 +425,9 @@
 /* the companies' windows, the account's mark sliding in over them */
 .iw-stk{position:absolute;left:0;right:0;top:170px;bottom:0}
 .iw-stk .w .iw-firm{margin-top:0}
-.iw-stk .w{position:absolute;display:flex;align-items:flex-start;gap:8px;left:calc(70px + (2 - var(--i)) * 46px);right:-60px;top:calc(28px + var(--i) * 48px);height:220px;padding:13px 14px;border-radius:12px 0 0 0;background:linear-gradient(180deg,#161618,#0a0a0b);box-shadow:inset 1px 1px 0 #2c2c2f;font-size:13px;line-height:20px;letter-spacing:-.15px;font-weight:600;color:#b4b4b4;animation:iw-win 9s linear calc(var(--i) * -3s) infinite}
+.iw-stk .w{position:absolute;display:flex;align-items:flex-start;gap:8px;left:calc(70px + (2 - var(--i)) * 46px);right:-60px;top:calc(28px + var(--i) * 48px);height:220px;padding:13px 14px;border-radius:12px 0 0 0;background:linear-gradient(180deg,#161618,#0a0a0b);box-shadow:inset 1px 1px 0 #2c2c2f;font-size:13px;line-height:20px;letter-spacing:-.15px;font-weight:600;color:#b4b4b4;animation:iw-win 9s linear calc(var(--i) * 3s - 9s) infinite}
 @keyframes iw-win{0%,32%,to{box-shadow:inset 1px 1px 0 #2c2c2f;color:#8a8a8a}4%,28%{box-shadow:inset 1px 1px 0 #4f9dff,-14px -10px 40px -18px rgba(20,101,255,.9);color:#eee}}
-.iw-stk .pl{position:absolute;z-index:2;left:-40px;top:20px;display:flex;align-items:center;justify-content:flex-end;width:110px;height:56px;padding:6px;border-radius:999px;background:linear-gradient(180deg,#1b1b1e,#0d0d0f);box-shadow:inset 0 0 0 1px #3a3a3e,0 0 30px rgba(47,123,255,.4);animation:iw-slide 9s var(--estd) infinite}
+.iw-stk .pl{position:absolute;z-index:2;left:-40px;top:23px;display:flex;align-items:center;justify-content:flex-end;width:110px;height:56px;padding:6px;border-radius:999px;background:linear-gradient(180deg,#1b1b1e,#0d0d0f);box-shadow:inset 0 0 0 1px #3a3a3e,0 0 30px rgba(47,123,255,.4);animation:iw-slide 9s var(--estd) infinite}
 .iw-stk .pl svg{box-sizing:content-box;padding:11px;border-radius:50%;background:#f0f0f0;color:#101014}
 @keyframes iw-slide{0%,28%,to{transform:none}33%,61%{transform:translate(0,48px)}66%,95%{transform:translate(0,96px)}}
 /* the wall of what is read */
@@ -722,8 +722,9 @@ radial-gradient(34% 66% at 70% 108%,rgba(22,86,255,.9) 0,rgba(19,78,243,.79) 18%
 .iw-end{position:relative;border-top:1px dashed var(--line);text-align:center;overflow:hidden}
 .iw-end .iw-w{z-index:2;display:flex;flex-direction:column;align-items:center;padding-top:88px;padding-bottom:148px}
 .iw-lock{display:flex;align-items:center;height:80px}
-.iw-lock span{display:flex;gap:8px}
-.iw-lock .iw-firm{width:56px;height:56px;border-radius:50%}
+.iw-lock span{display:flex}
+.iw-lock .iw-firm{position:relative;width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 1px #2c2c31,0 0 0 4px #000}
+.iw-lock .iw-firm+.iw-firm{margin-left:-12px}
 .iw-lock>i{position:relative;width:72px;height:1px;background:#33333a;overflow:hidden}
 .iw-lock>i::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#1465ff 40%,#4f9dff 70%,#b8dcff);animation:iw-flow 2.8s var(--estd) infinite}
 @keyframes iw-flow{0%{transform:translateX(-100%)}70%,100%{transform:translateX(100%)}}
@@ -966,6 +967,7 @@ radial-gradient(34% 66% at 70% 108%,rgba(22,86,255,.9) 0,rgba(19,78,243,.79) 18%
 .iw-desk .nx b{font-size:20px}
 }
 @media (max-width:359px){
+.iwm .iw-call h2{font-size:31px;line-height:37px;letter-spacing:-1.2px}
 .iw-desk .fg b{font-size:30px;line-height:38px}
 .iw-desk .fg i{padding:3px 8px;font-size:12px}
 .iw-desk .iw-capt{font-size:10.5px}
