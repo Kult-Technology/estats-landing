@@ -27,6 +27,7 @@ import { Route as PorownajEstatsVsDyskGoogleRouteImport } from './routes/porowna
 import { Route as PorownajEstatsVsKalendarzGoogleRouteImport } from './routes/porownaj/estats-vs-kalendarz-google'
 import { Route as PorownajEstatsVsTrelloRouteImport } from './routes/porownaj/estats-vs-trello'
 import { Route as PorownajEstatsVsWhatsappRouteImport } from './routes/porownaj/estats-vs-whatsapp'
+import { Route as ApiHelpSearchSplatRouteImport } from './routes/api/help-search.$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -122,6 +123,11 @@ const PorownajEstatsVsWhatsappRoute =
     path: '/porownaj/estats-vs-whatsapp',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiHelpSearchSplatRoute = ApiHelpSearchSplatRouteImport.update({
+  id: '/api/help-search/$',
+  path: '/api/help-search/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -142,6 +148,7 @@ export interface FileRoutesByFullPath {
   '/porownaj/estats-vs-kalendarz-google': typeof PorownajEstatsVsKalendarzGoogleRoute
   '/porownaj/estats-vs-trello': typeof PorownajEstatsVsTrelloRoute
   '/porownaj/estats-vs-whatsapp': typeof PorownajEstatsVsWhatsappRoute
+  '/api/help-search/$': typeof ApiHelpSearchSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -162,6 +169,7 @@ export interface FileRoutesByTo {
   '/porownaj/estats-vs-kalendarz-google': typeof PorownajEstatsVsKalendarzGoogleRoute
   '/porownaj/estats-vs-trello': typeof PorownajEstatsVsTrelloRoute
   '/porownaj/estats-vs-whatsapp': typeof PorownajEstatsVsWhatsappRoute
+  '/api/help-search/$': typeof ApiHelpSearchSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -183,6 +191,7 @@ export interface FileRoutesById {
   '/porownaj/estats-vs-kalendarz-google': typeof PorownajEstatsVsKalendarzGoogleRoute
   '/porownaj/estats-vs-trello': typeof PorownajEstatsVsTrelloRoute
   '/porownaj/estats-vs-whatsapp': typeof PorownajEstatsVsWhatsappRoute
+  '/api/help-search/$': typeof ApiHelpSearchSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -205,6 +214,7 @@ export interface FileRouteTypes {
     | '/porownaj/estats-vs-kalendarz-google'
     | '/porownaj/estats-vs-trello'
     | '/porownaj/estats-vs-whatsapp'
+    | '/api/help-search/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -225,6 +235,7 @@ export interface FileRouteTypes {
     | '/porownaj/estats-vs-kalendarz-google'
     | '/porownaj/estats-vs-trello'
     | '/porownaj/estats-vs-whatsapp'
+    | '/api/help-search/$'
   id:
     | '__root__'
     | '/'
@@ -245,6 +256,7 @@ export interface FileRouteTypes {
     | '/porownaj/estats-vs-kalendarz-google'
     | '/porownaj/estats-vs-trello'
     | '/porownaj/estats-vs-whatsapp'
+    | '/api/help-search/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -266,6 +278,7 @@ export interface RootRouteChildren {
   PorownajEstatsVsKalendarzGoogleRoute: typeof PorownajEstatsVsKalendarzGoogleRoute
   PorownajEstatsVsTrelloRoute: typeof PorownajEstatsVsTrelloRoute
   PorownajEstatsVsWhatsappRoute: typeof PorownajEstatsVsWhatsappRoute
+  ApiHelpSearchSplatRoute: typeof ApiHelpSearchSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -396,6 +409,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PorownajEstatsVsWhatsappRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/help-search/$': {
+      id: '/api/help-search/$'
+      path: '/api/help-search/$'
+      fullPath: '/api/help-search/$'
+      preLoaderRoute: typeof ApiHelpSearchSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -418,6 +438,7 @@ const rootRouteChildren: RootRouteChildren = {
   PorownajEstatsVsKalendarzGoogleRoute: PorownajEstatsVsKalendarzGoogleRoute,
   PorownajEstatsVsTrelloRoute: PorownajEstatsVsTrelloRoute,
   PorownajEstatsVsWhatsappRoute: PorownajEstatsVsWhatsappRoute,
+  ApiHelpSearchSplatRoute: ApiHelpSearchSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,7 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
-  Link,
   createRootRouteWithContext,
   useRouter,
   HeadContent,
@@ -13,6 +12,8 @@ import { flushSync } from "react-dom";
 import { Analytics } from "@vercel/analytics/react";
 
 import appCss from "../styles.css?url";
+import notFoundCss from "../styles/pages/not-found.css?url";
+import { NotFoundPage } from "../components/not-found";
 import { animateDetails } from "../lib/details-motion";
 import { prefersReducedMotion } from "../lib/ui";
 import {
@@ -31,24 +32,7 @@ const DEFAULT_DESCRIPTION =
   "Estats łączy flipy, finanse, zespół i inwestorów - od zakupu i remontu po sprzedaż i rozliczenie.";
 const NOT_FOUND_TITLE = "Estats | Nie znaleziono strony";
 
-// The 404 and error screens render inside the root shell, so they use only the global stylesheet
-function NotFoundComponent() {
-  return (
-    <div className="es">
-      <main className="w status-page">
-        <p className="eb">Błąd 404</p>
-        <h1 className="h2">Nie znaleziono strony</h1>
-        <p className="sub">Ta strona nie istnieje albo została przeniesiona.</p>
-        <div className="status-actions">
-          <Link className="btn btn-md" to="/">
-            Wróć na stronę główną
-          </Link>
-        </div>
-      </main>
-    </div>
-  );
-}
-
+// The error screen renders inside the root shell, so it uses only the global stylesheet
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
@@ -83,7 +67,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   // The defaults every page starts from; a page's own head (src/lib/seo.ts) overrides the title, the
   // descriptions and the address by name. An address no route answers is the 404, kept out of search
-  // (the router marks the match that shows it _notFound).
+  // and given its own stylesheet (the router marks the match that shows it _notFound).
   head: ({ match }) => ({
     meta: [
       { charSet: "utf-8" },
@@ -138,11 +122,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
+      ...(match._notFound ? [{ rel: "stylesheet", href: notFoundCss }] : []),
     ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
-  notFoundComponent: NotFoundComponent,
+  notFoundComponent: NotFoundPage,
   errorComponent: ErrorComponent,
 });
 
