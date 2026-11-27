@@ -1,374 +1,603 @@
 import { Link } from "@tanstack/react-router";
-import { useCallback, useEffect, useRef, useState, type ComponentType, type SVGProps } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
-import { IconArrowRight, IconCheck, IconLock, IconPlus, IconX } from "../icons";
+import { BUDGET, STAGES } from "./data";
 import {
-  GlyphFlipper,
-  GlyphHelmet,
-  GlyphTag,
-  GlyphTrend,
-  GlyphWrench,
-  SectionHead,
+  BudgetRow,
+  Face,
+  GBank,
+  GCalendar,
+  GChevronLeft,
+  GChevronRight,
+  GFile,
+  GFolder,
+  GTask,
+  GWallet,
+  Head,
+  StageRow,
+  Who,
 } from "./shared";
 
-type Role = {
-  key: string;
-  name: string;
-  person: string;
-  line: string;
-  where: string;
-  Glyph: ComponentType<SVGProps<SVGSVGElement>>;
-  screen?: { src: string; alt: string };
-  lead: string;
-  // What the app itself says the role reaches (frontend roleLabels / presets)
-  access: string;
-  does: string[];
-  // What stays out of reach; none for a role that sees everything
-  hidden: string[];
-};
+type Card = { title: string; text: string; thumb: ReactNode };
 
-// The people of a flip, one card each. Who reaches what is the app's own wording for its roles.
-const ROLES: Role[] = [
+const Scenarios = () => (
+  <>
+    <p className="fy-tt">
+      <b>Scenariusze sprzedaży</b>
+      <span>Mokotów 12/3</span>
+    </p>
+    <p className="fy-tr fy-th" data-g="sc">
+      <span>Scenariusz</span>
+      <span>Cena</span>
+      <span>Zysk</span>
+      <span>ROI</span>
+    </p>
+    {[
+      ["Pesymistyczny", "601 000", "+48 000", "8,7%"],
+      ["Realistyczny", "631 000", "+78 000", "14,1%"],
+      ["Optymistyczny", "661 000", "+108 000", "19,5%"],
+    ].map(([name, price, profit, roi], i) => (
+      <p key={name} className="fy-tr" data-g="sc" data-hl={i === 1 ? "1" : undefined}>
+        <span>{name}</span>
+        <span>{price}</span>
+        <span className="fy-g">{profit}</span>
+        <span>{roi}</span>
+      </p>
+    ))}
+  </>
+);
+
+const Budget = () => (
+  <>
+    <p className="fy-tt">
+      <b>Budżet remontu</b>
+      <span>48 300 / 83 000 zł</span>
+    </p>
+    {BUDGET.slice(0, 4).map((c) => (
+      <BudgetRow key={c.name} c={c} short />
+    ))}
+  </>
+);
+
+const Flips = () => (
+  <>
+    <p className="fy-tt">
+      <b>Wszystkie flipy</b>
+      <span>4</span>
+    </p>
+    {[
+      ["Mokotów 12/3", "amber", "Aktywne", <span className="fy-g">+78 000</span>],
+      ["Żoliborz 2/5", "amber", "Aktywne", <span className="fy-dim">remont 38%</span>],
+      ["Ursynów 8/12", "blue", "Zarezerwowane", <span>745 000</span>],
+      ["Wola 3/21", "grey", "Sprzedane", <span className="fy-g">+83 000</span>],
+    ].map(([name, c, status, end]) => (
+      <p key={name as string} className="fy-tr" data-g="fl">
+        <span>
+          <i className="fy-dot" data-c={c as string} />
+          {name}
+        </span>
+        <span>
+          <i className="fy-pill" data-c={c as string}>
+            {status}
+          </i>
+        </span>
+        <span className="fy-r">{end}</span>
+      </p>
+    ))}
+  </>
+);
+
+const Calendar = () => (
+  <>
+    <p className="fy-tt">
+      <b>Kalendarz</b>
+      <span>wszystkie flipy</span>
+    </p>
+    {[
+      ["20.10", "Odbiór łazienki", "Mokotów 12/3"],
+      ["28.10", "Koniec podłóg", "Mokotów 12/3"],
+      ["06.11", "Koniec remontu", "Mokotów 12/3"],
+      ["14.01", "Akt notarialny", "Ursynów 8/12"],
+    ].map(([day, what, flip]) => (
+      <p key={what} className="fy-tr" data-g="ca">
+        <span className="fy-day">{day}</span>
+        <span>
+          <GCalendar width="13" />
+          {what}
+        </span>
+        <span className="fy-r fy-dim">{flip}</span>
+      </p>
+    ))}
+  </>
+);
+
+const Stages = () => (
+  <>
+    <p className="fy-tt">
+      <b>Etapy</b>
+      <span>Mokotów 12/3</span>
+    </p>
+    {STAGES.slice(1).map((s, i) => (
+      <StageRow key={s.name} stage={s} n={i + 2} />
+    ))}
+  </>
+);
+
+const Tasks = () => (
+  <>
+    <p className="fy-tt">
+      <b>Zadania · Łazienka</b>
+      <span>4</span>
+    </p>
+    {(
+      [
+        ["Odbiór elektryki", "piotr", "15.10"],
+        ["Zamówić fugi", "karolina", "11.10", true],
+        ["Montaż kabiny", "piotr", "17.10"],
+        ["Silikony", "anna", "19.10"],
+      ] as const
+    ).map(([what, who, day, late]) => (
+      <p key={what} className="fy-tr" data-g="ta">
+        <span>
+          <GTask width="13" />
+          {what}
+        </span>
+        <Who who={who} />
+        <span className={late ? "fy-r fy-late" : "fy-r"}>{day}</span>
+      </p>
+    ))}
+  </>
+);
+
+const Post = () => (
+  <>
+    <p className="fy-post-a">
+      <Face who="piotr" size={26} />
+      <b>Piotr Z.</b>
+      <span>dziś 14:20</span>
+    </p>
+    <p className="fy-post-t">Łazienka wyłożona. Jutro fugi i&nbsp;montaż kabiny.</p>
+    <p className="fy-post-ph">
+      {[1, 3, 5].map((n) => (
+        <img
+          key={n}
+          src={`/img/photos/apartment-${n}.jpg`}
+          alt=""
+          width="70"
+          height="52"
+          loading="lazy"
+          decoding="async"
+        />
+      ))}
+    </p>
+    <p className="fy-post-f">
+      <i className="fy-pill" data-c="blue">
+        Łazienka
+      </i>
+      <span>@Anna N.</span>
+    </p>
+  </>
+);
+
+const Docs = () => (
+  <>
+    <p className="fy-tt">
+      <b>Dokumenty</b>
+      <span>Mokotów 12/3</span>
+    </p>
+    {[
+      [GFolder, "Akt notarialny", "1 plik"],
+      [GFolder, "Umowy", "2 pliki"],
+      [GFolder, "Zdjęcia", "48 plików"],
+      [GFile, "Projekt łazienki.pdf", "4,1 MB"],
+    ].map(([Icon, name, size]) => {
+      const G = Icon as typeof GFile;
+      return (
+        <p key={name as string} className="fy-tr" data-g="do">
+          <span>
+            <G width="14" />
+            {name as string}
+          </span>
+          <span className="fy-r fy-dim">{size as string}</span>
+        </p>
+      );
+    })}
+  </>
+);
+
+// The seller works the flats in Agencja (checked in the app 2026-11-27): their statuses and asking
+// prices, the buyers by the app's client statuses, the calendar's event kinds and a hold's fields
+const Offer = () => (
+  <>
+    <p className="fy-tt">
+      <b>Nieruchomości</b>
+      <span>cena ofertowa</span>
+    </p>
+    {[
+      ["Mokotów 12/3", "amber", "W ofercie", "649 000"],
+      ["Ursynów 8/12", "blue", "Zarezerwowane", "745 000"],
+      ["Wola 3/21", "grey", "Sprzedane", "598 000"],
+    ].map(([name, c, status, price]) => (
+      <p key={name} className="fy-tr" data-g="fl">
+        <span>
+          <i className="fy-dot" data-c={c} />
+          {name}
+        </span>
+        <span>
+          <i className="fy-pill" data-c={c}>
+            {status}
+          </i>
+        </span>
+        <span className="fy-r">{price}</span>
+      </p>
+    ))}
+  </>
+);
+
+const Buyers = () => (
+  <>
+    <p className="fy-tt">
+      <b>Klienci</b>
+      <span>Mokotów 12/3</span>
+    </p>
+    {[
+      ["Tomasz B.", "blue", "Umówiona prezentacja"],
+      ["Ewa K.", "", "Po prezentacji"],
+      ["Michał R.", "", "Nowy"],
+      ["Joanna S.", "amber", "Rezerwacja"],
+    ].map(([name, c, status]) => (
+      <p key={name} className="fy-tr" data-g="cl">
+        <span>
+          <i className="fy-ini">{name.slice(0, 1)}</i>
+          {name}
+        </span>
+        <span>
+          <i className="fy-pill" data-c={c || undefined}>
+            {status}
+          </i>
+        </span>
+      </p>
+    ))}
+  </>
+);
+
+const Viewings = () => (
+  <>
+    <p className="fy-tt">
+      <b>Kalendarz</b>
+      <span>sprzedaż</span>
+    </p>
+    {[
+      ["18.10", "Prezentacja · Tomasz B.", "Mokotów 12/3"],
+      ["21.10", "Prezentacja · Ewa K.", "Mokotów 12/3"],
+      ["24.10", "Umowa rezerwacyjna", "Mokotów 12/3"],
+      ["14.01", "Akt notarialny", "Ursynów 8/12"],
+    ].map(([day, what, flip]) => (
+      <p key={what} className="fy-tr" data-g="ca">
+        <span className="fy-day">{day}</span>
+        <span>
+          <GCalendar width="13" />
+          {what}
+        </span>
+        <span className="fy-r fy-dim">{flip}</span>
+      </p>
+    ))}
+  </>
+);
+
+const Hold = () => (
+  <>
+    <p className="fy-tt">
+      <b>Rezerwacja</b>
+      <span>Ursynów 8/12</span>
+    </p>
+    {[
+      ["Kupujący", "Joanna S."],
+      ["Ustalona cena", "745 000 zł"],
+      ["Zaliczka", "15 000 zł"],
+      ["Sprzedaż do", "14.01"],
+    ].map(([what, value]) => (
+      <p key={what} className="fy-tr" data-g="fu">
+        <span className="fy-dim">{what}</span>
+        <span className="fy-r">{value}</span>
+      </p>
+    ))}
+  </>
+);
+
+const Share = () => (
+  <>
+    <p className="fy-post-a">
+      <Face who="marta" size={26} />
+      <b>Marta W.</b>
+      <span>Inwestor · Mokotów 12/3</span>
+    </p>
+    <p className="fy-inv-l">Prognoza Twojego zysku</p>
+    <p className="fy-inv-n fy-g">+31&nbsp;200&nbsp;zł</p>
+    <p className="fy-inv-k">
+      <span>
+        Wpłacono <b>200 000 zł</b>
+      </span>
+      <span>
+        Udział <b>40%</b>
+      </span>
+    </p>
+  </>
+);
+
+const Funding = () => (
+  <>
+    <p className="fy-tt">
+      <b>Finansowanie</b>
+      <span>553 000 zł</span>
+    </p>
+    <p className="fy-tr" data-g="fu">
+      <span>
+        <GWallet width="13" />
+        Środki własne
+      </span>
+      <span className="fy-r">253 000</span>
+    </p>
+    <p className="fy-tr" data-g="fu" data-hl="1">
+      <span>
+        <Face who="marta" />
+        Marta W. <i className="fy-tag">Udział w zysku</i>
+      </span>
+      <span className="fy-r">200 000</span>
+    </p>
+    <p className="fy-tr" data-g="fu">
+      <span>
+        <GBank width="13" />
+        Jan L. <i className="fy-tag">Pożyczka</i>
+      </span>
+      <span className="fy-r">100 000</span>
+    </p>
+    <p className="fy-tr fy-sumrow" data-g="fu">
+      <span>Zakup i remont</span>
+      <span className="fy-r">553 000</span>
+    </p>
+  </>
+);
+
+const Split = () => (
+  <>
+    <p className="fy-tt">
+      <b>Podział zysku</b>
+      <span>przy cenie 631 000 zł</span>
+    </p>
+    <p className="fy-split">
+      <s style={{ width: "60%" }} />
+      <s style={{ width: "40%" }} />
+    </p>
+    <p className="fy-tr" data-g="fu">
+      <span>
+        <i className="fy-sq" data-c="1" />
+        Ty · 60%
+      </span>
+      <span className="fy-r fy-g">+46 800 zł</span>
+    </p>
+    <p className="fy-tr" data-g="fu">
+      <span>
+        <i className="fy-sq" data-c="2" />
+        Marta W. · 40%
+      </span>
+      <span className="fy-r fy-g">+31 200 zł</span>
+    </p>
+    <p className="fy-tr fy-sumrow" data-g="fu">
+      <span>Zysk z flipa</span>
+      <span className="fy-r fy-g">+78 000 zł</span>
+    </p>
+  </>
+);
+
+const Payments = () => (
+  <>
+    <p className="fy-tt">
+      <b>Kalendarz wpłat</b>
+      <span>Marta W.</span>
+    </p>
+    {[
+      ["02.09", "Wpłata na zakup", "120 000 zł"],
+      ["15.09", "Wpłata na remont", "80 000 zł"],
+      ["06.11", "Koniec remontu", ""],
+    ].map(([day, what, sum]) => (
+      <p key={what} className="fy-tr" data-g="ca">
+        <span className="fy-day">{day}</span>
+        <span>
+          <GCalendar width="13" />
+          {what}
+        </span>
+        <span className="fy-r">{sum}</span>
+      </p>
+    ))}
+  </>
+);
+
+// What each role does in the app, in ClickUp's gallery rows: a role per row, a card per view
+const ROWS: { role: string; cards: Card[] }[] = [
   {
-    key: "flipper",
-    name: "Flipper",
-    person: "Mateusz",
-    line: "prowadzi flipy, budżety i pieniądze",
-    where: "Mokotów 12/3, Ursynów 8/12, Żoliborz 2/5",
-    Glyph: GlyphFlipper,
-    screen: {
-      src: "/img/flipy/screens/home-money.webp",
-      alt: "Przegląd: kapitał w flipach 1,24 mln zł",
-    },
-    lead: "Prowadzi flipy od zakupu po rozliczenie i decyduje, kto co widzi.",
-    access: "Ma dostęp do wszystkiego, co otwarte w przestrzeni, razem z cenami i zyskiem.",
-    does: [
-      "Budżety, koszty i faktury wszystkich flipów",
-      "Finansowanie, inwestorzy i podział zysku",
-      "Zaprasza zespół, inwestorów i gości",
-      "Udostępnia pliki, także linkiem",
+    role: "Flipper",
+    cards: [
+      {
+        title: "Prognoza zysku",
+        text: "Trzy ceny sprzedaży i zysk przy każdej",
+        thumb: <Scenarios />,
+      },
+      {
+        title: "Budżet remontu",
+        text: "Ile wydano i ile zostało w każdej kategorii",
+        thumb: <Budget />,
+      },
+      {
+        title: "Wszystkie flipy",
+        text: "Każdy flip i jego zysk na jednej liście",
+        thumb: <Flips />,
+      },
+      {
+        title: "Kalendarz",
+        text: "Odbiory i akty notarialne ze wszystkich flipów",
+        thumb: <Calendar />,
+      },
     ],
-    hidden: [],
   },
   {
-    key: "koordynator",
-    name: "Koordynator",
-    person: "Piotr",
-    line: "prowadzi remont, etapy i koszty",
-    where: "Mokotów 12/3, Żoliborz 2/5",
-    Glyph: GlyphHelmet,
-    screen: { src: "/img/flipy/screens/flips-stages.webp", alt: "Etapy flipa z postępem" },
-    lead: "Prowadzi remont na co dzień: etapy, koszty, ekipy i zdjęcia z budowy.",
-    access: "Ma dostęp do wszystkiego, co otwarte w przestrzeni, bez cen i zysku.",
-    does: [
-      "Prowadzi etapy i listy kontrolne - postęp liczy się sam",
-      "Dodaje koszty i faktury do budżetu remontu",
-      "Wrzuca zdjęcia i wpisy z budowy do Aktualności",
-      "Przydziela zadania i terminy ekipom",
+    role: "Koordynator",
+    cards: [
+      { title: "Etapy prac", text: "Termin i postęp każdego etapu remontu", thumb: <Stages /> },
+      { title: "Zadania z terminem", text: "Kto robi co i do kiedy", thumb: <Tasks /> },
+      {
+        title: "Aktualności z remontu",
+        text: "Posty ze zdjęciami prosto z budowy",
+        thumb: <Post />,
+      },
+      {
+        title: "Dokumenty",
+        text: "Umowy i zdjęcia przy flipie zamiast w telefonie",
+        thumb: <Docs />,
+      },
     ],
-    hidden: ["Cen i zysku", "Finansowania i inwestorów"],
   },
   {
-    key: "sprzedawca",
-    name: "Sprzedawca",
-    person: "Marta",
-    line: "cena, rezerwacja i akt",
-    where: "Ursynów 8/12",
-    Glyph: GlyphTag,
-    lead: "Sprzedaje gotowe mieszkania: oferta, klienci, rezerwacje i akt.",
-    access: "Ma dostęp do Agencji w przestrzeni, bez kosztów i zysku.",
-    does: ["Oferty i klienci", "Rezerwacje i terminy w kalendarzu", "Dokumenty sprzedaży"],
-    hidden: ["Kosztów i zysku"],
+    role: "Sprzedawca",
+    cards: [
+      {
+        title: "Mieszkania w ofercie",
+        text: "Cena ofertowa i status każdego mieszkania",
+        thumb: <Offer />,
+      },
+      {
+        title: "Klienci",
+        text: "Kupujący i etap rozmowy z każdym z nich",
+        thumb: <Buyers />,
+      },
+      {
+        title: "Prezentacje i umowy",
+        text: "Spotkania z kupującymi w jednym kalendarzu",
+        thumb: <Viewings />,
+      },
+      {
+        title: "Rezerwacja",
+        text: "Ustalona cena i termin aktu bez kosztów flipa",
+        thumb: <Hold />,
+      },
+    ],
   },
   {
-    key: "inwestor",
-    name: "Inwestor",
-    person: "Adam",
-    line: "widzi tylko swoje wpłaty i zysk",
-    where: "Ursynów 8/12, Mokotów 12/3",
-    Glyph: GlyphTrend,
-    screen: {
-      src: "/img/flipy/screens/inwestor-overview.webp",
-      alt: "Portfel inwestora: +84 tys. zł",
-    },
-    lead: "Finansuje flipy i śledzi swoje pieniądze bez pytania o nie flippera.",
-    access: "Ma dostęp tylko do flipów, które finansuje, i do własnych pieniędzy.",
-    does: [
-      "Własny Przegląd: wkład, zysk i wypłaty",
-      "Raty i wypłaty w jednym kalendarzu",
-      "Aktualności z remontu swoich flipów",
+    role: "Inwestor",
+    cards: [
+      {
+        title: "Podgląd swoich pieniędzy",
+        text: "Inwestor widzi swoje wpłaty i swój zysk",
+        thumb: <Share />,
+      },
+      {
+        title: "Finansowanie flipa",
+        text: "Twoje środki i pieniądze inwestorów w jednym miejscu",
+        thumb: <Funding />,
+      },
+      { title: "Podział zysku", text: "Kto dostaje ile po sprzedaży", thumb: <Split /> },
+      {
+        title: "Kalendarz wpłat",
+        text: "Wpłaty i najważniejsze terminy flipa",
+        thumb: <Payments />,
+      },
     ],
-    hidden: ["Innych flipów", "Kwot innych inwestorów"],
-  },
-  {
-    key: "ekipa",
-    name: "Ekipy",
-    person: "Tomasz",
-    line: "ekipa Hydro-Instal, łazienka",
-    where: "Hydro-Instal · łazienka i instalacje",
-    Glyph: GlyphWrench,
-    screen: {
-      src: "/img/flipy/screens/crews-stage.webp",
-      alt: "Ekipy przypisane do etapu Łazienka",
-    },
-    lead: "Wykonawcy z Twojej bazy ekip: każda ma branżę i historię pracy przy Twoich flipach.",
-    access: "Zaproszona osoba z ekipy ma dostęp tylko do tego, co jej udostępnisz.",
-    does: [
-      "Etap i termin w harmonogramie flipa",
-      "Historia współpracy przy każdym flipie",
-      "Zadania i pliki etapu, gdy je udostępnisz",
-    ],
-    hidden: ["Niczego poza tym, co udostępnisz"],
   },
 ];
 
-// A sale's facts drawn in place of a screen: the Sprzedawca's work lives in Agencja
-function SaleCard() {
+// One row: the cards slide sideways, by the arrows on a wide screen and by a finger on a phone
+function Row({ role, cards }: { role: string; cards: Card[] }) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [edge, setEdge] = useState({ start: true, end: false });
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const check = () =>
+      setEdge({
+        start: track.scrollLeft < 4,
+        end: track.scrollLeft + track.clientWidth > track.scrollWidth - 4,
+      });
+    check();
+    track.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      track.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, []);
+
+  const move = (dir: 1 | -1) => {
+    const track = trackRef.current;
+    const card = track?.querySelector<HTMLElement>(".fy-card");
+    if (!track || !card) return;
+    track.scrollBy({ left: dir * (card.offsetWidth + 16), behavior: "smooth" });
+  };
+
   return (
-    <div className="fycw fysale" aria-hidden="true">
-      <p>
-        <b>Sprzedaż</b>
-        <span>MOKOTÓW 12/3</span>
-      </p>
-      <p>
-        Cena ofertowa<b>689 000 zł</b>
-      </p>
-      <p>
-        Rezerwacja<i>Podpisana</i>
-      </p>
-      <p>
-        Akt notarialny<b>14 sty</b>
-      </p>
+    <div className="fy-row" data-rv="1">
+      <div className="fy-row-h">
+        <h3>{role}</h3>
+        <span className="fy-arrows">
+          <button
+            type="button"
+            aria-label="Poprzednie"
+            disabled={edge.start}
+            onClick={() => move(-1)}
+          >
+            <GChevronLeft width="18" />
+          </button>
+          <button type="button" aria-label="Następne" disabled={edge.end} onClick={() => move(1)}>
+            <GChevronRight width="18" />
+          </button>
+        </span>
+      </div>
+      <div className="fy-track" ref={trackRef}>
+        {cards.map((c) => (
+          <article key={c.title} className="fy-card">
+            <div className="fy-thumb" aria-hidden="true">
+              {c.thumb}
+            </div>
+            <h4>{c.title}</h4>
+            <p>{c.text}</p>
+          </article>
+        ))}
+      </div>
     </div>
   );
 }
 
-// ClickUp's "Agents for everything": tall tinted cards at staggered heights in a row that runs off the
-// right edge, moved by its arrows (and by a finger on a phone, the next card peeking). "+" opens the
-// role: what it does in Estats and what stays out of its reach.
+// ClickUp's "Get started quickly" gallery, holding Super Agents' roles: who works on a flip and what each
+// of them sees. It ends on the template, in ClickUp's "Your turn" card.
 export function Team() {
-  const rowRef = useRef<HTMLDivElement>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const [ends, setEnds] = useState({ start: true, end: false });
-  const [shown, setShown] = useState(0);
-  const [open, setOpen] = useState(0);
-
-  // Which way the row can still go, and which card a phone's dots mark
-  const measure = useCallback(() => {
-    const row = rowRef.current;
-    if (!row) return;
-    const max = row.scrollWidth - row.clientWidth;
-    setEnds({ start: row.scrollLeft < 4, end: row.scrollLeft > max - 4 });
-    const card = row.querySelector<HTMLElement>(".fyc");
-    const step = card ? card.offsetWidth + 14 : 1;
-    setShown(Math.min(ROLES.length - 1, Math.round(row.scrollLeft / step)));
-  }, []);
-
-  useEffect(() => {
-    const row = rowRef.current;
-    if (!row) return;
-    let frame = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(measure);
-    };
-    measure();
-    row.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      row.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [measure]);
-
-  const move = (dir: 1 | -1) => {
-    const row = rowRef.current;
-    const card = row?.querySelector<HTMLElement>(".fyc");
-    if (!row || !card) return;
-    row.scrollBy({ left: dir * (card.offsetWidth + 24), behavior: "smooth" });
-  };
-
-  // The page stays put under the open card; Escape, the close button and a tap beside it close it
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    const onClose = () => document.documentElement.style.removeProperty("overflow");
-    dialog.addEventListener("close", onClose);
-    return () => dialog.removeEventListener("close", onClose);
-  }, []);
-
-  const show = (i: number) => {
-    setOpen(i);
-    document.documentElement.style.overflow = "hidden";
-    dialogRef.current?.showModal();
-  };
-
-  const role = ROLES[open];
-
   return (
-    <section id="zespol" className="fyt">
-      <div className="w">
-        <SectionHead
-          label="Zespół flipa"
+    <section className="fy-sec fy-gal">
+      <div className="fy-w">
+        <Head
+          label="Zespół"
           title={
             <>
-              Jeden flip.
-              <br /> Cały zespół.
+              Cały zespół
+              <br />w jednym flipie.
             </>
           }
-          aside={
-            <>
-              <p>
-                Flipper, koordynator, sprzedawca, inwestor i ekipy pracują w jednym miejscu - każdy
-                w swojej roli i tylko z tym, czego potrzebuje.
-              </p>
-              <div className="fyar">
-                <button
-                  type="button"
-                  aria-label="Poprzednie"
-                  disabled={ends.start}
-                  onClick={() => move(-1)}
-                >
-                  <IconArrowRight width="16" height="16" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Następne"
-                  disabled={ends.end}
-                  onClick={() => move(1)}
-                >
-                  <IconArrowRight width="16" height="16" aria-hidden="true" />
-                </button>
-              </div>
-            </>
-          }
+          sub="Koordynator prowadzi remont. Sprzedawca umawia prezentacje. Inwestor sprawdza swoje wpłaty. Ty widzisz całość."
         />
-      </div>
-
-      <div className="fytr" ref={rowRef} data-rv="2">
-        {ROLES.map((r, i) => (
-          <article key={r.key} className={`fyc t-${r.key}${i % 2 === 0 ? " lo" : ""}`}>
-            <div className="fych">
-              <span className="fyct">
-                <r.Glyph width="17" height="17" />
-              </span>
-              <h3>{r.name}</h3>
-            </div>
-            <p className="fycs">
-              {r.person} · {r.line}
-            </p>
-            <img
-              className="fycp"
-              src={`/img/flipy/people/ht-${r.key}.webp`}
-              alt={`${r.person}, ${r.name.toLowerCase()}`}
-              width="480"
-              height="600"
-              loading="lazy"
-              decoding="async"
-            />
-            {r.screen ? (
-              <img
-                className="fycw"
-                src={r.screen.src}
-                alt={r.screen.alt}
-                width="744"
-                height="536"
-                loading="lazy"
-                decoding="async"
-              />
-            ) : (
-              <SaleCard />
-            )}
-            <button
-              type="button"
-              className="fycb"
-              aria-label={`${r.name} - więcej`}
-              aria-haspopup="dialog"
-              onClick={() => show(i)}
-            >
-              <IconPlus width="16" height="16" strokeWidth="2.4" aria-hidden="true" />
-            </button>
-          </article>
+        {ROWS.map((r) => (
+          <Row key={r.role} role={r.role} cards={r.cards} />
         ))}
-      </div>
-      <div className="fytd" aria-hidden="true">
-        {ROLES.map((r, i) => (
-          <i key={r.key} className={i === shown ? "on" : undefined} />
-        ))}
-      </div>
-
-      <dialog
-        ref={dialogRef}
-        className={`fyrd t-${role.key}`}
-        aria-labelledby="fyrd-title"
-        onClick={(e) => {
-          if (e.target === e.currentTarget) dialogRef.current?.close();
-        }}
-      >
-        <div className="fyrdb">
-          <div className="fyrdh">
-            <div className="fych">
-              <span className="fyct">
-                <role.Glyph width="18" height="18" />
-              </span>
-              <h3 id="fyrd-title">{role.name}</h3>
-            </div>
-            <button
-              type="button"
-              className="fyrdx"
-              aria-label="Zamknij"
-              onClick={() => dialogRef.current?.close()}
-            >
-              <IconX width="16" height="16" strokeWidth="2.4" aria-hidden="true" />
-            </button>
-            <p className="fyrdp">
-              <img src={`/img/flipy/people/av-${role.key}.jpg`} alt="" width="44" height="44" />
-              <span>
-                <b>{role.person}</b>
-                {role.name} · {role.where}
-              </span>
-            </p>
-            <p className="fyrdl">
-              {role.lead} {role.access}
+        <div className="fy-turn" data-rv="1">
+          <div>
+            <p className="fy-turn-k">Szablon flipa</p>
+            <p className="fy-turn-t">
+              Zacznij od szablonu. Etapy prac i&nbsp;kategorie budżetu gotowe od razu.
             </p>
           </div>
-          <div className="fyrdc">
-            <p className="fyrdk">W Estats</p>
-            <ul>
-              {role.does.map((d) => (
-                <li key={d}>
-                  <IconCheck width="16" height="16" className="ok" aria-hidden="true" />
-                  {d}
-                </li>
-              ))}
-            </ul>
-            <p className="fyrdk">{role.hidden.length ? "Nie widzi" : "Widzi"}</p>
-            <ul>
-              {role.hidden.length ? (
-                role.hidden.map((h) => (
-                  <li key={h} className="off">
-                    <IconLock width="16" height="16" aria-hidden="true" />
-                    {h}
-                  </li>
-                ))
-              ) : (
-                <li className="off">
-                  <IconCheck width="16" height="16" className="ok" aria-hidden="true" />
-                  Wszystko, co otwarte w przestrzeni
-                </li>
-              )}
-            </ul>
-          </div>
-          <div className="fyrdf">
-            <span>Rolę nadajesz Ty i zmienisz ją w każdej chwili.</span>
-            <Link to="/bezpieczenstwo">
-              Bezpieczeństwo
-              <IconArrowRight width="14" height="14" aria-hidden="true" />
-            </Link>
-          </div>
+          <Link className="fy-btn" data-k="white" data-s="md" to="/waitlista">
+            Dołącz do listy
+          </Link>
         </div>
-      </dialog>
+      </div>
     </section>
   );
 }
