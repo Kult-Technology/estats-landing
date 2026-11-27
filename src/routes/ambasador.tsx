@@ -123,7 +123,7 @@ const WIRES = [
 const HERO_ACCOUNTS = [
   { photo: "/img/avatars/marta.jpg", day: "dziś", link: "z linku Webinar", status: "hold" },
   { photo: "/img/avatars/karolina.jpg", day: "30 paź", link: "z linku Instagram", status: "due" },
-  { photo: "/img/avatars/agent.jpg", day: "2 paź", link: "z linku głównego", status: "paid" },
+  { photo: "/img/avatars/pawel.jpg", day: "2 paź", link: "z linku głównego", status: "paid" },
 ] as const;
 
 // The offer on the left; on the right the referral link, copied and running down to the accounts it

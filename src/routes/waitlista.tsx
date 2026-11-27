@@ -197,7 +197,7 @@ function WaitlistPage() {
                       </span>
                       <span className="wzfa">
                         <img src="/img/avatars/marta.jpg" alt="" />
-                        <img src="/img/avatars/agent.jpg" alt="" />
+                        <img src="/img/avatars/pawel.jpg" alt="" />
                       </span>
                       <span>30 lis</span>
                       <span className="wzst2 g">Sprzedaż</span>
@@ -209,7 +209,7 @@ function WaitlistPage() {
                       </span>
                       <span className="wzfa">
                         <img src="/img/avatars/piotr.jpg" alt="" />
-                        <img src="/img/avatars/kamil.jpg" alt="" />
+                        <img src="/img/avatars/jan.jpg" alt="" />
                       </span>
                       <span>14 gru</span>
                       <span className="wzst2">Remont</span>
@@ -242,7 +242,7 @@ function WaitlistPage() {
                         Mokotów 45/8
                       </span>
                       <span className="wzfa">
-                        <img src="/img/avatars/agent.jpg" alt="" />
+                        <img src="/img/avatars/pawel.jpg" alt="" />
                       </span>
                       <span>20 lut</span>
                       <span className="wzst2 n">Zakup</span>

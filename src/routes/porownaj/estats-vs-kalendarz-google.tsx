@@ -211,7 +211,7 @@ function VsCalendarPage() {
                       loading="lazy"
                       decoding="async"
                       className="vsav vsavr"
-                      src="/img/avatars/kamil.jpg"
+                      src="/img/avatars/jan.jpg"
                       alt=""
                     />
                   </div>
@@ -224,7 +224,7 @@ function VsCalendarPage() {
                       loading="lazy"
                       decoding="async"
                       className="vsav vsavr"
-                      src="/img/avatars/kamil.jpg"
+                      src="/img/avatars/jan.jpg"
                       alt=""
                     />
                   </div>

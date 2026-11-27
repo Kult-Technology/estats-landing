@@ -207,7 +207,7 @@ export function Team({ sceneRef }: { sceneRef: Ref<HTMLDivElement> }) {
               </p>
               <p className="zgwho">
                 <span className="zgav">
-                  <img loading="lazy" decoding="async" src="/img/avatars/karolina.jpg" alt="" />
+                  <img loading="lazy" decoding="async" src="/img/avatars/adam.jpg" alt="" />
                 </span>
                 <span>
                   <b>Mateusz</b>
@@ -378,7 +378,7 @@ export function Team({ sceneRef }: { sceneRef: Ref<HTMLDivElement> }) {
               </p>
               <p className="zgar zgar0">
                 <em>01</em>
-                <img loading="lazy" decoding="async" src="/img/avatars/karolina.jpg" alt="" />
+                <img loading="lazy" decoding="async" src="/img/avatars/adam.jpg" alt="" />
                 <b>Mateusz</b>
                 <small>Flipper</small>
                 <span>

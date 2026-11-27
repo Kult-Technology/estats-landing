@@ -16,9 +16,9 @@ const at = (i: number) => ({ "--i": i }) as CSSProperties;
 
 // ---------- the people of a flip, and the investor's own app ----------
 const PEOPLE = {
-  mateusz: { name: "Mateusz", face: "/img/flipy/people/av-flipper.jpg" },
-  piotr: { name: "Piotr", face: "/img/flipy/people/av-koordynator.jpg" },
-  marta: { name: "Marta", face: "/img/flipy/people/av-sprzedawca.jpg" },
+  mateusz: { name: "Mateusz", face: "/img/avatars/adam.jpg" },
+  piotr: { name: "Piotr", face: "/img/avatars/piotr.jpg" },
+  marta: { name: "Marta", face: "/img/avatars/marta.jpg" },
   app: { name: "Inwestor", face: "/img/products/inwestor.webp" },
 } as const;
 

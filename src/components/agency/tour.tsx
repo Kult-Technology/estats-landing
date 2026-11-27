@@ -319,7 +319,7 @@ const RANKING = [
   { name: "Marta", face: "marta", sold: 4, goal: 4 },
   { name: "Piotr", face: "piotr", sold: 3, goal: 4 },
   { name: "Karolina", face: "karolina", sold: 2, goal: 4 },
-  { name: "Kamil", face: "kamil", sold: 1, goal: 3 },
+  { name: "Kamil", face: "jan", sold: 1, goal: 3 },
 ];
 
 function Results() {
