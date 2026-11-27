@@ -8,12 +8,14 @@ import { FACEBOOK_URL, INSTAGRAM_URL } from "./site";
 export const SITE_URL = "https://estats.pl";
 export const SITE_NAME = "Estats";
 
-// Social share image: the brand's 1200x630 share card (public/og-image.png) - the logo, the
-// headline and the product's screens, as the brand page (/marka) presents it.
-export const OG_IMAGE = `${SITE_URL}/og-image.png`;
-export const OG_IMAGE_WIDTH = "1200";
-export const OG_IMAGE_HEIGHT = "630";
-export const OG_IMAGE_ALT = "Estats - kontroluj każdy etap flipa w jednym systemie";
+// Social share image: the brand's share card (public/og-image.jpg) laid out on ClickUp's - the logo
+// and the headline on the left, the app drawn in perspective on the right. Twice 1200x630, as
+// ClickUp's, so it stays sharp on dense screens; the brand page (/marka) shows the same card.
+export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
+export const OG_IMAGE_TYPE = "image/jpeg";
+export const OG_IMAGE_WIDTH = "2400";
+export const OG_IMAGE_HEIGHT = "1260";
+export const OG_IMAGE_ALT = "Estats - cały biznes nieruchomości w jednym miejscu";
 
 // Every indexable page: followed, and its snippet, image and video previews as large as a search
 // engine likes (Google shows the large image preview in Discover only when allowed)
