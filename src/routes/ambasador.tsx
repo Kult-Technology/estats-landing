@@ -47,7 +47,7 @@ export const Route = createFileRoute("/ambasador")({
       path: "/ambasador",
       title: "Estats | Program ambasadorów",
       description:
-        "Polecaj Estats i zarabiaj na poleceniach. Za każde konto założone z Twojego linku dostajesz prowizję, a przelew przychodzi co miesiąc. Zgłoś się do programu ambasadorów.",
+        "Polecaj Estats i zarabiaj na poleceniach. Za każde konto założone z Twojego linku dostajesz prowizję, a przelew przychodzi co miesiąc. Zostań ambasadorem.",
       crumb: "Program ambasadorów",
       stylesheet: pageCss,
     }),
