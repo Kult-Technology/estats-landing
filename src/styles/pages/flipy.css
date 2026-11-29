@@ -105,6 +105,7 @@
 .fy-app-top{flex:none;display:flex;align-items:center;gap:16px;height:46px;padding:0 12px;border-bottom:1px solid rgba(255,255,255,.06);background:#0a0a0b;color:#a0a0a6}
 .fy-ws{display:flex;align-items:center;gap:8px;padding:5px 9px 5px 6px;border-radius:8px;background:#18181b;color:#eee;font-weight:600}
 .fy-ws>svg:first-child{flex:none;color:#fff}
+.fy-wsi{display:block;flex:none;width:20px;height:20px;border-radius:6px;background:#fff}
 .fy-app-hint{display:flex;align-items:center;gap:6px}
 .fy-app-hint b{font-weight:500;color:#eee}
 .fy-app-search{flex:0 0 330px;display:flex;align-items:center;gap:8px;height:30px;margin:0 auto;padding:0 10px;border-radius:8px;background:#18181b;color:#77777d}

@@ -206,8 +206,16 @@ export function AppWindow({
       <div className="fy-app" aria-hidden="true">
         <div className="fy-app-top">
           <span className="fy-ws">
-            <Mark size={20} />
-            Twoja firma
+            <img
+              className="fy-wsi"
+              src="/img/logos/kult-technology.png"
+              alt=""
+              width="20"
+              height="20"
+              loading="lazy"
+              decoding="async"
+            />
+            Kult Tech
             <GChevron width="14" />
           </span>
           <span className="fy-app-hint">
@@ -216,7 +224,7 @@ export function AppWindow({
           </span>
           <span className="fy-app-search">
             <GSearch width="14" />
-            Szukaj w Twoja firma
+            Szukaj w Kult Tech
             <kbd>⌘K</kbd>
           </span>
           <span className="fy-app-r">
