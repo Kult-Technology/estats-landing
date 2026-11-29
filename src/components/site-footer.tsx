@@ -21,9 +21,8 @@ type SiteFooterProps = {
   variant?: "light" | "dark";
 };
 
-// Features have no pages of their own yet: the footer names them without linking
+// The features of a flip have their own pages; the rest have none yet and are named without linking
 const FEATURES = [
-  "Przegląd",
   "Etapy",
   "Zadania",
   "Koszty i budżet",
@@ -35,6 +34,18 @@ const FEATURES = [
   "Szablony",
   "Role i uprawnienia",
 ];
+const FEATURE_PAGES = {
+  Etapy: "/funkcje/etapy",
+  Zadania: "/funkcje/zadania",
+  "Koszty i budżet": "/funkcje/koszty-i-budzet",
+  Finansowanie: "/funkcje/finansowanie",
+  Sprzedaż: "/funkcje/sprzedaz",
+  Dysk: "/funkcje/dysk",
+  Faktury: "/funkcje/faktury",
+  Szablony: "/funkcje/szablony",
+} as const;
+const hasPage = (feature: string): feature is keyof typeof FEATURE_PAGES =>
+  feature in FEATURE_PAGES;
 
 // Facebook and Instagram drawn as outlines in the footer's grey, like the rest of its icons
 const socialIcon = {
@@ -153,17 +164,23 @@ export function SiteFooter({ variant = "light" }: SiteFooterProps) {
             </span>
           </Column>
           <Column {...column("Funkcje")}>
-            {FEATURES.map((feature) => (
-              <span key={feature} className="fl dis">
-                {feature === "Faktury" ? (
-                  <>
-                    Faktury z <i className="ksg" />
-                  </>
-                ) : (
-                  feature
-                )}
-              </span>
-            ))}
+            {FEATURES.map((feature) =>
+              hasPage(feature) ? (
+                <Link key={feature} className="fl" to={FEATURE_PAGES[feature]}>
+                  {feature === "Faktury" ? (
+                    <>
+                      Faktury z <i className="ksg" />
+                    </>
+                  ) : (
+                    feature
+                  )}
+                </Link>
+              ) : (
+                <span key={feature} className="fl dis">
+                  {feature}
+                </span>
+              ),
+            )}
           </Column>
           <Column {...column("Porównaj")}>
             {COMPARISONS.map((item) => (

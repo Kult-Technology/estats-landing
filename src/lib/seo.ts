@@ -25,7 +25,9 @@ export const ROBOTS_INDEX =
 export const ROBOTS_NOINDEX = "noindex, follow";
 
 // Titles follow ClickUp's, the name first and its short description after it: "Estats | Regulamin",
-// "Estats Flipy | Zarządzanie flipami nieruchomości". No trademark sign.
+// "Estats Flipy | Zarządzanie flipami nieruchomości". No trademark sign. A feature page (/funkcje/*) words
+// its title and description as the ClickUp feature page it is built on does: "Inbox in ClickUp" is
+// "Etapy w Estats", and the description speaks to the reader in the imperative.
 type PageHead = {
   // The page's path, e.g. "/flipy" - its canonical address and og:url
   path: string;
@@ -35,6 +37,8 @@ type PageHead = {
   crumb?: string;
   // The page's own stylesheet (a `?url` import from src/styles/pages); the global one comes from the root
   stylesheet?: string;
+  // The questions the page answers, word for word as it shows them (ClickUp marks its FAQ up the same way)
+  faq?: { q: string; a: string }[];
 };
 
 const pageUrl = (path: string) => `${SITE_URL}${path}`;
@@ -76,7 +80,7 @@ export const organization = {
 // The head every page of the site shares: title, description, canonical address, the social cards'
 // texts and the page's breadcrumb. The root route supplies the rest (share image, site name, locale,
 // robots), which these override by name.
-export function pageHead({ path, title, description, crumb, stylesheet }: PageHead) {
+export function pageHead({ path, title, description, crumb, stylesheet, faq }: PageHead) {
   const url = pageUrl(path);
   return {
     meta: [
@@ -92,16 +96,30 @@ export function pageHead({ path, title, description, crumb, stylesheet }: PageHe
       { rel: "canonical", href: url },
       ...(stylesheet ? [{ rel: "stylesheet", href: stylesheet }] : []),
     ],
-    scripts: crumb
-      ? [
-          jsonLd({
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              { "@type": "ListItem", position: 1, name: SITE_NAME, item: `${SITE_URL}/` },
-              { "@type": "ListItem", position: 2, name: crumb, item: url },
-            ],
-          }),
-        ]
-      : [],
+    scripts: [
+      ...(crumb
+        ? [
+            jsonLd({
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: SITE_NAME, item: `${SITE_URL}/` },
+                { "@type": "ListItem", position: 2, name: crumb, item: url },
+              ],
+            }),
+          ]
+        : []),
+      ...(faq?.length
+        ? [
+            jsonLd({
+              "@type": "FAQPage",
+              mainEntity: faq.map(({ q, a }) => ({
+                "@type": "Question",
+                name: q,
+                acceptedAnswer: { "@type": "Answer", text: a },
+              })),
+            }),
+          ]
+        : []),
+    ],
   };
 }

@@ -1,0 +1,22 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+import { SalesPage } from "../../components/feature/sprzedaz";
+import { FAQ } from "../../components/feature/faq";
+import { pageHead } from "../../lib/seo";
+import pageCss from "../../styles/pages/funkcje.css?url";
+
+// The title and the description are worded as the ClickUp page's this one is built on
+// (clickup.com/features/project-time-tracking: "Time Tracking Software | ClickUp")
+export const Route = createFileRoute("/funkcje/sprzedaz")({
+  head: () =>
+    pageHead({
+      path: "/funkcje/sprzedaz",
+      title: "Sprzedaż flipa od wyceny do aktu | Estats",
+      description:
+        "Porównuj scenariusze ceny, zapisuj rezerwację i akt, wyliczaj wypłaty dla siebie i inwestorów. Wszystko w Estats. Bez osobnego Excela.",
+      crumb: "Sprzedaż",
+      stylesheet: pageCss,
+      faq: FAQ.sprzedaz,
+    }),
+  component: SalesPage,
+});

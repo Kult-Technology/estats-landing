@@ -22,6 +22,14 @@ import { Route as PrywatnoscRouteImport } from './routes/prywatnosc'
 import { Route as RegulaminRouteImport } from './routes/regulamin'
 import { Route as WaitlistaRouteImport } from './routes/waitlista'
 import { Route as WypiszRouteImport } from './routes/wypisz'
+import { Route as FunkcjeDyskRouteImport } from './routes/funkcje/dysk'
+import { Route as FunkcjeEtapyRouteImport } from './routes/funkcje/etapy'
+import { Route as FunkcjeFakturyRouteImport } from './routes/funkcje/faktury'
+import { Route as FunkcjeFinansowanieRouteImport } from './routes/funkcje/finansowanie'
+import { Route as FunkcjeKosztyIBudzetRouteImport } from './routes/funkcje/koszty-i-budzet'
+import { Route as FunkcjeSprzedazRouteImport } from './routes/funkcje/sprzedaz'
+import { Route as FunkcjeSzablonyRouteImport } from './routes/funkcje/szablony'
+import { Route as FunkcjeZadaniaRouteImport } from './routes/funkcje/zadania'
 import { Route as PorownajEstatsVsArkuszeGoogleRouteImport } from './routes/porownaj/estats-vs-arkusze-google'
 import { Route as PorownajEstatsVsDyskGoogleRouteImport } from './routes/porownaj/estats-vs-dysk-google'
 import { Route as PorownajEstatsVsKalendarzGoogleRouteImport } from './routes/porownaj/estats-vs-kalendarz-google'
@@ -94,6 +102,46 @@ const WypiszRoute = WypiszRouteImport.update({
   path: '/wypisz',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FunkcjeDyskRoute = FunkcjeDyskRouteImport.update({
+  id: '/funkcje/dysk',
+  path: '/funkcje/dysk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FunkcjeEtapyRoute = FunkcjeEtapyRouteImport.update({
+  id: '/funkcje/etapy',
+  path: '/funkcje/etapy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FunkcjeFakturyRoute = FunkcjeFakturyRouteImport.update({
+  id: '/funkcje/faktury',
+  path: '/funkcje/faktury',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FunkcjeFinansowanieRoute = FunkcjeFinansowanieRouteImport.update({
+  id: '/funkcje/finansowanie',
+  path: '/funkcje/finansowanie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FunkcjeKosztyIBudzetRoute = FunkcjeKosztyIBudzetRouteImport.update({
+  id: '/funkcje/koszty-i-budzet',
+  path: '/funkcje/koszty-i-budzet',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FunkcjeSprzedazRoute = FunkcjeSprzedazRouteImport.update({
+  id: '/funkcje/sprzedaz',
+  path: '/funkcje/sprzedaz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FunkcjeSzablonyRoute = FunkcjeSzablonyRouteImport.update({
+  id: '/funkcje/szablony',
+  path: '/funkcje/szablony',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FunkcjeZadaniaRoute = FunkcjeZadaniaRouteImport.update({
+  id: '/funkcje/zadania',
+  path: '/funkcje/zadania',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PorownajEstatsVsArkuszeGoogleRoute =
   PorownajEstatsVsArkuszeGoogleRouteImport.update({
     id: '/porownaj/estats-vs-arkusze-google',
@@ -143,6 +191,14 @@ export interface FileRoutesByFullPath {
   '/regulamin': typeof RegulaminRoute
   '/waitlista': typeof WaitlistaRoute
   '/wypisz': typeof WypiszRoute
+  '/funkcje/dysk': typeof FunkcjeDyskRoute
+  '/funkcje/etapy': typeof FunkcjeEtapyRoute
+  '/funkcje/faktury': typeof FunkcjeFakturyRoute
+  '/funkcje/finansowanie': typeof FunkcjeFinansowanieRoute
+  '/funkcje/koszty-i-budzet': typeof FunkcjeKosztyIBudzetRoute
+  '/funkcje/sprzedaz': typeof FunkcjeSprzedazRoute
+  '/funkcje/szablony': typeof FunkcjeSzablonyRoute
+  '/funkcje/zadania': typeof FunkcjeZadaniaRoute
   '/porownaj/estats-vs-arkusze-google': typeof PorownajEstatsVsArkuszeGoogleRoute
   '/porownaj/estats-vs-dysk-google': typeof PorownajEstatsVsDyskGoogleRoute
   '/porownaj/estats-vs-kalendarz-google': typeof PorownajEstatsVsKalendarzGoogleRoute
@@ -164,6 +220,14 @@ export interface FileRoutesByTo {
   '/regulamin': typeof RegulaminRoute
   '/waitlista': typeof WaitlistaRoute
   '/wypisz': typeof WypiszRoute
+  '/funkcje/dysk': typeof FunkcjeDyskRoute
+  '/funkcje/etapy': typeof FunkcjeEtapyRoute
+  '/funkcje/faktury': typeof FunkcjeFakturyRoute
+  '/funkcje/finansowanie': typeof FunkcjeFinansowanieRoute
+  '/funkcje/koszty-i-budzet': typeof FunkcjeKosztyIBudzetRoute
+  '/funkcje/sprzedaz': typeof FunkcjeSprzedazRoute
+  '/funkcje/szablony': typeof FunkcjeSzablonyRoute
+  '/funkcje/zadania': typeof FunkcjeZadaniaRoute
   '/porownaj/estats-vs-arkusze-google': typeof PorownajEstatsVsArkuszeGoogleRoute
   '/porownaj/estats-vs-dysk-google': typeof PorownajEstatsVsDyskGoogleRoute
   '/porownaj/estats-vs-kalendarz-google': typeof PorownajEstatsVsKalendarzGoogleRoute
@@ -186,6 +250,14 @@ export interface FileRoutesById {
   '/regulamin': typeof RegulaminRoute
   '/waitlista': typeof WaitlistaRoute
   '/wypisz': typeof WypiszRoute
+  '/funkcje/dysk': typeof FunkcjeDyskRoute
+  '/funkcje/etapy': typeof FunkcjeEtapyRoute
+  '/funkcje/faktury': typeof FunkcjeFakturyRoute
+  '/funkcje/finansowanie': typeof FunkcjeFinansowanieRoute
+  '/funkcje/koszty-i-budzet': typeof FunkcjeKosztyIBudzetRoute
+  '/funkcje/sprzedaz': typeof FunkcjeSprzedazRoute
+  '/funkcje/szablony': typeof FunkcjeSzablonyRoute
+  '/funkcje/zadania': typeof FunkcjeZadaniaRoute
   '/porownaj/estats-vs-arkusze-google': typeof PorownajEstatsVsArkuszeGoogleRoute
   '/porownaj/estats-vs-dysk-google': typeof PorownajEstatsVsDyskGoogleRoute
   '/porownaj/estats-vs-kalendarz-google': typeof PorownajEstatsVsKalendarzGoogleRoute
@@ -209,6 +281,14 @@ export interface FileRouteTypes {
     | '/regulamin'
     | '/waitlista'
     | '/wypisz'
+    | '/funkcje/dysk'
+    | '/funkcje/etapy'
+    | '/funkcje/faktury'
+    | '/funkcje/finansowanie'
+    | '/funkcje/koszty-i-budzet'
+    | '/funkcje/sprzedaz'
+    | '/funkcje/szablony'
+    | '/funkcje/zadania'
     | '/porownaj/estats-vs-arkusze-google'
     | '/porownaj/estats-vs-dysk-google'
     | '/porownaj/estats-vs-kalendarz-google'
@@ -230,6 +310,14 @@ export interface FileRouteTypes {
     | '/regulamin'
     | '/waitlista'
     | '/wypisz'
+    | '/funkcje/dysk'
+    | '/funkcje/etapy'
+    | '/funkcje/faktury'
+    | '/funkcje/finansowanie'
+    | '/funkcje/koszty-i-budzet'
+    | '/funkcje/sprzedaz'
+    | '/funkcje/szablony'
+    | '/funkcje/zadania'
     | '/porownaj/estats-vs-arkusze-google'
     | '/porownaj/estats-vs-dysk-google'
     | '/porownaj/estats-vs-kalendarz-google'
@@ -251,6 +339,14 @@ export interface FileRouteTypes {
     | '/regulamin'
     | '/waitlista'
     | '/wypisz'
+    | '/funkcje/dysk'
+    | '/funkcje/etapy'
+    | '/funkcje/faktury'
+    | '/funkcje/finansowanie'
+    | '/funkcje/koszty-i-budzet'
+    | '/funkcje/sprzedaz'
+    | '/funkcje/szablony'
+    | '/funkcje/zadania'
     | '/porownaj/estats-vs-arkusze-google'
     | '/porownaj/estats-vs-dysk-google'
     | '/porownaj/estats-vs-kalendarz-google'
@@ -273,6 +369,14 @@ export interface RootRouteChildren {
   RegulaminRoute: typeof RegulaminRoute
   WaitlistaRoute: typeof WaitlistaRoute
   WypiszRoute: typeof WypiszRoute
+  FunkcjeDyskRoute: typeof FunkcjeDyskRoute
+  FunkcjeEtapyRoute: typeof FunkcjeEtapyRoute
+  FunkcjeFakturyRoute: typeof FunkcjeFakturyRoute
+  FunkcjeFinansowanieRoute: typeof FunkcjeFinansowanieRoute
+  FunkcjeKosztyIBudzetRoute: typeof FunkcjeKosztyIBudzetRoute
+  FunkcjeSprzedazRoute: typeof FunkcjeSprzedazRoute
+  FunkcjeSzablonyRoute: typeof FunkcjeSzablonyRoute
+  FunkcjeZadaniaRoute: typeof FunkcjeZadaniaRoute
   PorownajEstatsVsArkuszeGoogleRoute: typeof PorownajEstatsVsArkuszeGoogleRoute
   PorownajEstatsVsDyskGoogleRoute: typeof PorownajEstatsVsDyskGoogleRoute
   PorownajEstatsVsKalendarzGoogleRoute: typeof PorownajEstatsVsKalendarzGoogleRoute
@@ -374,6 +478,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WypiszRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/funkcje/dysk': {
+      id: '/funkcje/dysk'
+      path: '/funkcje/dysk'
+      fullPath: '/funkcje/dysk'
+      preLoaderRoute: typeof FunkcjeDyskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/funkcje/etapy': {
+      id: '/funkcje/etapy'
+      path: '/funkcje/etapy'
+      fullPath: '/funkcje/etapy'
+      preLoaderRoute: typeof FunkcjeEtapyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/funkcje/faktury': {
+      id: '/funkcje/faktury'
+      path: '/funkcje/faktury'
+      fullPath: '/funkcje/faktury'
+      preLoaderRoute: typeof FunkcjeFakturyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/funkcje/finansowanie': {
+      id: '/funkcje/finansowanie'
+      path: '/funkcje/finansowanie'
+      fullPath: '/funkcje/finansowanie'
+      preLoaderRoute: typeof FunkcjeFinansowanieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/funkcje/koszty-i-budzet': {
+      id: '/funkcje/koszty-i-budzet'
+      path: '/funkcje/koszty-i-budzet'
+      fullPath: '/funkcje/koszty-i-budzet'
+      preLoaderRoute: typeof FunkcjeKosztyIBudzetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/funkcje/sprzedaz': {
+      id: '/funkcje/sprzedaz'
+      path: '/funkcje/sprzedaz'
+      fullPath: '/funkcje/sprzedaz'
+      preLoaderRoute: typeof FunkcjeSprzedazRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/funkcje/szablony': {
+      id: '/funkcje/szablony'
+      path: '/funkcje/szablony'
+      fullPath: '/funkcje/szablony'
+      preLoaderRoute: typeof FunkcjeSzablonyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/funkcje/zadania': {
+      id: '/funkcje/zadania'
+      path: '/funkcje/zadania'
+      fullPath: '/funkcje/zadania'
+      preLoaderRoute: typeof FunkcjeZadaniaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/porownaj/estats-vs-arkusze-google': {
       id: '/porownaj/estats-vs-arkusze-google'
       path: '/porownaj/estats-vs-arkusze-google'
@@ -433,6 +593,14 @@ const rootRouteChildren: RootRouteChildren = {
   RegulaminRoute: RegulaminRoute,
   WaitlistaRoute: WaitlistaRoute,
   WypiszRoute: WypiszRoute,
+  FunkcjeDyskRoute: FunkcjeDyskRoute,
+  FunkcjeEtapyRoute: FunkcjeEtapyRoute,
+  FunkcjeFakturyRoute: FunkcjeFakturyRoute,
+  FunkcjeFinansowanieRoute: FunkcjeFinansowanieRoute,
+  FunkcjeKosztyIBudzetRoute: FunkcjeKosztyIBudzetRoute,
+  FunkcjeSprzedazRoute: FunkcjeSprzedazRoute,
+  FunkcjeSzablonyRoute: FunkcjeSzablonyRoute,
+  FunkcjeZadaniaRoute: FunkcjeZadaniaRoute,
   PorownajEstatsVsArkuszeGoogleRoute: PorownajEstatsVsArkuszeGoogleRoute,
   PorownajEstatsVsDyskGoogleRoute: PorownajEstatsVsDyskGoogleRoute,
   PorownajEstatsVsKalendarzGoogleRoute: PorownajEstatsVsKalendarzGoogleRoute,

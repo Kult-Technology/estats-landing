@@ -18,7 +18,19 @@ type Menu = "" | "p" | "s" | "h";
 // The pages each part of the phone sheet leads to, loaded as soon as that part is open
 const AHEAD: Record<Menu, string[]> = {
   "": ["/cennik", "/bezpieczenstwo", "/waitlista"],
-  p: ["/flipy", "/inwestor", "/agencja"],
+  p: [
+    "/flipy",
+    "/inwestor",
+    "/agencja",
+    "/funkcje/etapy",
+    "/funkcje/zadania",
+    "/funkcje/koszty-i-budzet",
+    "/funkcje/finansowanie",
+    "/funkcje/sprzedaz",
+    "/funkcje/dysk",
+    "/funkcje/faktury",
+    "/funkcje/szablony",
+  ],
   s: [],
   h: ["/regulamin", "/prywatnosc"],
 };
@@ -142,7 +154,8 @@ const PRODUCTS = [
   },
 ] as const;
 
-// What the product does, listed in the menu but not yet linked anywhere
+// What the product does. The features of a flip have their own pages (/funkcje/*); the rest are listed
+// in the menu but not yet linked anywhere.
 const FEATURES = [
   {
     title: "Flip od A do Z",
@@ -150,6 +163,7 @@ const FEATURES = [
     items: [
       {
         label: "Etapy",
+        to: "/funkcje/etapy",
         icon: featureIcon(
           <>
             <path d="M5 5a5 5 0 0 1 7 0a5 5 0 0 0 7 0v9a5 5 0 0 1 -7 0a5 5 0 0 0 -7 0v-9" />
@@ -157,9 +171,14 @@ const FEATURES = [
           </>,
         ),
       },
-      { label: "Zadania", icon: <IconCheckbox width="20" height="20" aria-hidden="true" /> },
+      {
+        label: "Zadania",
+        to: "/funkcje/zadania",
+        icon: <IconCheckbox width="20" height="20" aria-hidden="true" />,
+      },
       {
         label: "Koszty i budżet",
+        to: "/funkcje/koszty-i-budzet",
         icon: featureIcon(
           <>
             <path d="M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1 -1 1h-12a2 2 0 0 1 -2 -2v-12" />
@@ -169,6 +188,7 @@ const FEATURES = [
       },
       {
         label: "Finansowanie",
+        to: "/funkcje/finansowanie",
         icon: featureIcon(
           <>
             <path d="M3 21l18 0" />
@@ -184,6 +204,7 @@ const FEATURES = [
       },
       {
         label: "Sprzedaż",
+        to: "/funkcje/sprzedaz",
         icon: featureIcon(
           <>
             <path d="M6.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
@@ -197,17 +218,16 @@ const FEATURES = [
     title: "Dokumenty",
     col: "d3",
     items: [
-      { label: "Dysk", icon: <IconFolder width="20" height="20" aria-hidden="true" /> },
-      { label: "Faktury", icon: <i className="ksg" /> },
-      { label: "Szablony", icon: <IconLayoutList width="20" height="20" aria-hidden="true" /> },
       {
-        label: "Zdjęcia z remontu",
-        icon: featureIcon(
-          <>
-            <path d="M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2" />
-            <path d="M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
-          </>,
-        ),
+        label: "Dysk",
+        to: "/funkcje/dysk",
+        icon: <IconFolder width="20" height="20" aria-hidden="true" />,
+      },
+      { label: "Faktury", to: "/funkcje/faktury", icon: <i className="ksg" /> },
+      {
+        label: "Szablony",
+        to: "/funkcje/szablony",
+        icon: <IconLayoutList width="20" height="20" aria-hidden="true" />,
       },
     ],
   },
@@ -472,12 +492,18 @@ export function SiteNav({ variant = "light" }: SiteNavProps) {
     </a>
   );
 
-  const feature = (item: (typeof FEATURES)[number]["items"][number], mobile: boolean) => (
-    <span key={item.label} className={mobile ? "nvmf dis" : "nvfi dis"}>
-      <span className="nvic">{item.icon}</span>
-      {item.label}
-    </span>
-  );
+  const feature = (item: (typeof FEATURES)[number]["items"][number], mobile: boolean) =>
+    "to" in item ? (
+      <Link key={item.label} className={mobile ? "nvmf" : "nvfi"} to={item.to}>
+        <span className="nvic">{item.icon}</span>
+        {item.label}
+      </Link>
+    ) : (
+      <span key={item.label} className={mobile ? "nvmf dis" : "nvfi dis"}>
+        <span className="nvic">{item.icon}</span>
+        {item.label}
+      </span>
+    );
 
   const menuButton = (m: Exclude<Menu, "">, label: string) => (
     <button
