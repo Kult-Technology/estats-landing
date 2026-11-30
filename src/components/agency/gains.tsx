@@ -88,7 +88,7 @@ export function Gains() {
         </div>
         <div className="ag-cta">
           <Link className="ag-btn" to="/waitlista">
-            Dołącz do listy
+            Zacznij
             <IconArrowSmall width="14" height="14" aria-hidden="true" />
           </Link>
         </div>

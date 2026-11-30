@@ -58,7 +58,7 @@ export function Hero() {
           Zarządzanie flipami nieruchomości od&nbsp;zakupu po&nbsp;sprzedaż.
         </p>
         <Link className="fy-btn" data-k="white" to="/waitlista">
-          Dołącz do listy
+          Zacznij. ZA DARMO
         </Link>
       </div>
       <div className="fy-seg" ref={segRef} role="tablist" aria-label="Widoki flipa">

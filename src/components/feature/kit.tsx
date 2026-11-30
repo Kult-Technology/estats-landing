@@ -87,12 +87,15 @@ export function Hero({
   label,
   title,
   sub,
+  more,
   height = 544,
   children,
 }: {
   label?: string;
   title: ReactNode;
   sub: ReactNode;
+  // A second paragraph, as Notepad's hero has
+  more?: ReactNode;
   height?: number;
   children: ReactNode;
 }) {
@@ -103,11 +106,9 @@ export function Hero({
           {label ? <p className="ft-label">{label}</p> : null}
           <h1 className="ft-h1 ft-grad">{tie(title)}</h1>
           <p className="ft-txt">{tie(sub)}</p>
+          {more ? <p className="ft-txt">{tie(more)}</p> : null}
           <div className="ft-cta">
             <Start />
-            <p className="ft-note">
-              Zaproszenie przyjdzie <span className="ft-nw">e-mailem.</span>
-            </p>
           </div>
         </div>
         <div className="ft-hero-m">
@@ -146,9 +147,6 @@ export function HeroStack({
           <p className="ft-txt">{tie(sub)}</p>
           <div className="ft-cta">
             <Start />
-            <p className="ft-note">
-              Zaproszenie przyjdzie <span className="ft-nw">e-mailem.</span>
-            </p>
           </div>
         </div>
         <div className="ft-shero-m">
@@ -164,10 +162,21 @@ export function HeroStack({
   );
 }
 
-// A section's centred head: a mono label, the headline, a line under it
-export function Head({ label, title, sub }: { label?: string; title: ReactNode; sub?: ReactNode }) {
+// A section's centred head: a mono label, the headline, a line under it. `left` sets it flush with the
+// card under it, as Notepad's "How to Use" head is.
+export function Head({
+  label,
+  title,
+  sub,
+  left,
+}: {
+  label?: string;
+  title: ReactNode;
+  sub?: ReactNode;
+  left?: boolean;
+}) {
   return (
-    <div className="ft-head" data-rv="1">
+    <div className="ft-head" data-a={left ? "l" : undefined} data-rv="1">
       {label ? <p className="ft-label">{label}</p> : null}
       <h2 className="ft-h2 ft-grad">{tie(title)}</h2>
       {sub ? <p className="ft-txt">{tie(sub)}</p> : null}
@@ -355,9 +364,11 @@ export function Security() {
             <span>na każdym kroku</span>
           </h2>
           <ul className="ft-secu-g">
-            {SECURITY.map(([icon]) => (
+            {/* the names stand under the tiles on a wide screen and inside them on a narrow one */}
+            {SECURITY.map(([icon, name]) => (
               <li key={icon}>
                 <Ic n={icon} s={44} />
+                <span>{name}</span>
               </li>
             ))}
           </ul>
@@ -430,9 +441,6 @@ export function Closing({ title, children }: { title: ReactNode; children: React
           <h2>{tie(title)}</h2>
           <div className="ft-end-r">
             <Start tone="g" />
-            <p className="ft-note">
-              Zaproszenie przyjdzie <span className="ft-nw">e-mailem.</span>
-            </p>
           </div>
         </div>
         <div className="ft-end-m">
@@ -464,9 +472,18 @@ export type BentoCard = {
 };
 export type Small = { icon: IcName; title: string; text: string };
 
-export function Bento({ cards, smalls }: { cards: BentoCard[]; smalls?: Small[] }) {
+export function Bento({
+  cards,
+  smalls,
+  k,
+}: {
+  cards: BentoCard[];
+  smalls?: Small[];
+  // "c" is Calendar's cut: two cards a row, the wide one three fifths of it
+  k?: "c";
+}) {
   return (
-    <div className="ft-bento" data-rv="1">
+    <div className="ft-bento" data-k={k} data-rv="1">
       {cards.map((card) => (
         <div key={card.title} className="ft-bc" data-w={card.wide ? "1" : undefined}>
           <div className="ft-bc-t">
@@ -654,5 +671,243 @@ export function Wide({ height = 405, children }: { height?: number; children: Re
         {children}
       </Fit>
     </div>
+  );
+}
+
+// ---------- parts of ClickUp's Notepad, Calendar and Forms pages (measured 2026-11-30) ----------
+
+export type Tool = { name: string; mark?: boolean };
+export type TableRow = { title: string; text: string; has: boolean[] };
+
+// Notepad's comparison table: what each tool does, Estats' column lit. A tick in another tool's column
+// is grey, as ClickUp draws it.
+export function Table({ tools, rows }: { tools: Tool[]; rows: TableRow[] }) {
+  return (
+    <div className="ft-tbl" data-rv="1">
+      <table>
+        <colgroup>
+          <col />
+          {tools.map((tool) => (
+            <col key={tool.name} />
+          ))}
+        </colgroup>
+        <thead>
+          <tr>
+            <th>
+              <span className="ft-sr">Funkcja</span>
+            </th>
+            {tools.map((tool, i) => (
+              <th key={tool.name} data-on={flag(i === 0)}>
+                {tool.mark ? (
+                  <span className="ft-tbl-us">
+                    <img src="/img/brand/mark.svg" alt="" width="20" height="20" loading="lazy" />
+                    {tool.name}
+                  </span>
+                ) : (
+                  tool.name
+                )}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.title}>
+              <td>
+                <b>{tie(row.title)}</b>
+                <span>{tie(row.text)}</span>
+              </td>
+              {row.has.map((has, i) => (
+                <td key={tools[i].name} data-on={flag(i === 0)}>
+                  <i className="ft-tbl-m" data-has={flag(has)}>
+                    <Ic n={has ? "check" : "x"} s={i === 0 ? 16 : 13} />
+                    <span className="ft-sr">{has ? "Tak" : "Nie"}</span>
+                  </i>
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export type HowStep = { title: string; text: string; media: ReactNode };
+
+// Notepad's how-to card: the steps on the left, one open at a time, and the open step's picture
+export function HowTo({ steps }: { steps: HowStep[] }) {
+  const [on, setOn] = useState(0);
+  return (
+    <div className="ft-how" data-rv="1">
+      <ol className="ft-how-l">
+        {steps.map((step, i) => (
+          <li key={step.title} data-on={flag(on === i)}>
+            <h3>
+              <button type="button" aria-expanded={on === i} onClick={() => setOn(i)}>
+                {tie(step.title)}
+              </button>
+            </h3>
+            <p>{tie(step.text)}</p>
+          </li>
+        ))}
+      </ol>
+      <div className="ft-how-m">
+        {steps.map((step, i) => (
+          <div key={step.title} data-on={flag(on === i)}>
+            <Fit w={466} h={289}>
+              {step.media}
+            </Fit>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export type Link = { icon: IcName; title: string; text: string; tint: string };
+
+// Notepad's "connected by design": a column of linked cards on the left, the words on the right
+export function Flow({
+  items,
+  label,
+  title,
+  lead,
+  text,
+  note,
+}: {
+  items: Link[];
+  label: string;
+  title: ReactNode;
+  lead: ReactNode;
+  text: ReactNode;
+  note: string;
+}) {
+  return (
+    <div className="ft-flow" data-rv="1">
+      <ol className="ft-flow-l">
+        {items.map((item) => (
+          <li key={item.title}>
+            <span className="ft-flow-ic" style={{ "--tint": item.tint } as CSSProperties}>
+              <Ic n={item.icon} s={20} />
+            </span>
+            <span>
+              <b>{tie(item.title)}</b>
+              <small>{tie(item.text)}</small>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <div className="ft-flow-c">
+        <p className="ft-label">{label}</p>
+        <h2 className="ft-h3">{tie(title)}</h2>
+        <p className="ft-flow-lead">{tie(lead)}</p>
+        <p className="ft-flow-tx">{tie(text)}</p>
+        <p className="ft-flow-note">
+          <Ic n="check-circle" s={18} />
+          {tie(note)}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+// Notepad's use cases: four grey cards, one for each kind of reader
+export function Cases({ items }: { items: { title: string; text: string }[] }) {
+  return (
+    <ul className="ft-cases" data-rv="1">
+      {items.map((item) => (
+        <li key={item.title}>
+          <h3>{tie(item.title)}</h3>
+          <p>{tie(item.text)}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// Notepad's black card with no picture: the logo, a line and one light button to somewhere else
+export function Dark({
+  title,
+  text,
+  href,
+  button,
+}: {
+  title: ReactNode;
+  text: ReactNode;
+  href: string;
+  button: string;
+}) {
+  return (
+    <div className="ft-dark" data-rv="1">
+      <img src="/img/brand/logo-white.svg" alt="Estats" width="124" height="39" loading="lazy" />
+      <h3>{tie(title)}</h3>
+      <p>{tie(text)}</p>
+      <a className="ft-dark-b" href={href}>
+        {button}
+      </a>
+    </div>
+  );
+}
+
+export type Pick = { name: string; icon: IcName; media: ReactNode };
+
+// Calendar's and Forms' row of pills over one wide picture: a pill picks the picture
+export function Picker({ tabs, height = 472 }: { tabs: Pick[]; height?: number }) {
+  const [on, setOn] = useState(0);
+  return (
+    <div className="ft-pick" data-rv="1">
+      <div className="ft-pick-t" role="tablist">
+        {tabs.map((tab, i) => (
+          <button
+            key={tab.name}
+            type="button"
+            role="tab"
+            aria-selected={on === i}
+            data-on={flag(on === i)}
+            onClick={() => setOn(i)}
+          >
+            <Ic n={tab.icon} s={16} />
+            {tab.name}
+          </button>
+        ))}
+      </div>
+      <div className="ft-pick-c">
+        <div className="ft-pick-w">
+          <i className="ft-pick-bg" />
+          <div className="ft-pick-st">
+            {tabs.map((tab, i) => (
+              <div key={tab.name} data-on={flag(on === i)}>
+                <Fit w={890} h={height}>
+                  {tab.media}
+                </Fit>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export type Thing = { title: string; media?: ReactNode };
+
+// Calendar's "everything you'd expect": nine grey cards, a picture over each name
+export function Nine({ items }: { items: Thing[] }) {
+  return (
+    <ul className="ft-nine" data-rv="1">
+      {items.map((item) => (
+        <li key={item.title}>
+          <div className="ft-nine-m">
+            {item.media ? (
+              <Fit w={317} h={205}>
+                {item.media}
+              </Fit>
+            ) : null}
+          </div>
+          <h3>{tie(item.title)}</h3>
+        </li>
+      ))}
+    </ul>
   );
 }

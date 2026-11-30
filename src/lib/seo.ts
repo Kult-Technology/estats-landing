@@ -25,7 +25,8 @@ export const ROBOTS_INDEX =
 export const ROBOTS_NOINDEX = "noindex, follow";
 
 // Titles follow ClickUp's, the name first and its short description after it: "Estats | Regulamin",
-// "Estats Flipy | Zarządzanie flipami nieruchomości". No trademark sign. A feature page (/funkcje/*) words
+// "Estats Flipy | Aplikacja do flipów nieruchomości". On a product page the part after the bar is the phrase
+// people search for ("aplikacja do flipów", "aplikacja dla biur nieruchomości"). No trademark sign. A feature page (/funkcje/*) words
 // its title and description as the ClickUp feature page it is built on does: "Inbox in ClickUp" is
 // "Etapy w Estats", and the description speaks to the reader in the imperative.
 type PageHead = {

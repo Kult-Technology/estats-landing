@@ -171,11 +171,16 @@ a{color:#005ecc;text-decoration:none}
 .nvcol-n{flex:0 0 225px}
 .nvstack{display:flex;flex:1 1 0;flex-direction:column;min-width:0}
 .nvcols{display:flex;align-items:flex-start}
+/* ClickUp's More column last; Dokumenty, the shortest, gives it some room. Narrower, More stands under
+   Dokumenty so the columns keep their width */
+.nvcols>.d3{flex-grow:.8}
+.nvcols>.d5{flex-grow:1.2}
+@media (min-width:900px) and (max-width:1240px){.nvcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);align-items:start}.nvcols>.d2{grid-area:1/1/3/2}.nvcols>.d3{grid-area:1/2/2/3}.nvcols>.d4{grid-area:1/3/3/4}.nvcols>.d5{grid-area:2/2/3/3;padding-top:4px}}
 .nvcap{margin:0;padding:0 6px;font-family:"Sometype Mono",ui-monospace,Menlo,monospace;font-size:14px;line-height:18px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;color:#838383;white-space:nowrap}
 .nvlist{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .nvlist-w{align-items:stretch;gap:12px}
 .nvfi{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:6px;font-size:14px;line-height:20px;font-weight:500;letter-spacing:-.15px;color:#000;white-space:nowrap;transition:background-color .2s}
-@media (hover:hover){.nvfi:hover,.nvpi:hover,.nvwn:hover,.nvmp:hover,.nvmf:hover{background-color:rgba(0,0,0,.04);color:#000}}
+@media (hover:hover){.nvfi:hover,.nvpi:hover,.nvmp:hover,.nvmf:hover{background-color:rgba(0,0,0,.04);color:#000}}
 .nvic{display:flex;flex:none;align-items:center;justify-content:center;width:24px;height:24px;color:#202020}
 .nvpi{display:flex;align-items:center;gap:12px;padding:6px;border-radius:12px;color:#000;transition:background-color .2s}
 /* ClickUp's menu icons: a solid black glyph on its own, 40px, turning Estats blue under the pointer */
@@ -191,19 +196,15 @@ a{color:#005ecc;text-decoration:none}
 .nvpt,.nvmt{display:flex;align-items:center;gap:6px;font-size:14px;line-height:20px;font-weight:500;letter-spacing:-.15px;color:#000;white-space:nowrap}
 .nvpd{font-size:14px;line-height:20px;font-weight:400;letter-spacing:-.15px;color:#646464}
 .nvbdg{display:inline-flex;align-items:center;justify-content:center;padding:4px 5px;border-radius:4px;background-color:#eaf2ff;font-family:"Sometype Mono",ui-monospace,Menlo,monospace;font-size:12px;line-height:12px;font-weight:500;letter-spacing:0;text-transform:uppercase;color:#005ecc}
-.nvnew{display:flex;flex-direction:column;gap:12px;margin:0 14px;padding:16px 0;border-top:1px solid rgba(0,0,0,.08)}
-.nvwn{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:4px 6px;border-radius:6px;font-size:14px;line-height:20px;letter-spacing:-.15px;transition:background-color .2s}
-.nvwt{font-weight:500;color:#000}
-.nvwd{font-weight:400;color:#646464}
-.nvwc,.nvcc{font-size:13px;line-height:20px;font-weight:500;color:#005ecc}
-@media (hover:hover){.nvwn:hover .nvwc,.nvcard:hover .nvcc{color:#004aa3}}
+.nvcc{font-size:13px;line-height:20px;font-weight:500;color:#005ecc}
+@media (hover:hover){.nvcard:hover .nvcc{color:#004aa3}}
 .nvcard{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:20px;border-radius:12px;background-color:#f8f9fa;color:#000;transition:background-color .2s}
 @media (hover:hover){.nvcard:hover{background-color:rgba(0,0,0,.09);color:#000}}
 .nvct{font-size:18px;line-height:24px;font-weight:500;letter-spacing:-.15px;color:#202020}
 .nvcd{font-size:14px;line-height:20px;font-weight:400;letter-spacing:-.15px;color:#646464}
 .nvcc{margin-top:6px}
 .nvp[data-on="1"] .nvcol{overflow:hidden;animation:nvDrop .3s cubic-bezier(.25,.46,.45,.94) both}
-.nvp[data-on="1"] .nvcol>*,.nvp[data-on="1"] .nvnew{animation:nvIn .3s ease-out both}
+.nvp[data-on="1"] .nvcol>*{animation:nvIn .3s ease-out both}
 .nvp[data-on="1"] .d1,.nvp[data-on="1"] .d1>*{animation-delay:.05s}
 .nvp[data-on="1"] .d2,.nvp[data-on="1"] .d2>*{animation-delay:.1s}
 .nvp[data-on="1"] .d3,.nvp[data-on="1"] .d3>*{animation-delay:.15s}
@@ -273,3 +274,31 @@ a{color:#005ecc;text-decoration:none}
 .ftd .fbot{color:#8a8a8a;border-top-color:#1f1f1f !important}
 .ftd .fbl{color:#8a8a8a}
 @media (hover:hover){.ftd .fbl:hover{background:rgba(255,255,255,.06);color:#eee}}
+
+/* ---------- the app's workspace switcher in every app window (components/workspace-chip.tsx) ---------- */
+/* ClickUp's pill as the app copies it: an 18px face, the name, a 14px chevron on rgba(10,10,10,.05), 28px tall */
+.wsc{display:inline-flex;flex:none;align-items:center;gap:6px;height:28px;padding:0 6px 0 5px;border-radius:6px;background:rgba(10,10,10,.05);font-size:13px;line-height:18px;font-weight:600;letter-spacing:-.1px;color:#202020;white-space:nowrap}
+.wsf{display:block;flex:none;width:18px;height:18px;border-radius:4.5px;background:#fff;box-shadow:inset 0 0 0 1px rgba(10,10,10,.08)}
+.wsc-c{display:block;flex:none;width:14px;height:14px;color:#838383}
+.wsc-d{background:rgba(255,255,255,.08);color:#eee}
+.wsc-d .wsf{box-shadow:none}
+.wsc-d .wsc-c{color:#8a8a90}
+.wsc-b{height:auto;padding:0;background:none;font-size:inherit;line-height:inherit;color:inherit}
+.wsc-b .wsc-c{color:inherit;opacity:.55}
+
+/* ---------- /wypisz: the waitlist e-mail's chrome (ClickUp's): logo and list over a 600px card ---------- */
+.uns{min-height:100vh;background:#fcfcfc}
+.unsw{max-width:648px;margin:0 auto;padding:0 24px 48px}
+.unsh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:40px 0 30px;font-size:14px;line-height:20px;letter-spacing:-.15px;color:#646464}
+.unsh img{display:block;width:112px;height:auto}
+.unsc{display:flex;flex-direction:column;align-items:center;padding:44px 40px 42px;border:1px solid #ececec;border-radius:20px;background:#fff;text-align:center}
+.unsi{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#f0f0f0;color:#202020}
+.unsi.ok{background:#1f9d55;color:#fff}
+.unsc h1{margin:20px 0 0;font-size:28px;line-height:35px;font-weight:700;letter-spacing:-.8px;color:#202020;text-wrap:balance}
+.unsc p{max-width:440px;margin:8px 0 0;font-size:16px;line-height:24px;letter-spacing:-.2px;color:#646464;text-wrap:pretty}
+.unsc p a{color:#005ecc}
+.unsb{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
+.unsf{padding:32px 20px 0;font-size:12px;line-height:20px;letter-spacing:-.14px;color:#838383;text-align:center}
+.unsf a{color:#838383;text-decoration:underline}
+@media (hover:hover){.unsf a:hover{color:#202020}}
+@media (max-width:480px){.unsw{padding:0 10px 32px}.unsh{flex-direction:column;padding:26px 0}.unsc{padding:32px 18px 30px}.unsc h1{font-size:22px;line-height:28px}}

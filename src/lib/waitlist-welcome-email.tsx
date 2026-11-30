@@ -1,376 +1,624 @@
+import type { CSSProperties, ReactNode } from "react";
+
+import { COMPANY } from "./company";
 import { SITE_URL } from "./seo";
+import { FEEDBACK_URL } from "./site";
 
 type WaitlistWelcomeEmailProps = {
   email: string;
   unsubscribeUrl: string;
 };
 
-// Self-contained, table-based, inline-styled HTML email so it renders reliably
-// across Gmail / Apple Mail / Outlook. Dark, on-brand premium look matching the
-// Estats site (near-black background, electric-blue accent).
-const C = {
-  pageBg: "#08090c",
-  cardBg: "#141519",
-  cardBorder: "#262932",
-  innerBg: "#1a1c22",
-  innerBorder: "#2b2e38",
-  heading: "#f6f7f9",
-  body: "#c4c7d0",
-  muted: "#8b8f9b",
-  faint: "#676b76",
-  brand: "#3b76ff",
-  brandText: "#8fb0ff",
-  brandSoftBg: "#111a33",
-  brandSoftBorder: "#26365f",
-};
+// The mail a waitlist sign-up gets, on the chrome of ClickUp's "Welcome to ClickUp!" (measured 2026-11-23)
+// that the app's own welcome wears too (estats backend/app/templates/emails/welcome): the logo over a 600px
+// card with 20px corners, sections down it, the foot under it. It must not read like the app's welcome, which
+// comes once the account exists, so its parts are its own: a dark opening with the app as the picture, the
+// steps to the account, Flipy with investors and the investor's portfolio, and the roadmap drawn as ClickUp
+// draws its AI.
+//
+// A mail client is not a browser: tables and inline styles, no flex, no grid. The <style> block reaches only
+// the clients that keep one (Gmail, Apple Mail), so it holds the phone's layout and nothing the desktop's
+// depends on. The card is #fffffe, not #ffffff, so Apple Mail in dark mode leaves it light.
 
-const steps = [
-  {
-    title: "Odezwiemy się w sprawie testów",
-    copy: "Gdy otworzymy zamknięte testy, dostaniesz od nas maila z zaproszeniem i dostępem. Osoby z waitlisty wchodzą pierwsze, jeszcze przed publicznym startem.",
-  },
-  {
-    title: "Kiedy zaczniesz testować",
-    copy: "Wciąż dopinamy MVP, więc nie rzucamy sztywną datą. Damy znać, gdy tylko aplikacja będzie gotowa do testów - bez spamu, tylko konkrety.",
-  },
-  {
-    title: "Twój głos kształtuje produkt",
-    copy: "W trakcie testów zgłaszasz problemy i podpowiadasz funkcje, których potrzebujesz. Pisz do nas na kontakt@kulttechnology.pl - czytamy każdą wiadomość.",
-  },
-];
+// The app's glyphs, logos and social marks: served for good, never renamed or removed
+const APP_IMAGES = "https://app.estats.pl/email";
+// This mail's own pictures (public/email): a mail sent once asks for them for good, so they are never renamed
+// or redrawn under their names either
+const OWN_IMAGES = `${SITE_URL}/email`;
+const HOME = `${SITE_URL}/?noRedirect=true`;
 
-const fontStack =
-  "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+// Google Sans is what Gmail draws (ClickUp's own stack names it); everywhere else the system's face
+const FONT = "'Google Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif";
+const INK = "#202020";
+const GREY = "#646464";
+const FAINT = "#838383";
+const LINE = "#e8e8e8";
+const DARK = "#0b0b0c";
 
-export function WaitlistWelcomeEmail({ email, unsubscribeUrl }: WaitlistWelcomeEmailProps) {
+const type = (size: number, line: number, color = INK, weight = 400): CSSProperties => ({
+  fontFamily: FONT,
+  fontSize: `${size}px`,
+  lineHeight: `${line}px`,
+  fontWeight: weight,
+  color,
+});
+
+const PHONE = `
+@media only screen and (max-width:480px){
+  .w-page{padding:0 10px !important}
+  .w-head{padding:26px 0 !important}
+  .w-head td{text-align:center !important}
+  .w-head img{margin:0 auto !important}
+  .w-hero{padding:32px 18px 0 !important}
+  .w-card{padding:0 18px 30px !important}
+  .w-h1{font-size:22px !important;line-height:28px !important}
+  .w-h2{font-size:18px !important;line-height:26px !important}
+  .w-section{padding-top:40px !important}
+  .w-step{padding:14px 16px !important}
+  .w-cell{padding:12px 4px 10px !important;font-size:14px !important;line-height:20px !important}
+}`;
+
+// The cell colour older clients read from the attribute and not the style; React's types do not know it
+const bg = (color: string) => ({ bgcolor: color }) as Record<string, string>;
+
+const table = {
+  role: "presentation",
+  cellPadding: 0,
+  cellSpacing: 0,
+  border: 0,
+} as const;
+
+function Section({ title, lead }: { title: string; lead: string }) {
   return (
-    <table
-      role="presentation"
-      width="100%"
-      cellPadding={0}
-      cellSpacing={0}
-      style={{
-        margin: 0,
-        padding: 0,
-        width: "100%",
-        backgroundColor: C.pageBg,
-        fontFamily: fontStack,
-      }}
-    >
+    <div className="w-section" style={{ paddingTop: "50px" }}>
+      <div className="w-h2" style={{ ...type(24, 30, INK, 700), letterSpacing: "-0.7px" }}>
+        {title}
+      </div>
+      <div style={{ ...type(16, 24, GREY), paddingTop: "6px" }}>{lead}</div>
+    </div>
+  );
+}
+
+// The primary button, black on the card or white on the dark opening, or the quiet grey one ClickUp's later
+// blocks end on
+function Button({
+  label,
+  href,
+  look = "ink",
+}: {
+  label: string;
+  href: string;
+  look?: "ink" | "white" | "quiet";
+}) {
+  const ground = look === "ink" ? INK : look === "white" ? "#ffffff" : "#f0f0f0";
+  const ink = look === "ink" ? "#ffffff" : INK;
+  return (
+    <table {...table} width="100%" style={{ marginTop: "24px" }}>
       <tbody>
         <tr>
-          <td align="center" style={{ padding: "40px 16px" }}>
-            {/* Hidden preheader (inbox preview line) */}
-            <div
+          <td
+            align="center"
+            {...bg(ground)}
+            style={{ backgroundColor: ground, borderRadius: "12px" }}
+          >
+            <a
+              href={href}
               style={{
-                display: "none",
-                overflow: "hidden",
-                lineHeight: "1px",
-                maxHeight: 0,
-                maxWidth: 0,
-                opacity: 0,
-                color: C.pageBg,
+                ...type(16, 24, ink, 600),
+                display: "block",
+                padding: "13px 24px",
+                textDecoration: "none",
+                textAlign: "center",
               }}
             >
-              Jesteś na liście. Odezwiemy się, gdy ruszą zamknięte testy Estats.
-            </div>
-
-            <table
-              role="presentation"
-              width="600"
-              cellPadding={0}
-              cellSpacing={0}
-              style={{
-                width: "100%",
-                maxWidth: "600px",
-                backgroundColor: C.cardBg,
-                border: `1px solid ${C.cardBorder}`,
-                borderRadius: "20px",
-                overflow: "hidden",
-              }}
-            >
-              <tbody>
-                {/* Brand header */}
-                <tr>
-                  <td style={{ padding: "28px 36px 8px" }}>
-                    <table role="presentation" cellPadding={0} cellSpacing={0}>
-                      <tbody>
-                        <tr>
-                          <td style={{ paddingRight: "10px", verticalAlign: "middle" }}>
-                            <img
-                              src={`${SITE_URL}/estats-icon.png`}
-                              width="30"
-                              height="30"
-                              alt="Estats"
-                              style={{ display: "block", borderRadius: "7px" }}
-                            />
-                          </td>
-                          <td style={{ verticalAlign: "middle" }}>
-                            <span
-                              style={{
-                                fontSize: "19px",
-                                fontWeight: 700,
-                                letterSpacing: "-0.01em",
-                                color: C.heading,
-                              }}
-                            >
-                              Estats
-                            </span>
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </td>
-                </tr>
-
-                {/* Hero */}
-                <tr>
-                  <td style={{ padding: "20px 36px 4px" }}>
-                    <span
-                      style={{
-                        display: "inline-block",
-                        padding: "5px 12px",
-                        borderRadius: "999px",
-                        backgroundColor: C.brandSoftBg,
-                        border: `1px solid ${C.brandSoftBorder}`,
-                        fontSize: "11px",
-                        fontWeight: 600,
-                        letterSpacing: "0.12em",
-                        textTransform: "uppercase",
-                        color: C.brandText,
-                      }}
-                    >
-                      Program wczesnych testów
-                    </span>
-                    <h1
-                      style={{
-                        margin: "20px 0 0",
-                        fontSize: "30px",
-                        lineHeight: "1.2",
-                        fontWeight: 700,
-                        letterSpacing: "-0.02em",
-                        color: C.heading,
-                      }}
-                    >
-                      Jesteś na liście. Dziękujemy!
-                    </h1>
-                    <p
-                      style={{
-                        margin: "16px 0 0",
-                        fontSize: "16px",
-                        lineHeight: "1.65",
-                        color: C.body,
-                      }}
-                    >
-                      Dziękujemy za zapisanie się na listę oczekujących Estats - systemu, który
-                      porządkuje cały proces flipa: zakup, remont, finanse i sprzedaż w jednym
-                      miejscu. Trafiłeś do grona osób, które zobaczą produkt jako pierwsze.
-                    </p>
-                  </td>
-                </tr>
-
-                {/* What's next */}
-                <tr>
-                  <td style={{ padding: "28px 36px 8px" }}>
-                    <p
-                      style={{
-                        margin: "0 0 16px",
-                        fontSize: "12px",
-                        fontWeight: 600,
-                        letterSpacing: "0.14em",
-                        textTransform: "uppercase",
-                        color: C.muted,
-                      }}
-                    >
-                      Co dalej?
-                    </p>
-                    <table role="presentation" width="100%" cellPadding={0} cellSpacing={0}>
-                      <tbody>
-                        {steps.map((step, index) => (
-                          <tr key={step.title}>
-                            <td
-                              style={{
-                                padding: index === 0 ? "0" : "12px 0 0",
-                              }}
-                            >
-                              <table
-                                role="presentation"
-                                width="100%"
-                                cellPadding={0}
-                                cellSpacing={0}
-                                style={{
-                                  backgroundColor: C.innerBg,
-                                  border: `1px solid ${C.innerBorder}`,
-                                  borderRadius: "14px",
-                                }}
-                              >
-                                <tbody>
-                                  <tr>
-                                    <td
-                                      width="56"
-                                      style={{
-                                        padding: "18px 0 18px 18px",
-                                        verticalAlign: "top",
-                                      }}
-                                    >
-                                      <table role="presentation" cellPadding={0} cellSpacing={0}>
-                                        <tbody>
-                                          <tr>
-                                            <td
-                                              align="center"
-                                              valign="middle"
-                                              width="34"
-                                              height="34"
-                                              style={{
-                                                width: "34px",
-                                                height: "34px",
-                                                borderRadius: "10px",
-                                                backgroundColor: C.brandSoftBg,
-                                                border: `1px solid ${C.brandSoftBorder}`,
-                                                color: C.brandText,
-                                                fontSize: "14px",
-                                                fontWeight: 700,
-                                              }}
-                                            >
-                                              {index + 1}
-                                            </td>
-                                          </tr>
-                                        </tbody>
-                                      </table>
-                                    </td>
-                                    <td style={{ padding: "16px 18px 16px 12px" }}>
-                                      <p
-                                        style={{
-                                          margin: 0,
-                                          fontSize: "15px",
-                                          fontWeight: 600,
-                                          color: C.heading,
-                                        }}
-                                      >
-                                        {step.title}
-                                      </p>
-                                      <p
-                                        style={{
-                                          margin: "5px 0 0",
-                                          fontSize: "14px",
-                                          lineHeight: "1.6",
-                                          color: C.muted,
-                                        }}
-                                      >
-                                        {step.copy}
-                                      </p>
-                                    </td>
-                                  </tr>
-                                </tbody>
-                              </table>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </td>
-                </tr>
-
-                {/* CTA */}
-                <tr>
-                  <td style={{ padding: "20px 36px 4px" }}>
-                    <table role="presentation" cellPadding={0} cellSpacing={0}>
-                      <tbody>
-                        <tr>
-                          <td
-                            style={{
-                              borderRadius: "12px",
-                              backgroundColor: C.brand,
-                            }}
-                          >
-                            <a
-                              href={SITE_URL}
-                              style={{
-                                display: "inline-block",
-                                padding: "13px 26px",
-                                fontSize: "15px",
-                                fontWeight: 600,
-                                color: "#ffffff",
-                                textDecoration: "none",
-                                borderRadius: "12px",
-                              }}
-                            >
-                              Zobacz, co budujemy →
-                            </a>
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </td>
-                </tr>
-
-                {/* Sign-off */}
-                <tr>
-                  <td style={{ padding: "26px 36px 32px" }}>
-                    <div
-                      style={{
-                        borderTop: `1px solid ${C.cardBorder}`,
-                        paddingTop: "22px",
-                      }}
-                    >
-                      <p
-                        style={{
-                          margin: 0,
-                          fontSize: "15px",
-                          lineHeight: "1.6",
-                          color: C.body,
-                        }}
-                      >
-                        Do usłyszenia,
-                        <br />
-                        <strong style={{ color: C.heading }}>Kamil i Dominik</strong> - twórcy
-                        Estats
-                      </p>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-
-            {/* Footer */}
-            <table
-              role="presentation"
-              width="600"
-              cellPadding={0}
-              cellSpacing={0}
-              style={{ width: "100%", maxWidth: "600px" }}
-            >
-              <tbody>
-                <tr>
-                  <td style={{ padding: "22px 36px 8px", textAlign: "center" }}>
-                    <p style={{ margin: 0, fontSize: "12px", lineHeight: "1.6", color: C.faint }}>
-                      Estats to produkt Kult Technology sp. z o.o.
-                    </p>
-                    <p
-                      style={{
-                        margin: "8px 0 0",
-                        fontSize: "12px",
-                        lineHeight: "1.6",
-                        color: C.faint,
-                      }}
-                    >
-                      Otrzymujesz tę wiadomość, bo {email} zapisał się na listę oczekujących Estats.
-                      Nie chcesz więcej wiadomości?{" "}
-                      <a
-                        href={unsubscribeUrl}
-                        style={{ color: C.brandText, textDecoration: "underline" }}
-                      >
-                        Wypisz się jednym kliknięciem
-                      </a>
-                      .
-                    </p>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+              {label}
+            </a>
           </td>
         </tr>
       </tbody>
     </table>
+  );
+}
+
+function Picture({
+  name,
+  alt,
+  href,
+  top = 24,
+}: {
+  name: string;
+  alt: string;
+  href: string;
+  top?: number;
+}) {
+  return (
+    <a href={href} style={{ display: "block", marginTop: `${top}px` }}>
+      <img
+        src={`${OWN_IMAGES}/${name}`}
+        width="518"
+        alt={alt}
+        style={{
+          display: "block",
+          width: "100%",
+          maxWidth: "518px",
+          height: "auto",
+          border: 0,
+          borderRadius: "12px",
+        }}
+      />
+    </a>
+  );
+}
+
+// One of the three steps to the account: its circle, its words, a tag for what is done today
+function Step({
+  icon,
+  title,
+  text,
+  tag,
+  first,
+}: {
+  icon: string;
+  title: string;
+  text: string;
+  tag?: string;
+  first?: boolean;
+}) {
+  return (
+    <tr>
+      <td
+        className="w-step"
+        style={{ padding: "18px 20px", borderTop: first ? "0" : `1px solid ${LINE}` }}
+      >
+        <table {...table} width="100%">
+          <tbody>
+            <tr>
+              <td width="42" valign="top" style={{ width: "42px" }}>
+                <img
+                  src={`${OWN_IMAGES}/${icon}`}
+                  width="28"
+                  height="28"
+                  alt=""
+                  style={{ display: "block", width: "28px", height: "28px", border: 0 }}
+                />
+              </td>
+              <td valign="top">
+                <div style={type(16, 24, INK, 600)}>{title}</div>
+                <div style={{ ...type(14, 20, GREY), paddingTop: "2px" }}>{text}</div>
+              </td>
+              {tag ? (
+                <td width="60" valign="top" align="right" style={{ width: "60px" }}>
+                  <span
+                    style={{
+                      ...type(12, 18, "#17703c", 600),
+                      display: "inline-block",
+                      marginTop: "2px",
+                      padding: "2px 9px",
+                      borderRadius: "999px",
+                      backgroundColor: "#e9f6ee",
+                    }}
+                  >
+                    {tag}
+                  </span>
+                </td>
+              ) : null}
+            </tr>
+          </tbody>
+        </table>
+      </td>
+    </tr>
+  );
+}
+
+// A grid cell, ClickUp's: a 38px framed tile with the app's glyph, the words under it, the whole of it a link
+function Cell({ glyph, label, href }: { glyph: string; label: string; href: string }) {
+  return (
+    <a href={href} style={{ display: "block", color: INK, textDecoration: "none" }}>
+      <table {...table} align="center">
+        <tbody>
+          <tr>
+            <td
+              style={{
+                width: "36px",
+                height: "36px",
+                border: `1px solid ${LINE}`,
+                borderRadius: "8px",
+                textAlign: "center",
+                verticalAlign: "middle",
+              }}
+            >
+              <img
+                src={`${APP_IMAGES}/${glyph}.png`}
+                width="24"
+                height="24"
+                alt=""
+                style={{
+                  display: "block",
+                  margin: "0 auto",
+                  width: "24px",
+                  height: "24px",
+                  border: 0,
+                }}
+              />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <span style={{ display: "block", paddingTop: "10px" }}>{label}</span>
+    </a>
+  );
+}
+
+// The features the site gives a page each, three across in two rows under one hairline frame
+const FEATURES = [
+  [
+    { glyph: "stages", label: "Etapy", path: "/funkcje/etapy" },
+    { glyph: "add-cost", label: "Koszty i budżet", path: "/funkcje/koszty-i-budzet" },
+    { glyph: "sources", label: "Finansowanie", path: "/funkcje/finansowanie" },
+  ],
+  [
+    { glyph: "sale", label: "Sprzedaż", path: "/funkcje/sprzedaz" },
+    { glyph: "invoices", label: "Faktury", path: "/funkcje/faktury" },
+    { glyph: "drive", label: "Dysk", path: "/funkcje/dysk" },
+  ],
+];
+
+function Grid() {
+  return (
+    <div
+      style={{
+        marginTop: "24px",
+        border: `1px solid ${LINE}`,
+        borderRadius: "12px",
+        overflow: "hidden",
+      }}
+    >
+      {FEATURES.map((row, r) => (
+        <table key={r} {...table} width="100%">
+          <tbody>
+            <tr>
+              {row.map((cell, c) => (
+                <td
+                  key={cell.path}
+                  className="w-cell"
+                  width="33.33%"
+                  align="center"
+                  valign="top"
+                  style={{
+                    ...type(16, 24, INK, 600),
+                    width: "33.33%",
+                    padding: "21px 6px 19px",
+                    borderStyle: "solid",
+                    borderColor: LINE,
+                    borderWidth: `${r === 0 ? 0 : 1}px ${c === row.length - 1 ? 0 : 1}px 0 0`,
+                  }}
+                >
+                  <Cell glyph={cell.glyph} label={cell.label} href={`${SITE_URL}${cell.path}`} />
+                </td>
+              ))}
+            </tr>
+          </tbody>
+        </table>
+      ))}
+    </div>
+  );
+}
+
+function Foot({ children }: { children: ReactNode }) {
+  return (
+    <tr>
+      <td style={{ ...type(12, 20, FAINT), padding: "48px 20px 0", letterSpacing: "-0.14px" }}>
+        {children}
+      </td>
+    </tr>
+  );
+}
+
+export function WaitlistWelcomeEmail({ email, unsubscribeUrl }: WaitlistWelcomeEmailProps) {
+  const year = new Date().getFullYear();
+  const link = { color: FAINT, textDecoration: "underline" } as const;
+
+  return (
+    <html lang="pl">
+      <head>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Jesteś na waitliście Estats</title>
+        <style dangerouslySetInnerHTML={{ __html: PHONE }} />
+      </head>
+      <body
+        style={{
+          margin: 0,
+          padding: 0,
+          backgroundColor: "#fcfcfc",
+          WebkitFontSmoothing: "antialiased",
+        }}
+      >
+        {/* What the inbox prints beside the subject */}
+        <span
+          style={{
+            display: "none",
+            visibility: "hidden",
+            opacity: 0,
+            color: "transparent",
+            height: 0,
+            width: 0,
+            overflow: "hidden",
+          }}
+        >
+          Zaproszenie przyjdzie e-mailem na ten adres.
+        </span>
+        <table {...table} width="100%" style={{ backgroundColor: "#fcfcfc" }}>
+          <tbody>
+            <tr>
+              <td align="center" className="w-page" style={{ padding: "0 24px" }}>
+                <table {...table} width="600" style={{ width: "100%", maxWidth: "600px" }}>
+                  <tbody>
+                    {/* The logo alone above the card */}
+                    <tr>
+                      <td className="w-head" style={{ padding: "40px 0 30px" }}>
+                        <table {...table} width="100%">
+                          <tbody>
+                            <tr>
+                              <td align="left">
+                                <a href={HOME}>
+                                  <img
+                                    src={`${APP_IMAGES}/logo.png`}
+                                    width="112"
+                                    height="35"
+                                    alt="Estats"
+                                    style={{
+                                      display: "block",
+                                      width: "112px",
+                                      height: "35px",
+                                      border: 0,
+                                    }}
+                                  />
+                                </a>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td
+                        {...bg("#fffffe")}
+                        style={{
+                          backgroundColor: "#fffffe",
+                          border: "1px solid #ececec",
+                          borderRadius: "20px",
+                          overflow: "hidden",
+                        }}
+                      >
+                        <table {...table} width="100%">
+                          <tbody>
+                            {/* The dark opening: what the list is for, and the app as its picture */}
+                            <tr>
+                              <td
+                                className="w-hero"
+                                align="center"
+                                {...bg(DARK)}
+                                style={{
+                                  backgroundColor: DARK,
+                                  borderRadius: "19px 19px 0 0",
+                                  padding: "44px 40px 0",
+                                  textAlign: "center",
+                                }}
+                              >
+                                <div
+                                  className="w-h1"
+                                  style={{
+                                    ...type(28, 35, "#ffffff", 700),
+                                    letterSpacing: "-0.8px",
+                                  }}
+                                >
+                                  Jesteś na waitliście Estats
+                                </div>
+                                <div style={{ ...type(16, 24, "#a3a3a9"), paddingTop: "6px" }}>
+                                  Zaproszenie przyjdzie na adres {email}
+                                </div>
+                                <Button label="Poznaj Estats" href={HOME} look="white" />
+                                <Picture
+                                  name="waitlist-hero.jpg"
+                                  alt="Estats: prognoza zysku flipa, etapy i faktura z KSeF"
+                                  href={`${SITE_URL}/flipy`}
+                                  top={28}
+                                />
+                              </td>
+                            </tr>
+
+                            <tr>
+                              <td className="w-card" style={{ padding: "0 40px 42px" }}>
+                                <Section title="Co dalej" lead="Trzy kroki do Twojego konta" />
+                                <table
+                                  {...table}
+                                  width="100%"
+                                  style={{
+                                    marginTop: "24px",
+                                    border: `1px solid ${LINE}`,
+                                    borderRadius: "12px",
+                                    borderCollapse: "separate",
+                                  }}
+                                >
+                                  <tbody>
+                                    <Step
+                                      first
+                                      icon="step-done.png"
+                                      title="Zapis na waitlistę"
+                                      text="Gotowe. Twój adres jest na waitliście."
+                                      tag="Dziś"
+                                    />
+                                    <Step
+                                      icon="step-2.png"
+                                      title="Zaproszenie e-mailem"
+                                      text="Link działa 7 dni i otwiera się raz."
+                                    />
+                                    <Step
+                                      icon="step-3.png"
+                                      title="Konto i przestrzeń"
+                                      text="Imię i hasło albo konto Google. Potem firma i zespół."
+                                    />
+                                  </tbody>
+                                </table>
+
+                                <Section
+                                  title="Co zobaczysz w Estats"
+                                  lead="Wszystko, czego potrzebuje Twój flip"
+                                />
+                                <Picture
+                                  name="waitlist-flips.jpg"
+                                  alt="Lista flipów, inwestorzy i Estats Inwestor"
+                                  href={`${SITE_URL}/flipy`}
+                                />
+                                <Grid />
+                                <Button label="Zobacz wszystkie funkcje" href={HOME} />
+
+                                <Section
+                                  title="Zobacz, co budujemy"
+                                  lead="Sprawdź nasz plan rozwoju i zagłosuj na nowe funkcje"
+                                />
+                                <Picture
+                                  name="waitlist-roadmap.jpg"
+                                  alt="W planach: Estats AI z Claude, ChatGPT i Gemini oraz pliki i kalendarz Google"
+                                  href={FEEDBACK_URL}
+                                />
+                                <Button
+                                  label="Zobacz plan rozwoju"
+                                  href={FEEDBACK_URL}
+                                  look="quiet"
+                                />
+
+                                {/* An answer reaches the team (the message's Reply-To) */}
+                                <div
+                                  style={{
+                                    ...type(14, 21, GREY),
+                                    marginTop: "50px",
+                                    paddingTop: "28px",
+                                    borderTop: "1px solid #ececec",
+                                    textAlign: "center",
+                                  }}
+                                >
+                                  Masz pytanie albo pomysł? Odpowiedz na tę wiadomość. Czytamy
+                                  każdą.
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+
+                    <Foot>
+                      Dostajesz tę wiadomość, bo ten adres zapisano na waitlistę na estats.pl.{" "}
+                      <a href={unsubscribeUrl} style={link}>
+                        Wypisz się jednym kliknięciem
+                      </a>
+                      .
+                      <br />
+                      &copy; {year} {COMPANY.name} / ul.&nbsp;Kraszewskiego 30/23,{" "}
+                      {COMPANY.postcode}
+                      &nbsp;{COMPANY.city} /{" "}
+                      <a href={`${SITE_URL}/prywatnosc`} style={link}>
+                        Polityka prywatności
+                      </a>
+                    </Foot>
+
+                    <tr>
+                      <td style={{ padding: "24px 20px 0" }}>
+                        <table {...table} width="100%">
+                          <tbody>
+                            <tr>
+                              <td
+                                height="1"
+                                style={{
+                                  height: "1px",
+                                  lineHeight: "1px",
+                                  fontSize: 0,
+                                  backgroundColor: "#ececec",
+                                }}
+                              >
+                                &nbsp;
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+
+                    {/* The grey logo and the social marks on one line, on a phone too */}
+                    <tr>
+                      <td style={{ padding: "24px 20px 40px" }}>
+                        <table {...table} width="100%">
+                          <tbody>
+                            <tr>
+                              <td align="left" valign="middle">
+                                <img
+                                  src={`${APP_IMAGES}/logo-grey.png`}
+                                  width="80"
+                                  height="25"
+                                  alt="Estats"
+                                  style={{
+                                    display: "block",
+                                    width: "80px",
+                                    height: "25px",
+                                    border: 0,
+                                  }}
+                                />
+                              </td>
+                              <td
+                                align="right"
+                                valign="middle"
+                                style={{ textAlign: "right", fontSize: 0, lineHeight: 0 }}
+                              >
+                                <a
+                                  href="https://www.instagram.com/estats_app"
+                                  style={{ display: "inline-block", marginLeft: "12px" }}
+                                >
+                                  <img
+                                    src={`${APP_IMAGES}/instagram.png`}
+                                    width="24"
+                                    height="24"
+                                    alt="Instagram"
+                                    style={{
+                                      display: "inline-block",
+                                      width: "24px",
+                                      height: "24px",
+                                      border: 0,
+                                    }}
+                                  />
+                                </a>
+                                <a
+                                  href="https://www.facebook.com/profile.php?id=61590924098750"
+                                  style={{ display: "inline-block", marginLeft: "12px" }}
+                                >
+                                  <img
+                                    src={`${APP_IMAGES}/facebook.png`}
+                                    width="24"
+                                    height="24"
+                                    alt="Facebook"
+                                    style={{
+                                      display: "inline-block",
+                                      width: "24px",
+                                      height: "24px",
+                                      border: 0,
+                                    }}
+                                  />
+                                </a>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </body>
+    </html>
   );
 }

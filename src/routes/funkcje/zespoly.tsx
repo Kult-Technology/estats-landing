@@ -1,0 +1,22 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+import { FAQ } from "../../components/feature/faq";
+import { TeamsPage } from "../../components/feature/zespoly";
+import { pageHead } from "../../lib/seo";
+import pageCss from "../../styles/pages/funkcje.css?url";
+
+// The title and the description are worded as the ClickUp page's this one is built on
+// (clickup.com/features/mind-maps: "Mind Mapping Software | Map Your Ideas with ClickUp")
+export const Route = createFileRoute("/funkcje/zespoly")({
+  head: () =>
+    pageHead({
+      path: "/funkcje/zespoly",
+      title: "Zarządzanie zespołem flipów | Zespoły w Estats",
+      description:
+        "Zbierz ludzi w zespoły i dodawaj je do flipów, zadań i dokumentów naraz. Każdy członek zespołu dostaje powiadomienie o swojej pracy.",
+      crumb: "Zespoły",
+      stylesheet: pageCss,
+      faq: FAQ.zespoly,
+    }),
+  component: TeamsPage,
+});

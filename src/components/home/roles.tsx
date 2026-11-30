@@ -448,7 +448,7 @@ export function Roles() {
                 to="/waitlista"
                 style={{ minHeight: "40px", padding: "0 16px" }}
               >
-                Dołącz do listy oczekujących
+                Zacznij
               </Link>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>

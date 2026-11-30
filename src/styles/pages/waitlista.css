@@ -12,7 +12,7 @@
 .wzwin{position:absolute;left:0;top:0;width:100%;height:372px;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);border-radius:12px;background:#fff;box-shadow:0 30px 60px -24px rgba(4,20,70,.55),0 0 0 1px rgba(255,255,255,.3);overflow:hidden;font-size:10px;line-height:14px;color:#4a4d55}
 .wzpl{padding:12px 14px 0;border-right:1px solid #eceef1;min-width:0}
 .wzcr{display:flex;align-items:center;gap:6px;font-size:9.5px;color:#838383}
-.wzcr i{display:flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:4px;background:#0070f3;color:#fff}
+.wzcr .wsf{box-shadow:inset 0 0 0 1px #e3e6ea}
 .wzcr span{margin-left:auto;display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:5px;box-shadow:inset 0 0 0 1px #e3e6ea;font-weight:500;color:#4a4d55}
 .wzti{display:flex;align-items:center;gap:8px;margin-top:12px;font-family:"Plus Jakarta Sans",-apple-system,Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:22px;font-weight:700;letter-spacing:-.4px;color:#202020}
 .wzti em{margin-left:auto;display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 9px;border-radius:6px;background:#202020;font-family:Inter,-apple-system,Roboto,Helvetica,Arial,sans-serif;font-style:normal;font-size:10px;font-weight:600;letter-spacing:0;color:#fff}
@@ -110,7 +110,6 @@
 .wzck[data-bad="1"]{color:#b42318}
 .wzgo{display:flex;align-items:center;justify-content:center;width:100%;height:48px;margin-top:22px;padding:12px 20px;border:0;border-radius:12px;background:#202020;box-shadow:0 1px 2px rgba(0,0,0,.05);font-family:inherit;font-size:18px;line-height:24px;font-weight:650;letter-spacing:-.36px;color:#fff;cursor:pointer;transition:background-color .08s,transform .12s}
 @media (hover:hover){.wzgo:hover{background:#000}.wzgo:active{transform:scale(.985)}}
-.wznote{margin:12px 0 0;text-align:center;font-size:12px;line-height:18px;color:#838383}
 .wzdone{display:flex;flex-direction:column;align-items:center;padding:14px 0 8px;text-align:center;animation:wzin .42s cubic-bezier(.05,.7,.1,1) backwards}
 @keyframes wzin{from{opacity:0;transform:translateY(12px)}}
 .wzdone>i{display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin-bottom:16px;border-radius:50%;background:#e6f7ef;color:#08724f;animation:wzpop .35s cubic-bezier(.34,1.56,.64,1) .18s backwards}

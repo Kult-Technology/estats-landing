@@ -64,11 +64,6 @@
 .bpsw .ok{display:none}
 .bpsw[data-ok] .ok{display:inline}
 .bpsw[data-ok] .cp{display:none}
-.bpty{display:flex;flex-direction:column;gap:14px;padding:26px;border-radius:20px;background:#f7f8f9}
-.bpty .aa{font-size:76px;line-height:80px;letter-spacing:-3px;color:#202020}
-.bpty b{font-size:18px;line-height:24px;font-weight:650;color:#202020}
-.bpty p{margin:0;font-size:14px;line-height:20px;color:#646464}
-.bpty .smp{margin-top:6px;padding-top:14px;border-top:1px solid rgba(10,10,10,.08);color:#202020}
 .f-pj{font-family:"Plus Jakarta Sans",-apple-system,Roboto,Helvetica,Arial,sans-serif;font-weight:700}
 .f-in{font-family:Inter,-apple-system,Roboto,sans-serif;font-weight:500}
 .f-mo{font-family:"Sometype Mono",ui-monospace,Menlo,monospace;font-weight:500}
@@ -128,3 +123,40 @@
 @media (max-width:600px){.bpg2,.bpg3,.bpg4{grid-template-columns:minmax(0,1fr)}.bpco{flex-direction:column}}
 /* type refinements: ClickUp's scale - display text at 650/700, tracked -.03 to -.04em */
 .bpsw b{letter-spacing:-.03em}
+
+/* ---------- ClickUp's brand page (clickup.com/brand, measured 2026-11-30) ----------
+   an 844px column, a line over every section, 48px section titles over an 18px line, 26px subheads,
+   white logo boxes with a 1px #e8e8e8 line and an 8px corner, the mark over a glow opening the page */
+.bp .w{max-width:892px}
+.bph{padding:100px 0 80px;overflow:hidden}
+.bph p{margin:12px 0 40px;font-size:18px;line-height:24px;letter-spacing:-.25px;color:#646464}
+.bpart{position:relative;width:168px;height:168px;margin:0 auto 60px}
+.bpart i{position:absolute;border-radius:50%}
+.bpart .g1{left:-230px;top:-40px;width:400px;height:260px;background:radial-gradient(closest-side,rgba(0,112,243,.3),rgba(0,112,243,0))}
+.bpart .g2{right:-230px;top:-30px;width:400px;height:260px;background:radial-gradient(closest-side,rgba(77,163,255,.32),rgba(77,163,255,0))}
+.bpart .g3{left:-60px;top:60px;width:300px;height:200px;background:radial-gradient(closest-side,rgba(10,63,176,.16),rgba(10,63,176,0))}
+.bpart b{position:absolute;left:0;top:0;right:0;bottom:0;background:linear-gradient(150deg,#0a3fb0 0%,#0058d6 45%,#0070f3 75%,#4da3ff 100%);-webkit-mask:url(/img/brand/mark.svg) center/contain no-repeat;mask:url(/img/brand/mark.svg) center/contain no-repeat}
+.bps{padding:0 0 80px}
+.bps>.w::before{content:"";display:block;height:1px;margin-bottom:80px;background:#e6e6e6}
+.bpt{gap:12px;margin-bottom:48px}
+.bpt .h2{line-height:55.2px;font-weight:700}
+.bpt .sub{font-weight:400;letter-spacing:-.25px;color:#646464}
+.bpk{margin:48px 0 20px;font-family:"Plus Jakarta Sans",-apple-system,Roboto,Helvetica,Arial,sans-serif;font-size:26px;line-height:32.5px;font-weight:650;letter-spacing:-.91px;text-transform:none;color:#333}
+.bpg{gap:20px}
+.bpc,.bpc.sm{min-height:180px;border-radius:8px}
+.bpc:not(.dk):not(.bl):not(.bpml){background:#fff;box-shadow:inset 0 0 0 1px #e8e8e8}
+.bpc.dk{background:#000}
+.bpc.bpml{box-shadow:inset 0 0 0 1px #e8e8e8}
+.bpsw,.bpsh,.bpex img{border-radius:8px}
+.bpco{border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px #e8e8e8}
+.bpfs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.bpf{overflow:hidden}
+.bpf h3{margin:0;font-family:"Plus Jakarta Sans",-apple-system,Roboto,Helvetica,Arial,sans-serif;font-size:26px;line-height:32.5px;font-weight:650;letter-spacing:-.91px;color:#333}
+.bpf p{margin:8px 0 0;font-size:16px;line-height:22px;letter-spacing:-.32px;color:#646464}
+.bpf span{display:block;margin-top:48px;font-size:62px;line-height:65px;white-space:nowrap;color:#bbb}
+.bpf .f-pj{letter-spacing:-2.48px}
+.bpf .f-in{letter-spacing:-1.86px}
+.bpf .f-mo{text-transform:uppercase}
+.bpnote{margin-top:32px}
+@media (max-width:900px){.bpfs{grid-template-columns:minmax(0,1fr);gap:40px}.bpf span{margin-top:20px}}
+@media (max-width:600px){.bpk,.bpf h3{font-size:22px;line-height:28px;letter-spacing:-.7px}.bpart{width:120px;height:120px;margin-bottom:40px}.bph{padding:64px 0 56px}.bps{padding-bottom:56px}.bps>.w::before{margin-bottom:56px}.bpt .h2{line-height:40px}}

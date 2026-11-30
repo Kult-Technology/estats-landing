@@ -58,6 +58,12 @@ function BrandPage() {
       <SiteNav />
       <section className="bph">
         <div className="w">
+          <div className="bpart" aria-hidden="true">
+            <i className="g1" />
+            <i className="g2" />
+            <i className="g3" />
+            <b />
+          </div>
           <h1>Marka Estats</h1>
           <p>Zasady, zasoby i przykłady.</p>{" "}
           <a className="btn" href="/img/brand/estats-brand-kit.zip" download="estats-brand-kit.zip">
@@ -78,9 +84,9 @@ function BrandPage() {
             <h2 className="h2">Logo</h2>
             <p className="sub">Twarz naszej marki.</p>
           </div>
-          <p className="bpk" style={{ marginTop: "0" }}>
+          <h3 className="bpk" style={{ marginTop: "0" }}>
             Pełny znak
-          </p>
+          </h3>
           <div className="bpg bpg2">
             <div className="bpc">
               <span className="bpl">Na jasne tła</span>
@@ -111,7 +117,7 @@ function BrandPage() {
               </a>
             </div>
           </div>
-          <p className="bpk">Sygnet</p>
+          <h3 className="bpk">Sygnet</h3>
           <div className="bpg bpg3">
             <div className="bpc sm">
               <img
@@ -154,7 +160,7 @@ function BrandPage() {
               </a>
             </div>
           </div>
-          <p className="bpk">Ikony produktów</p>
+          <h3 className="bpk">Ikony produktów</h3>
           <div className="bpg bpg3">
             <div className="bpc sm">
               <span className="bpl">Flipy</span>
@@ -232,7 +238,7 @@ function BrandPage() {
               </a>
             </div>
           </div>
-          <p className="bpk">W kontekście</p>
+          <h3 className="bpk">W kontekście</h3>
           <div className="bpg bpg3">
             <div className="bpc sm" style={{ alignItems: "stretch" }}>
               <span className="bpl">W produkcie</span>
@@ -338,7 +344,7 @@ function BrandPage() {
               <span>RGB 250, 250, 250</span>
             </button>
           </div>
-          <p className="bpk">Gradient marki</p>
+          <h3 className="bpk">Gradient marki</h3>
           <div className="bpg">
             <button
               type="button"
@@ -355,7 +361,7 @@ function BrandPage() {
               <span>#0A3FB0 → #0058D6 → #0070F3 → #4DA3FF</span>
             </button>
           </div>
-          <p className="bpk">Kolory produktów</p>
+          <h3 className="bpk">Kolory produktów</h3>
           <div className="bpg bpg3">
             <button
               type="button"
@@ -411,36 +417,21 @@ function BrandPage() {
             <h2 className="h2">Typografia</h2>
             <p className="sub">Trzy kroje, które tworzą głos marki.</p>
           </div>
-          <div className="bpg bpg3">
-            <div className="bpty">
-              <span className="aa f-pj">Aa</span>
-              <b>Plus Jakarta Sans</b>
-              <p>Nagłówki</p>
-              <p
-                className="smp f-pj"
-                style={{ fontSize: "22px", lineHeight: "28px", letterSpacing: "-0.6px" }}
-              >
-                Jedna przestrzeń do skalowania flipów
-              </p>
+          <div className="bpfs">
+            <div className="bpf">
+              <h3>Plus Jakarta Sans</h3>
+              <p>Do nagłówków.</p>
+              <span className="f-pj">Cały biznes nieruchomości</span>
             </div>
-            <div className="bpty">
-              <span className="aa f-in">Aa</span>
-              <b>Inter</b>
-              <p>Tekst</p>
-              <p className="smp f-in" style={{ fontSize: "16px", lineHeight: "22px" }}>
-                Prowadź więcej flipów naraz - od zakupu po rozliczenie.
-              </p>
+            <div className="bpf">
+              <h3>Inter</h3>
+              <p>Do tekstu.</p>
+              <span className="f-in">Flipy, sprzedaż i finanse</span>
             </div>
-            <div className="bpty">
-              <span className="aa f-mo">Aa</span>
-              <b>Sometype Mono</b>
-              <p>Etykiety i podpisy</p>
-              <p
-                className="smp f-mo"
-                style={{ fontSize: "14px", lineHeight: "18px", textTransform: "uppercase" }}
-              >
-                Cztery role, jeden flip
-              </p>
+            <div className="bpf">
+              <h3>Sometype Mono</h3>
+              <p>Do etykiet i podpisów.</p>
+              <span className="f-mo">Od zakupu po rozliczenie</span>
             </div>
           </div>
           <p className="bpnote">W aplikacji Estats używa czcionki systemowej urządzenia.</p>
@@ -452,9 +443,9 @@ function BrandPage() {
             <h2 className="h2">Zasady użycia logo</h2>
             <p className="sub">Trzymaj się ich, gdy używasz znaku Estats.</p>
           </div>
-          <p className="bpk" style={{ marginTop: "0" }}>
+          <h3 className="bpk" style={{ marginTop: "0" }}>
             Wolna przestrzeń
-          </p>
+          </h3>
           <div className="bpg bpg2">
             <div className="bpc">
               <div className="bpsp">
@@ -471,7 +462,7 @@ function BrandPage() {
               </div>
             </div>
           </div>
-          <p className="bpk">Czego unikać</p>
+          <h3 className="bpk">Czego unikać</h3>
           <div className="bpg bpg3">
             <div className="bpdn">
               <div className="bpc n-col">
@@ -657,7 +648,7 @@ function BrandPage() {
               <span className="bpl">E-mail</span>
               <div className="bpmc">
                 <img loading="lazy" decoding="async" src="/img/brand/app-icon.png" alt="" />
-                <b>Mateusz Kowalczyk zaprasza Cię do przestrzeni Flip Invest</b>
+                <b>Mateusz Kowalczyk zaprasza Cię do przestrzeni Kult Tech</b>
                 <i />
                 <i className="s" />
                 <span className="bpmb">Przyjmij zaproszenie</span>

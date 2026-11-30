@@ -96,7 +96,7 @@ function AboutPage() {
               </p>
               <div className="abhb">
                 <Link className="btn" to="/waitlista">
-                  Dołącz do listy
+                  Zacznij. ZA DARMO
                 </Link>
               </div>
             </div>
@@ -406,7 +406,7 @@ function AboutPage() {
                     Napisz do nas
                   </a>
                   <Link className="abbs abbg" to="/waitlista">
-                    Dołącz do listy
+                    Dołącz do waitlisty
                   </Link>
                 </div>
               </div>

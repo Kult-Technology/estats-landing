@@ -594,7 +594,7 @@ export function Team() {
             </p>
           </div>
           <Link className="fy-btn" data-k="white" data-s="md" to="/waitlista">
-            Dołącz do listy
+            Zacznij
           </Link>
         </div>
       </div>

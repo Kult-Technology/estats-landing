@@ -32,7 +32,8 @@ export const zlg = (n: number) => {
 // ends a line (Polish typesetting, lib/text)
 export const tie = (node: ReactNode) => (typeof node === "string" ? nb(node) : node);
 
-// The rest of Estats, as links: the other feature pages, the products and the plans
+// The rest of Estats, as links: the other feature pages, the products and the plans. Security has no
+// tile: every page that shows these tiles has the security strip right under them.
 export const PLATFORM = [
   {
     to: "/funkcje/etapy",
@@ -91,6 +92,41 @@ export const PLATFORM = [
     tile: "#2f6bff",
   },
   {
+    to: "/funkcje/role-i-uprawnienia",
+    icon: "shield",
+    title: "Role i uprawnienia",
+    text: "Kto co widzi",
+    tile: "#0052c7",
+  },
+  {
+    to: "/funkcje/zespoly",
+    icon: "rail-teams",
+    title: "Zespoły",
+    text: "Ludzie w zespołach",
+    tile: "#1090e0",
+  },
+  {
+    to: "/funkcje/ekipy",
+    icon: "hammer",
+    title: "Ekipy",
+    text: "Firmy i terminarz",
+    tile: "#4f9dff",
+  },
+  {
+    to: "/funkcje/kalendarz",
+    icon: "calendar",
+    title: "Kalendarz",
+    text: "Terminy sprzedaży",
+    tile: "#1465ff",
+  },
+  {
+    to: "/funkcje/aktualnosci",
+    icon: "message",
+    title: "Aktualności",
+    text: "Posty z remontu",
+    tile: "#0b88fd",
+  },
+  {
     to: "/flipy",
     icon: "rail-flips",
     title: "Flipy",
@@ -106,11 +142,4 @@ export const PLATFORM = [
   },
   { to: "/agencja", icon: "key", title: "Agencja", text: "Biuro nieruchomości", tile: "#e16b16" },
   { to: "/cennik", icon: "coins", title: "Cennik", text: "Zobacz plany", tile: "#5a6b85" },
-  {
-    to: "/bezpieczenstwo",
-    icon: "shield",
-    title: "Bezpieczeństwo",
-    text: "Dane pod ochroną",
-    tile: "#202020",
-  },
 ] as const;

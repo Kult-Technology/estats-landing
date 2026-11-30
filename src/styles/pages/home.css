@@ -188,7 +188,6 @@
 .cta{position:relative;max-width:1400px;margin:0 auto;border-radius:32px;overflow:hidden;color:#fff;text-align:center;padding:104px 24px 0;background:radial-gradient(60% 80% at 88% 108%,#e16b16 0%,rgba(225,107,22,0) 60%),radial-gradient(70% 90% at 6% 0%,#a21caf 0%,rgba(162,28,175,0) 58%),linear-gradient(135deg,#3b1fb8 0%,#0058d6 52%,#0070f3 100%)}
 .grain{position:absolute;left:0;top:0;width:100%;height:100%;opacity:.3;mix-blend-mode:soft-light;pointer-events:none}
 .ctah{margin:0;font-size:92px;line-height:96.6px;letter-spacing:-3.68px;font-weight:700;color:#fff;text-wrap:balance}
-.cnote{display:flex;flex-direction:column;text-align:left;font-size:12px;line-height:18px;color:#fff}
 
 /* ---------- shared atoms ---------- */
 .av{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:10.5px;font-weight:700;color:#fff;border:2px solid #fff;margin-left:-7px}
@@ -226,8 +225,6 @@
 /* ---------- the product scene: one 1080 by 680 frame, scaled as a whole ---------- */
 .scn{position:absolute;left:0;top:0;width:1080px;height:680px;transform:scale(var(--ws));transform-origin:0 0;font-size:13px;line-height:1.4;color:#292d34;text-align:left}
 .sbar{position:absolute;left:8px;right:8px;top:8px;height:44px;display:flex;align-items:center;justify-content:space-between}
-.swsp{display:flex;align-items:center;gap:8px;height:30px;padding:0 10px 0 5px;border-radius:8px;background:#fff;border:1px solid rgba(0,0,0,.07);font-weight:600;font-size:13px;color:#202020}
-.swsp i{display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#1090e0;color:#fff}
 .ssrch{position:absolute;left:50%;top:7px;width:300px;margin-left:-150px;height:30px;border-radius:8px;background:#fff;border:1px solid rgba(0,0,0,.07);display:flex;align-items:center;gap:8px;padding:0 10px;color:#646464;font-size:12.5px}
 .ssrch kbd{margin-left:auto;font-family:"Sometype Mono",ui-monospace,Menlo,monospace;font-size:10.5px;color:#707070}
 .srt{display:flex;align-items:center;gap:12px;color:#646464}
@@ -545,7 +542,6 @@
 .lrow,.tlr,.frow,.crow2{border-color:rgba(15,23,42,.07)}
 
 /* ---------- scene chrome ---------- */
-.swsp i{font-style:normal;font-size:11px;font-weight:700;background:#1f2328}
 .slogo{width:30px;height:30px;border-radius:9px;background:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:6px;box-shadow:0 4px 10px -4px rgba(0,0,0,.5)}
 .slogo img{width:17px;height:18px;display:block}
 .tbr{margin-left:auto;display:flex;align-items:center;gap:6px;font-weight:500}
@@ -694,10 +690,6 @@ a.psi:focus-visible{outline:2px solid #0070f3;outline-offset:2px}
 .devs{position:absolute;z-index:1;left:4%;right:4.1%;top:1.55%;bottom:1.55%;border-radius:13.1%/6.2%;background:#fff;overflow:hidden;display:flex;flex-direction:column;text-align:left;font-size:11.5px;line-height:16px;color:#4a4d55}
 .dev2{z-index:1;scale:.86;transform-origin:50% 100%;margin:0 -74px -118px 0}
 
-.dws{display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;font-weight:600;color:#fff;white-space:nowrap}
-.dws i{display:flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:5px;background:#fff;font-style:normal;font-size:10px;font-weight:700;color:#111}
-.dws.lt{color:#202020}
-.dws.lt i{background:#202020;color:#fff}
 
 .dseg{flex:none;display:flex;gap:2px;margin:12px 12px 0;padding:3px;border-radius:10px;background:#eef0f3;font-size:11px;line-height:14px;font-weight:500;color:#5b616b}
 .dseg span{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;height:24px;border-radius:8px;white-space:nowrap}
@@ -902,7 +894,8 @@ a.psi:focus-visible{outline:2px solid #0070f3;outline-offset:2px}
 .lqn{position:absolute;z-index:3;left:12px;right:12px;top:42px;display:flex;align-items:center;justify-content:space-between}
 .lqb{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%}
 .lqg2{display:flex;align-items:center;gap:14px;height:32px;padding:0 12px;border-radius:16px}
-.lqw{height:32px;padding:0 11px 0 7px;border-radius:16px}
+.lqw{display:flex;align-items:center;height:32px;padding:0 11px 0 7px;border-radius:16px}
+.lqw .wsc{font-size:12px;line-height:16px}
 .lqr{display:flex;align-items:center;gap:8px}
 .lqr .avi{width:30px;height:30px;font-size:10px;box-shadow:0 0 0 1.5px rgba(255,255,255,.22)}
 

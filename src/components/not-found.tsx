@@ -45,7 +45,7 @@ const CARDS: Card[] = [
   {
     label: "Rejestracja wkrótce",
     title: "Lista oczekujących",
-    action: "Dołącz do listy",
+    action: "Dołącz do waitlisty",
     to: "/waitlista",
   },
 ];

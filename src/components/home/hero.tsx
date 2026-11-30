@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import type { Ref } from "react";
 
 import { flag } from "../../lib/ui";
+import { WorkspaceChip } from "../workspace-chip";
 import {
   IconChartLine,
   IconCheck,
@@ -44,15 +45,15 @@ export function Hero({ view, onShowView, stageRef }: HeroProps) {
           <span className="wd">jednym</span> <span className="wd">miejscu</span>
         </h1>
         <p className="hsub">
-          Estats łączy nieruchomości, finanse, zespół i inwestorów - od zakupu i remontu po sprzedaż
-          i rozliczenie.
+          Estats to aplikacja do flipów nieruchomości. Łączy finanse, zespół i inwestorów od zakupu
+          i remontu po sprzedaż i rozliczenie.
         </p>
         <div className="hcta" style={{ marginTop: "40px" }}>
           <span className="hbt">
             <Link className="btn" to="/waitlista">
               Zacznij. Za DARMO!
             </Link>
-            <span className="hnote">Darmowy plan na zawsze. Bez karty.</span>
+            <span className="hnote">Zaproszenie przyjdzie e-mailem.</span>
           </span>
           <a className="btn btn-g" href="#produkt">
             Zobacz, jak działa
@@ -65,10 +66,7 @@ export function Hero({ view, onShowView, stageRef }: HeroProps) {
           <div className="stage" ref={stageRef} data-es-win="1">
             <div className="scn">
               <div className="sbar" aria-hidden="true">
-                <span className="swsp">
-                  <i>F</i>Flip Invest
-                  <IconChevronDown width="12" height="12" strokeWidth="2" aria-hidden="true" />
-                </span>
+                <WorkspaceChip />
                 <span className="ssrch">
                   <IconSearch width="14" height="14" strokeWidth="1.75" aria-hidden="true" />
                   Szukaj<kbd>⌘K</kbd>

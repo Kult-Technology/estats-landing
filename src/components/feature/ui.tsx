@@ -1,5 +1,6 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
+import { WORKSPACE, WorkspaceChip } from "../workspace-chip";
 import { PEOPLE, type Who } from "./data";
 import { ICONS, type IcName } from "./icons";
 
@@ -124,26 +125,9 @@ export function Tr({
   );
 }
 
-// The workspace the pictures are drawn in: the company behind Estats, under its own mark
-// (public/img/logos/kult-technology.png, the icon of kulttechnology.pl). The app shows a workspace's
-// uploaded picture in a rounded tile before its name.
-const WORKSPACE = "Kult Tech";
-
-function Workspace() {
-  return (
-    <img
-      className="ft-wsi"
-      src="/img/logos/kult-technology.png"
-      alt=""
-      width="20"
-      height="20"
-      loading="lazy"
-      decoding="async"
-    />
-  );
-}
-
-// The sections of a flip, as the app names and marks them (frontend/src/features/flips/tabs.ts)
+// The sections of a flip, as the app names and marks them (frontend/src/features/flips/tabs.ts). Which
+// of them a window shows is a seat's choice in the app; the pictures show the money sections unless a
+// picture needs the team or the calendar, whose window then shows a seat's shorter row.
 const FLIP_TABS: { id: string; label: string; icon: IcName }[] = [
   { id: "summary", label: "Podsumowanie", icon: "layout" },
   { id: "stages", label: "Etapy", icon: "flag" },
@@ -153,7 +137,30 @@ const FLIP_TABS: { id: string; label: string; icon: IcName }[] = [
   { id: "financing", label: "Finansowanie", icon: "bank" },
   { id: "documents", label: "Dokumenty", icon: "file" },
   { id: "updates", label: "Aktualności", icon: "message" },
+  { id: "contractors", label: "Zespół", icon: "users" },
+  { id: "calendar", label: "Kalendarz", icon: "calendar" },
   { id: "sales", label: "Sprzedaż", icon: "tag" },
+];
+const MONEY_ROW = [
+  "summary",
+  "stages",
+  "tasks",
+  "costs",
+  "invoices",
+  "financing",
+  "documents",
+  "updates",
+  "sales",
+];
+const TEAM_ROW = [
+  "summary",
+  "stages",
+  "tasks",
+  "documents",
+  "updates",
+  "contractors",
+  "calendar",
+  "sales",
 ];
 
 // Estats in a window: the top bar, the flip's name and its sections, one of them open
@@ -165,6 +172,7 @@ export function App({
   who = "anna",
   top = true,
   flat,
+  row,
   children,
 }: {
   tab?: string;
@@ -174,17 +182,16 @@ export function App({
   who?: Who;
   top?: boolean;
   flat?: boolean;
+  // "team": the row of a seat that works the flip, with Zespół and Kalendarz in it
+  row?: "team";
   children: ReactNode;
 }) {
+  const ids = row === "team" ? TEAM_ROW : MONEY_ROW;
   return (
     <div className="ft-app" data-flat={flat ? "1" : undefined} aria-hidden="true">
       {top ? (
         <div className="ft-app-top">
-          <span className="ft-ws">
-            <Workspace />
-            {WORKSPACE}
-            <Ic n="chevron-down" s={14} />
-          </span>
+          <WorkspaceChip />
           <span className="ft-find">
             <Ic n="search" s={14} />
             Szukaj w {WORKSPACE}
@@ -208,7 +215,7 @@ export function App({
             <Pill t={tone}>{status}</Pill>
           </p>
           <p className="ft-atabs">
-            {FLIP_TABS.map((t) => (
+            {FLIP_TABS.filter((t) => ids.includes(t.id)).map((t) => (
               <span key={t.id} data-on={t.id === tab ? "1" : undefined}>
                 <Ic n={t.icon} s={14} />
                 {t.label}

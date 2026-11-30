@@ -3,6 +3,7 @@ import { z } from "zod";
 import { Resend } from "resend";
 
 import { EmailTemplate } from "../email-template";
+import { renderEmail } from "../render-email";
 import { WaitlistWelcomeEmail } from "../waitlist-welcome-email";
 import { getRedis, WAITLIST_SET_KEY, WAITLIST_UNSUBSCRIBED_KEY } from "../redis.server";
 import { buildUnsubscribeUrl, verifyUnsubscribeToken } from "../unsubscribe.server";
@@ -14,8 +15,9 @@ import { SITE_URL } from "../seo";
 // credentials and the RESEND_API_KEY never reach the browser bundle.
 
 const WAITLIST_RECIPIENT = "kontakt@kulttechnology.pl";
-const WAITLIST_SENDER = "noreply@estats.pl";
-const WAITLIST_WELCOME_SENDER = "Estats No Reply <noreply@estats.pl>";
+// Every message Estats sends comes from one name, and an answer reaches the team
+const SENDER = "Estats <noreply@estats.pl>";
+const TEAM = "pomoc@estats.pl";
 
 export const joinWaitlist = createServerFn({ method: "POST" })
   .validator(z.object({ email: z.string().email() }))
@@ -54,11 +56,11 @@ export const joinWaitlist = createServerFn({ method: "POST" })
       try {
         const unsubscribeUrl = buildUnsubscribeUrl(email, SITE_URL);
         const { error: welcomeError } = await resend.emails.send({
-          from: WAITLIST_WELCOME_SENDER,
+          from: SENDER,
           to: email,
-          replyTo: WAITLIST_RECIPIENT,
-          subject: "Dziękujemy za dołączenie do Estats 🎉",
-          react: WaitlistWelcomeEmail({ email, unsubscribeUrl }),
+          replyTo: TEAM,
+          subject: "Jesteś na waitliście Estats",
+          html: renderEmail(WaitlistWelcomeEmail({ email, unsubscribeUrl })),
           // Native client "Unsubscribe" button: opens the one-click link (or
           // the mailto fallback to the monitored team inbox).
           headers: {
@@ -74,7 +76,7 @@ export const joinWaitlist = createServerFn({ method: "POST" })
 
       // Internal notification to the team.
       const { error } = await resend.emails.send({
-        from: WAITLIST_SENDER,
+        from: SENDER,
         to: WAITLIST_RECIPIENT,
         replyTo: email,
         subject: `Estats - nowy zapis na waitlistę: ${email}`,

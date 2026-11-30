@@ -15,7 +15,8 @@ type AutoAdvanceOptions = {
   onProgress?: (progress: number) => void;
 };
 
-const TICK = 100;
+// How often the clock moves, in ms. A progress bar eased in CSS takes this as its transition's length.
+export const TICK = 100;
 
 // A set of tabs or steps that walks through its items by itself while it is on screen, the way the
 // design's product showcases do. Nothing advances under reduced motion.

@@ -18,6 +18,7 @@ import {
   IconUsers,
   IconWorld,
 } from "../icons";
+import { WorkspaceChip, WorkspaceFace } from "../workspace-chip";
 import { IosStatusBar, IosTabBar } from "./ios";
 
 export function Closing() {
@@ -60,18 +61,13 @@ export function Closing() {
               color: "#ffffff",
             }}
           >
-            Rejestracja rusza wkrótce. Dołącz do listy oczekujących - zaproszenie przyjdzie
-            e-mailem.
+            Rejestracja rusza wkrótce. Zaproszenie przyjdzie e-mailem.
           </p>
           <div data-rv="3">
             <Link className="btn btn-w" to="/waitlista">
-              Dołącz do listy
+              Dołącz do waitlisty
             </Link>
           </div>
-          <span className="cnote" style={{ textAlign: "center", flexDirection: "row", gap: "6px" }}>
-            <span>Darmowy plan na zawsze.</span>
-            <span>Bez karty.</span>
-          </span>
           <div
             data-rv="3"
             style={{
@@ -102,10 +98,7 @@ export function Closing() {
           <div className="cwin" data-par="0.18">
             <div className="cwi">
               <div className="cwt">
-                <span className="dws lt">
-                  <i>F</i>Flip Invest
-                  <IconChevronDown width="12" height="12" strokeWidth="2.2" aria-hidden="true" />
-                </span>
+                <WorkspaceChip />
                 <span className="cws">
                   <IconSearch width="14" height="14" strokeWidth="1.8" aria-hidden="true" />
                   Szukaj<kbd>⌘K</kbd>
@@ -229,7 +222,8 @@ export function Closing() {
                   Firmy
                 </span>
                 <span className="cwl">
-                  <i className="cwf">F</i>Flip Invest
+                  <WorkspaceFace size={16} />
+                  Kult Tech
                 </span>
                 <span className="cwl">
                   <i className="cwf f2">N</i>Nowa Praga
@@ -579,9 +573,8 @@ export function Closing() {
               </div>
               <IosStatusBar size="sm" />
               <div className="lqn">
-                <span className="lq lqw dws">
-                  <i>F</i>Flip Invest
-                  <IconChevronDown width="12" height="12" strokeWidth="2.2" aria-hidden="true" />
+                <span className="lq lqw">
+                  <WorkspaceChip bare />
                 </span>
                 <span className="lqr">
                   <span className="lq lqb">

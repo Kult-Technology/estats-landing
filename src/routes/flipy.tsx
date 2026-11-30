@@ -20,7 +20,7 @@ export const Route = createFileRoute("/flipy")({
       path: "/flipy",
       title: "Estats Flipy | Aplikacja do flipów nieruchomości",
       description:
-        "Flipy nieruchomości w jednej aplikacji. Od zakupu mieszkania przez remont po sprzedaż i podział zysku. Dla flipperów i ich zespołów.",
+        "Aplikacja do flipów i flipowania mieszkań. Od zakupu przez remont po sprzedaż i podział zysku. Jedno narzędzie dla flipperów, ich zespołów i inwestorów.",
       crumb: "Flipy",
       stylesheet: pageCss,
     }),

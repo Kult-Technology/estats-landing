@@ -22,9 +22,9 @@ export const Route = createFileRoute("/agencja")({
   head: () =>
     pageHead({
       path: "/agencja",
-      title: "Estats Agencja | Zarządzanie biurem nieruchomości",
+      title: "Estats Agencja | Aplikacja dla biur nieruchomości",
       description:
-        "Oferty i klienci oraz rezerwacje i prowizje biura nieruchomości w jednej aplikacji. Dla właścicieli biur i pośredników.",
+        "Aplikacja dla biur nieruchomości. Oferty, klienci, rezerwacje i prowizje w jednym miejscu. Dla właścicieli biur i pośredników.",
       crumb: "Agencja",
       stylesheet: pageCss,
     }),

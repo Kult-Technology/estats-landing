@@ -1,17 +1,10 @@
 import { Link, useRouter } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type MouseEvent as PressEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type MouseEvent as PressEvent } from "react";
 
 import { APP_LOGIN_URL, CHANGELOG_URL, CONTACT_URL, FEEDBACK_URL, HELP_URL } from "../lib/site";
 import { flag } from "../lib/ui";
-import {
-  IconCalendarDue,
-  IconCheckbox,
-  IconChevronDown,
-  IconFolder,
-  IconLayoutList,
-  IconShieldCheck,
-  type IconProps,
-} from "./icons";
+import { AppGlyph } from "./app-glyphs";
+import { IconChevronDown, type IconProps } from "./icons";
 
 type Menu = "" | "p" | "s" | "h";
 
@@ -19,6 +12,7 @@ type Menu = "" | "p" | "s" | "h";
 const AHEAD: Record<Menu, string[]> = {
   "": ["/cennik", "/bezpieczenstwo", "/waitlista"],
   p: [
+    "/funkcje",
     "/flipy",
     "/inwestor",
     "/agencja",
@@ -51,12 +45,6 @@ const stroke = {
   strokeLinejoin: "round",
   "aria-hidden": true,
 } satisfies IconProps;
-
-const featureIcon = (children: ReactNode) => (
-  <svg width="20" height="20" strokeWidth="1.5" {...stroke}>
-    {children}
-  </svg>
-);
 
 // ClickUp's menu icons: a solid black glyph standing on its own, no tile, 40px. Under the pointer it turns
 // Estats blue (ClickUp swaps in an "-active" picture). Drawn on a 24-unit grid: the products'
@@ -154,8 +142,7 @@ const PRODUCTS = [
   },
 ] as const;
 
-// What the product does. The features of a flip have their own pages (/funkcje/*); the rest are listed
-// in the menu but not yet linked anywhere.
+// What the product does. Every feature has its own page (/funkcje/*).
 const FEATURES = [
   {
     title: "Flip od A do Z",
@@ -164,53 +151,27 @@ const FEATURES = [
       {
         label: "Etapy",
         to: "/funkcje/etapy",
-        icon: featureIcon(
-          <>
-            <path d="M5 5a5 5 0 0 1 7 0a5 5 0 0 0 7 0v9a5 5 0 0 1 -7 0a5 5 0 0 0 -7 0v-9" />
-            <path d="M5 21v-7" />
-          </>,
-        ),
+        icon: <AppGlyph n="flag" />,
       },
       {
         label: "Zadania",
         to: "/funkcje/zadania",
-        icon: <IconCheckbox width="20" height="20" aria-hidden="true" />,
+        icon: <AppGlyph n="check-square" />,
       },
       {
         label: "Koszty i budżet",
         to: "/funkcje/koszty-i-budzet",
-        icon: featureIcon(
-          <>
-            <path d="M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1 -1 1h-12a2 2 0 0 1 -2 -2v-12" />
-            <path d="M20 12v4h-4a2 2 0 0 1 0 -4h4" />
-          </>,
-        ),
+        icon: <AppGlyph n="wallet" />,
       },
       {
         label: "Finansowanie",
         to: "/funkcje/finansowanie",
-        icon: featureIcon(
-          <>
-            <path d="M3 21l18 0" />
-            <path d="M3 10l18 0" />
-            <path d="M5 6l7 -3l7 3" />
-            <path d="M4 10l0 11" />
-            <path d="M20 10l0 11" />
-            <path d="M8 14l0 3" />
-            <path d="M12 14l0 3" />
-            <path d="M16 14l0 3" />
-          </>,
-        ),
+        icon: <AppGlyph n="bank" />,
       },
       {
         label: "Sprzedaż",
         to: "/funkcje/sprzedaz",
-        icon: featureIcon(
-          <>
-            <path d="M6.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
-            <path d="M3 6v5.172a2 2 0 0 0 .586 1.414l7.71 7.71a2.41 2.41 0 0 0 3.408 0l5.592 -5.592a2.41 2.41 0 0 0 0 -3.408l-7.71 -7.71a2 2 0 0 0 -1.414 -.586h-5.172a3 3 0 0 0 -3 3" />
-          </>,
-        ),
+        icon: <AppGlyph n="tag" />,
       },
     ],
   },
@@ -221,13 +182,13 @@ const FEATURES = [
       {
         label: "Dysk",
         to: "/funkcje/dysk",
-        icon: <IconFolder width="20" height="20" aria-hidden="true" />,
+        icon: <AppGlyph n="rail-docs" />,
       },
       { label: "Faktury", to: "/funkcje/faktury", icon: <i className="ksg" /> },
       {
         label: "Szablony",
         to: "/funkcje/szablony",
-        icon: <IconLayoutList width="20" height="20" aria-hidden="true" />,
+        icon: <AppGlyph n="template" />,
       },
     ],
   },
@@ -237,47 +198,39 @@ const FEATURES = [
     items: [
       {
         label: "Role i uprawnienia",
-        icon: <IconShieldCheck width="20" height="20" aria-hidden="true" />,
+        to: "/funkcje/role-i-uprawnienia",
+        icon: <AppGlyph n="shield" />,
       },
       {
         label: "Zespoły",
-        icon: featureIcon(
-          <>
-            <path d="M10 13a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
-            <path d="M8 21v-1a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v1" />
-            <path d="M15 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
-            <path d="M17 10h2a2 2 0 0 1 2 2v1" />
-            <path d="M5 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
-            <path d="M3 13v-1a2 2 0 0 1 2 -2h2" />
-          </>,
-        ),
+        to: "/funkcje/zespoly",
+        icon: <AppGlyph n="rail-teams" />,
       },
       {
         label: "Ekipy",
-        icon: featureIcon(
-          <>
-            <path d="M3 21h4l13 -13a1.5 1.5 0 0 0 -4 -4l-13 13v4" />
-            <path d="M14.5 5.5l4 4" />
-            <path d="M12 8l-5 -5l-4 4l5 5" />
-            <path d="M7 8l-1.5 1.5" />
-            <path d="M16 12l5 5l-4 4l-5 -5" />
-            <path d="M16 17l-1.5 1.5" />
-          </>,
-        ),
+        to: "/funkcje/ekipy",
+        icon: <AppGlyph n="wrench" />,
       },
-      { label: "Kalendarz", icon: <IconCalendarDue width="20" height="20" aria-hidden="true" /> },
+      {
+        label: "Kalendarz",
+        to: "/funkcje/kalendarz",
+        icon: <AppGlyph n="calendar" />,
+      },
       {
         label: "Aktualności",
-        icon: featureIcon(
-          <>
-            <path d="M8 9h8" />
-            <path d="M8 13h6" />
-            <path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12" />
-          </>,
-        ),
+        to: "/funkcje/aktualnosci",
+        icon: <AppGlyph n="message" />,
       },
     ],
   },
+] as const;
+
+// ClickUp's "More": every feature on one page, then what is on its way. Integracje has no page yet:
+// listed, not linked, as Deweloper is. Both marks are in colour, as ClickUp's are: four squares under the
+// app's rail glyphs, and the tile the app's settings put over Integracje.
+const MORE = [
+  { label: "Wszystkie funkcje", to: "/funkcje", icon: <AppGlyph n="all-features" /> },
+  { label: "Integracje", to: null, icon: <AppGlyph n="app-center" />, soon: true },
 ] as const;
 
 // "Rozwiązania": what Estats takes the place of - each leads to its comparison page - and what partners
@@ -492,18 +445,32 @@ export function SiteNav({ variant = "light" }: SiteNavProps) {
     </a>
   );
 
-  const feature = (item: (typeof FEATURES)[number]["items"][number], mobile: boolean) =>
-    "to" in item ? (
-      <Link key={item.label} className={mobile ? "nvmf" : "nvfi"} to={item.to}>
+  const feature = (item: (typeof FEATURES)[number]["items"][number], mobile: boolean) => (
+    <Link key={item.label} className={mobile ? "nvmf" : "nvfi"} to={item.to}>
+      <span className="nvic">{item.icon}</span>
+      {item.label}
+    </Link>
+  );
+
+  const moreItem = (item: (typeof MORE)[number], mobile: boolean) => {
+    const className = mobile ? "nvmf" : "nvfi";
+    const body = (
+      <>
         <span className="nvic">{item.icon}</span>
         {item.label}
+        {"soon" in item && soonBadge}
+      </>
+    );
+    return item.to ? (
+      <Link key={item.label} className={className} to={item.to}>
+        {body}
       </Link>
     ) : (
-      <span key={item.label} className={mobile ? "nvmf dis" : "nvfi dis"}>
-        <span className="nvic">{item.icon}</span>
-        {item.label}
+      <span key={item.label} className={`${className} dis`}>
+        {body}
       </span>
     );
+  };
 
   const menuButton = (m: Exclude<Menu, "">, label: string) => (
     <button
@@ -572,7 +539,7 @@ export function SiteNav({ variant = "light" }: SiteNavProps) {
             Zaloguj się
           </a>
           <Link className="nvsign" to="/waitlista" onClick={markGoing}>
-            Dołącz do listy
+            Zacznij
           </Link>
           <button
             type="button"
@@ -603,15 +570,9 @@ export function SiteNav({ variant = "light" }: SiteNavProps) {
                   <div className="nvlist">{group.items.map((item) => feature(item, false))}</div>
                 </div>
               ))}
-            </div>
-            <div className="nvnew d5">
-              <p className="nvcap">Co nowego</p>
-              <div className="nvlist">
-                <a className="nvwn" href={CHANGELOG_URL}>
-                  <span className="nvwt">Strona sprzedawcy</span>
-                  <span className="nvwd">Wyniki, cele i ranking w Agencji</span>
-                  <span className="nvwc">Zobacz zmiany →</span>
-                </a>
+              <div className="nvcol d5">
+                <p className="nvcap">Więcej</p>
+                <div className="nvlist">{MORE.map((item) => moreItem(item, false))}</div>
               </div>
             </div>
           </div>
@@ -628,10 +589,8 @@ export function SiteNav({ variant = "light" }: SiteNavProps) {
             <p className="nvcap">Lista oczekujących</p>
             <Link className="nvcard" to="/waitlista">
               <span className="nvct">Rejestracja rusza wkrótce</span>
-              <span className="nvcd">
-                Dołącz do listy oczekujących - zaproszenie przyjdzie e-mailem.
-              </span>
-              <span className="nvcc">Dołącz do listy →</span>
+              <span className="nvcd">Zaproszenie przyjdzie e-mailem.</span>
+              <span className="nvcc">Dołącz do waitlisty →</span>
             </Link>
           </div>
         </div>
@@ -707,6 +666,10 @@ export function SiteNav({ variant = "light" }: SiteNavProps) {
                   </div>
                 </div>
               ))}
+              <div className="nvmsec">
+                <p className="nvcap">Więcej</p>
+                <div className="nvmlist nvmlist-t">{MORE.map((item) => moreItem(item, true))}</div>
+              </div>
             </div>
             <div className="nvmc">
               <button type="button" className="nvml" onClick={() => setSub("")}>

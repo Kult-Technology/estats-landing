@@ -69,9 +69,6 @@ export function HeroCentre({
         <p className="ft-xsub">{tie(sub)}</p>
         <div className="ft-xcta">
           <Start />
-          <p className="ft-note">
-            Zaproszenie przyjdzie <span className="ft-nw">e-mailem.</span>
-          </p>
         </div>
         <div className="ft-xhero-m">
           <Fit w={1024} h={height}>

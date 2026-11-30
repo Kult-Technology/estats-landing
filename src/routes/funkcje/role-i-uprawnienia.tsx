@@ -1,0 +1,22 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+import { FAQ } from "../../components/feature/faq";
+import { RolesPage } from "../../components/feature/role";
+import { pageHead } from "../../lib/seo";
+import pageCss from "../../styles/pages/funkcje.css?url";
+
+// The title and the description are worded as the ClickUp page's this one is built on
+// (clickup.com/features/views: "ClickUp - View your work, your way.")
+export const Route = createFileRoute("/funkcje/role-i-uprawnienia")({
+  head: () =>
+    pageHead({
+      path: "/funkcje/role-i-uprawnienia",
+      title: "Estats - Role i uprawnienia na Twoich zasadach.",
+      description:
+        "Nadaj każdej osobie rolę i zdecyduj, co widzi w przestrzeni. Ceny, zysk i koszty pokażesz tylko tym, którzy ich potrzebują.",
+      crumb: "Role i uprawnienia",
+      stylesheet: pageCss,
+      faq: FAQ.role,
+    }),
+  component: RolesPage,
+});

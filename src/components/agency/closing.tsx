@@ -16,9 +16,9 @@ export function Closing() {
           Od pozyskania
           <br /> do prowizji.
         </h2>
-        <p className="ag-lede">Dołącz do listy. Zaproszenie przyjdzie e-mailem.</p>
+        <p className="ag-lede">Rejestracja rusza wkrótce. Zaproszenie przyjdzie e-mailem.</p>
         <Link className="ag-btn" to="/waitlista">
-          Dołącz do listy
+          Dołącz do waitlisty
           <IconArrowSmall width="14" height="14" aria-hidden="true" />
         </Link>
       </div>

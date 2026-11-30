@@ -21,9 +21,9 @@ export const Route = createFileRoute("/inwestor")({
   head: () =>
     pageHead({
       path: "/inwestor",
-      title: "Estats Inwestor | Twoje inwestycje we flipy w jednym miejscu",
+      title: "Estats Inwestor | Aplikacja dla inwestorów nieruchomości i flipów",
       description:
-        "Twój wkład i zysk z każdego flipa na jednym koncie. Dla inwestorów finansujących flipy udziałem w zysku albo pożyczką.",
+        "Aplikacja dla inwestorów finansujących flipy nieruchomości udziałem w zysku albo pożyczką. Twój wkład i zysk z każdego flipa na jednym koncie.",
       crumb: "Inwestor",
       stylesheet: pageCss,
     }),

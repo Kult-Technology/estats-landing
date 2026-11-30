@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
-import { useAutoAdvance } from "../../hooks/use-auto-advance";
-import { flag, inView } from "../../lib/ui";
+import { TICK, useAutoAdvance } from "../../hooks/use-auto-advance";
+import { flag, inView, prefersReducedMotion } from "../../lib/ui";
 import { PEOPLE, STAGES, type PersonId } from "./data";
 import {
   Face,
@@ -340,21 +340,41 @@ const JOBS: {
   },
 ];
 const JOB_LENGTH = 6000;
+// What one tick of the clock adds to a job's line
+const JOB_STEP = TICK / JOB_LENGTH;
+const setLine = (list: HTMLElement | null, p: number) =>
+  list?.style.setProperty("--p", Math.min(1, p).toFixed(4));
 
 // ClickUp's capability panel from Super Agents ("But works like superheroes"): the jobs of a flip
 // numbered on the left, the app doing each in the middle over the old way struck through, and how
 // Estats does it on the right. It walks by itself while on screen; a job picked by hand holds for 14 s.
 // Every job's picture and text share one cell, so the panel keeps one height.
+//
+// The line under the lit job is moved by the clock ten times a second and eased from tick to tick in
+// CSS (flipy.css, .fy-jobs-l i), so it runs without a step. For that it is told where it will be a tick
+// from now: it then never waits for the clock and reaches the end as the job changes. A job's first step
+// is taken after the new job is lit (the effect below), so the line of the job before is never seen
+// running backwards.
 export function Compare() {
   const ref = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
+  // A job picked by hand holds with its line full
+  const held = useRef(false);
   const [job, pick] = useAutoAdvance({
     count: JOBS.length,
     duration: JOB_LENGTH,
     active: () => inView(ref.current, 0.6),
     resumeAfter: 14000,
-    onProgress: (p) => listRef.current?.style.setProperty("--p", p.toFixed(3)),
+    onProgress: (p) => {
+      held.current = p === 1;
+      if (p > 0) setLine(listRef.current, p + JOB_STEP);
+    },
   });
+
+  useLayoutEffect(() => {
+    if (prefersReducedMotion()) setLine(listRef.current, 1);
+    else if (!held.current) setLine(listRef.current, JOB_STEP);
+  }, [job]);
 
   return (
     <section className="fy-sec fy-jobs">
@@ -408,7 +428,7 @@ export function Compare() {
           </div>
           <div className="fy-jobs-r">
             <p className="fy-jobs-no" aria-hidden="true">
-              {String(job + 1).padStart(2, "0")}
+              <span key={job}>{String(job + 1).padStart(2, "0")}</span>
             </p>
             <div className="fy-jobs-txts">
               {JOBS.map((j, i) => (
@@ -419,7 +439,7 @@ export function Compare() {
               ))}
             </div>
             <Link className="fy-btn" data-k="white" data-s="md" to="/waitlista">
-              Dołącz do listy
+              Zacznij
             </Link>
           </div>
         </div>
@@ -556,7 +576,7 @@ export function Closing() {
         </p>
         <div className="fy-end-b" data-rv="1">
           <Link className="fy-btn" data-k="white" to="/waitlista">
-            Dołącz do listy
+            Dołącz do waitlisty
           </Link>
           <Link className="fy-btn" data-k="glass" to="/cennik">
             Zobacz plany

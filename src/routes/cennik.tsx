@@ -36,7 +36,7 @@ const PAID = [
 const QUESTIONS = [
   {
     q: "Czy plan darmowy jest naprawdę za darmo?",
-    a: "Tak. Plan darmowy nie ma limitu czasu - nie wygasa i nie zamienia się w okres próbny.",
+    a: "Tak. Plan darmowy zostanie na stałe, a obok niego pojawią się plany płatne. W fazie testów cała aplikacja jest za darmo ze wszystkimi funkcjami.",
   },
   {
     q: "Czy muszę podać kartę płatniczą?",
@@ -45,10 +45,6 @@ const QUESTIONS = [
   {
     q: "Czy w planie darmowym mogę zaprosić zespół?",
     a: "Tak, od pierwszego dnia. Zaprosisz inwestorów, koordynatorów i sprzedawców.",
-  },
-  {
-    q: "Kiedy przyda się plan płatny?",
-    a: "Gdy prowadzisz więcej flipów i potrzebujesz więcej możliwości. Plan płatny wybierzesz sam, kiedy będzie Ci potrzebny.",
   },
   {
     q: "Kiedy mogę zacząć?",
@@ -92,7 +88,7 @@ function PricingPage() {
                   ))}
                 </ul>
                 <Link className="btn" to="/waitlista">
-                  Dołącz do listy
+                  Zacznij
                 </Link>
               </div>
               <div className="cenc">

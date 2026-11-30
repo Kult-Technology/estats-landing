@@ -36,7 +36,7 @@ export function SectionHead({
 export function JoinSmall() {
   return (
     <Link className="iw-sm" to="/waitlista">
-      Dołącz do listy
+      Zacznij
     </Link>
   );
 }

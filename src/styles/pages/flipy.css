@@ -103,9 +103,6 @@
 .fy-fit{--fit:1;position:relative;width:100%;aspect-ratio:var(--w) / var(--h)}
 .fy-app{position:absolute;left:0;top:0;display:flex;flex-direction:column;width:calc(var(--w) * 1px);height:calc(var(--h) * 1px);transform:scale(var(--fit));transform-origin:0 0;overflow:hidden;border-radius:16px;background:#0f1012;box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 40px 100px rgba(0,0,0,.7);text-align:left;font-size:13px;line-height:1.3;color:#e8e8ea;letter-spacing:0}
 .fy-app-top{flex:none;display:flex;align-items:center;gap:16px;height:46px;padding:0 12px;border-bottom:1px solid rgba(255,255,255,.06);background:#0a0a0b;color:#a0a0a6}
-.fy-ws{display:flex;align-items:center;gap:8px;padding:5px 9px 5px 6px;border-radius:8px;background:#18181b;color:#eee;font-weight:600}
-.fy-ws>svg:first-child{flex:none;color:#fff}
-.fy-wsi{display:block;flex:none;width:20px;height:20px;border-radius:6px;background:#fff}
 .fy-app-hint{display:flex;align-items:center;gap:6px}
 .fy-app-hint b{font-weight:500;color:#eee}
 .fy-app-search{flex:0 0 330px;display:flex;align-items:center;gap:8px;height:30px;margin:0 auto;padding:0 10px;border-radius:8px;background:#18181b;color:#77777d}
@@ -400,12 +397,18 @@
 .fy-jobs-l em{font-family:var(--mono);font-size:13px;color:#555}
 .fy-jobs-l button[data-on="1"]{color:#fff}
 .fy-jobs-l button[data-on="1"] em{color:var(--azure)}
-.fy-jobs-l button i{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--azure);transform:scaleX(var(--p,0));transform-origin:0 50%;opacity:0}
-.fy-jobs-l button[data-on="1"] i{opacity:1}
+/* the lit job's line: the clock sets --p every 100ms and the line is eased from one value to the next,
+   so it moves on every frame. The easing lasts a little longer than a tick: the line is then still on
+   its way when the next value comes, and never stops for a frame between two. Only the lit one follows
+   --p; the rest are parked at nothing. */
+.fy-jobs-l button i{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--azure);transform:scaleX(0);transform-origin:0 50%;opacity:0}
+.fy-jobs-l button[data-on="1"] i{opacity:1;transform:scaleX(var(--p,0));transition:transform .12s linear}
 @media (hover:hover){.fy-jobs-l button:hover{color:#d6d6d6}.fy-jobs-l button[data-on="1"]:hover{color:#fff}}
 .fy-jobs-c{grid-area:c;position:relative;display:grid;min-width:0;overflow:hidden;border-right:1px solid rgba(255,255,255,.14);background:radial-gradient(70% 46% at 50% 100%,rgba(20,101,255,.32),rgba(20,101,255,0) 72%),radial-gradient(circle,rgba(255,255,255,.08) 1px,transparent 1.4px) 0 0/18px 18px}
-.fy-jobs-scene{grid-area:1/1;position:relative;display:flex;align-items:center;justify-content:center;min-width:0;padding:92px 34px 44px;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
-.fy-jobs-scene[data-on="1"]{opacity:1;visibility:visible;transition:opacity .4s ease}
+/* a job's picture leaves fast and the next one comes in after it, rising a little: the two are never
+   seen through each other */
+.fy-jobs-scene{grid-area:1/1;position:relative;display:flex;align-items:center;justify-content:center;min-width:0;padding:92px 34px 44px;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .14s ease-out,transform 0s .14s,visibility 0s .14s}
+.fy-jobs-scene[data-on="1"]{opacity:1;visibility:visible;transform:none;transition:opacity .34s ease-out .12s,transform .44s cubic-bezier(.22,.8,.3,1) .12s}
 .fy-jobs-old{position:absolute;left:30px;top:30px;width:232px;padding:13px 15px 15px;border-radius:14px;background:#101012;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transform:rotate(-3deg);opacity:.78}
 .fy-jobs-old p{display:flex;align-items:center;gap:8px;font-size:12px;line-height:16px;font-weight:600;color:#9a9a9a}
 .fy-jobs-old img{flex:none;filter:grayscale(1);opacity:.85}
@@ -414,9 +417,11 @@
 .fy-jobs-old i:last-child{width:62%}
 .fy-jobs-r{grid-area:r;display:flex;flex-direction:column;min-width:0;padding:26px 28px 28px}
 .fy-jobs-no{font-family:var(--mono);font-size:44px;line-height:1;color:#5c5c5c}
+.fy-jobs-no span{display:inline-block;animation:fy-jobs-no .34s ease-out .1s both}
+@keyframes fy-jobs-no{from{opacity:0;transform:translateY(6px)}}
 .fy-jobs-txts{display:grid;margin-top:auto;padding-top:40px}
-.fy-jobs-txt{grid-area:1/1;align-self:end;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
-.fy-jobs-txt[data-on="1"]{opacity:1;visibility:visible;transition:opacity .35s ease}
+.fy-jobs-txt{grid-area:1/1;align-self:end;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .12s ease-out,transform 0s .12s,visibility 0s .12s}
+.fy-jobs-txt[data-on="1"]{opacity:1;visibility:visible;transform:none;transition:opacity .32s ease-out .1s,transform .4s cubic-bezier(.22,.8,.3,1) .1s}
 .fy-jobs-txt h3{font-family:var(--disp);font-size:24px;line-height:30px;letter-spacing:-.6px;font-weight:650;color:var(--pale);text-wrap:balance}
 .fy-jobs-txt p{margin-top:12px!important;font-size:15px;line-height:23px;color:#9a9a9a;text-wrap:pretty}
 .fy-jobs-r .fy-btn{align-self:flex-start;margin-top:26px}

@@ -57,7 +57,7 @@ export function Hero() {
         </ul>
         <div className="iw-btns">
           <Link className="iw-btn" to="/waitlista">
-            Dołącz do listy
+            Zacznij. ZA DARMO
             <IconArrowSmall width="14" height="14" aria-hidden="true" />
           </Link>
           <a className="iw-btn two" href="#jak-to-dziala">

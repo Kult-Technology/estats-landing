@@ -112,10 +112,10 @@ export function Hero() {
         </ul>
         <div className="ag-act">
           <Link className="ag-btn" to="/waitlista">
-            Dołącz do listy
+            Zacznij. ZA DARMO
             <IconArrowSmall width="14" height="14" aria-hidden="true" />
           </Link>
-          <small>Darmowy plan na zawsze. Bez karty.</small>
+          <small>Zaproszenie przyjdzie e-mailem.</small>
         </div>
         <Thread />
       </div>

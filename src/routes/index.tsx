@@ -33,9 +33,11 @@ import { SIGNED_IN_REDIRECT } from "../lib/session-hint";
 import { CHANGELOG_URL } from "../lib/site";
 import pageCss from "../styles/pages/home.css?url";
 
-const TITLE = "Estats | Cały biznes nieruchomości w jednym miejscu • Flipy i inwestorzy";
+// The home page is the one Google ranks for the product's searches ("aplikacja do flipów"), so the
+// phrase leads its title, its description and the line under the heading
+const TITLE = "Estats | Aplikacja do flipów nieruchomości • Flipperzy i inwestorzy";
 const DESCRIPTION =
-  "Estats łączy flipy, finanse, zespół i inwestorów - od zakupu i remontu po sprzedaż i rozliczenie. Darmowy plan na zawsze, bez karty.";
+  "Estats to aplikacja do flipów nieruchomości. Od zakupu i remontu po sprzedaż i podział zysku w jednym miejscu. Dla flipperów, inwestorów i biur nieruchomości.";
 
 // The product window walks through these views, each held for its own time
 const VIEWS: HeroView[] = ["list", "flip", "board", "timeline"];

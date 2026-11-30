@@ -21,7 +21,7 @@ type SiteFooterProps = {
   variant?: "light" | "dark";
 };
 
-// The features of a flip have their own pages; the rest have none yet and are named without linking
+// Every feature listed has its own page
 const FEATURES = [
   "Etapy",
   "Zadania",
@@ -33,6 +33,10 @@ const FEATURES = [
   "Kalendarz",
   "Szablony",
   "Role i uprawnienia",
+  "Zespoły",
+  "Ekipy",
+  "Aktualności",
+  "Wszystkie funkcje",
 ];
 const FEATURE_PAGES = {
   Etapy: "/funkcje/etapy",
@@ -43,6 +47,12 @@ const FEATURE_PAGES = {
   Dysk: "/funkcje/dysk",
   Faktury: "/funkcje/faktury",
   Szablony: "/funkcje/szablony",
+  Kalendarz: "/funkcje/kalendarz",
+  "Role i uprawnienia": "/funkcje/role-i-uprawnienia",
+  Zespoły: "/funkcje/zespoly",
+  Ekipy: "/funkcje/ekipy",
+  Aktualności: "/funkcje/aktualnosci",
+  "Wszystkie funkcje": "/funkcje",
 } as const;
 const hasPage = (feature: string): feature is keyof typeof FEATURE_PAGES =>
   feature in FEATURE_PAGES;

@@ -1,5 +1,6 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode, type SVGProps } from "react";
 
+import { WORKSPACE, WorkspaceChip } from "../workspace-chip";
 import { AppIcon, type AppIconName } from "./app-icons";
 import { PEOPLE, type Category, type PersonId, type Stage, zl } from "./data";
 
@@ -205,26 +206,14 @@ export function AppWindow({
     <div className="fy-fit" ref={ref} style={{ "--w": width, "--h": height } as CSSProperties}>
       <div className="fy-app" aria-hidden="true">
         <div className="fy-app-top">
-          <span className="fy-ws">
-            <img
-              className="fy-wsi"
-              src="/img/logos/kult-technology.png"
-              alt=""
-              width="20"
-              height="20"
-              loading="lazy"
-              decoding="async"
-            />
-            Kult Tech
-            <GChevron width="14" />
-          </span>
+          <WorkspaceChip dark />
           <span className="fy-app-hint">
             <GCalendar width="14" />
             {hint}
           </span>
           <span className="fy-app-search">
             <GSearch width="14" />
-            Szukaj w Kult Tech
+            Szukaj w {WORKSPACE}
             <kbd>⌘K</kbd>
           </span>
           <span className="fy-app-r">

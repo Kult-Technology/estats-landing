@@ -15,6 +15,7 @@ import {
 } from "../components/icons";
 import { SiteFooter } from "../components/site-footer";
 import { SiteNav } from "../components/site-nav";
+import { WORKSPACE, WorkspaceFace } from "../components/workspace-chip";
 import { joinWaitlist } from "../lib/api/waitlist.functions";
 import { COMPANY } from "../lib/company";
 import { pageHead } from "../lib/seo";
@@ -28,7 +29,7 @@ export const Route = createFileRoute("/waitlista")({
       path: "/waitlista",
       title: "Estats | Dołącz do listy oczekujących",
       description:
-        "Rejestracja w Estats rusza wkrótce. Dołącz do listy oczekujących, a zaproszenie przyjdzie e-mailem. Darmowy plan na zawsze, bez karty.",
+        "Rejestracja w Estats rusza wkrótce. Dołącz do listy oczekujących, a zaproszenie przyjdzie e-mailem. Flipy, koszty, zespół i inwestorzy w jednym miejscu.",
       crumb: "Lista oczekujących",
       stylesheet: pageCss,
     }),
@@ -92,15 +93,9 @@ function WaitlistPage() {
                 <div className="wzwin">
                   <div className="wzpl">
                     <div className="wzcr">
-                      <i>
-                        <IconProductFlips
-                          width="10"
-                          height="10"
-                          strokeWidth="1.8"
-                          aria-hidden="true"
-                        />
-                      </i>
-                      Flip Invest<span>Udostępnij</span>
+                      <WorkspaceFace size={14} />
+                      {WORKSPACE}
+                      <span>Udostępnij</span>
                     </div>
                     <div className="wzti">
                       Flipy
@@ -466,7 +461,6 @@ function WaitlistPage() {
                       <button type="submit" className="wzgo" disabled={sending} aria-busy={sending}>
                         {sending ? "Wysyłanie..." : "Dołącz do listy"}
                       </button>
-                      <p className="wznote">Darmowy plan na zawsze. Bez karty.</p>
                     </form>{" "}
                   </>
                 )}{" "}

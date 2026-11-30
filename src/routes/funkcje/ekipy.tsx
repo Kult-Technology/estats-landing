@@ -1,0 +1,22 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+import { CrewsPage } from "../../components/feature/ekipy";
+import { FAQ } from "../../components/feature/faq";
+import { pageHead } from "../../lib/seo";
+import pageCss from "../../styles/pages/funkcje.css?url";
+
+// The title and the description are worded as the ClickUp page's this one is built on
+// (clickup.com/features/notepad: "ClickUp Notepad: Free Notes, Checklists, & Task Conversion")
+export const Route = createFileRoute("/funkcje/ekipy")({
+  head: () =>
+    pageHead({
+      path: "/funkcje/ekipy",
+      title: "Estats Ekipy: baza firm remontowych, branże i terminarz",
+      description:
+        "Zbierz firmy remontowe w jednym miejscu. Zapisz branże i kontakt, dodaj ekipę do etapu i sprawdź w Terminarzu, kto jest wolny.",
+      crumb: "Ekipy",
+      stylesheet: pageCss,
+      faq: FAQ.ekipy,
+    }),
+  component: CrewsPage,
+});

@@ -44,13 +44,13 @@ function VsDrivePage() {
               </p>
               <div className="vshb">
                 <Link className="btn" to="/waitlista">
-                  Dołącz do listy
+                  Zacznij. ZA DARMO
                 </Link>
                 <a className="vsb2" href="#porownanie">
                   Zobacz porównanie
                 </a>
                 <span className="vsfree">
-                  <b>Darmowy plan.</b>Rejestracja rusza wkrótce.
+                  <b>Rejestracja wkrótce.</b>Zaproszenie przyjdzie e-mailem.
                 </span>
               </div>
               <p className="vsnote">
@@ -307,7 +307,7 @@ function VsDrivePage() {
                         </span>
                       </p>
                       <Link className="btn" to="/waitlista">
-                        Dołącz do listy
+                        Zacznij
                       </Link>
                     </th>
                     <th scope="col">
@@ -541,12 +541,9 @@ function VsDrivePage() {
             <h2>
               Dokumenty flipa <span>tam, gdzie reszta flipa.</span>
             </h2>
-            <p className="vsp">
-              Rejestracja rusza wkrótce. Dołącz do listy oczekujących - zaproszenie przyjdzie
-              e-mailem.
-            </p>{" "}
+            <p className="vsp">Rejestracja rusza wkrótce. Zaproszenie przyjdzie e-mailem.</p>{" "}
             <Link className="btn" to="/waitlista">
-              Dołącz do listy
+              Dołącz do waitlisty
             </Link>
           </div>
         </section>
