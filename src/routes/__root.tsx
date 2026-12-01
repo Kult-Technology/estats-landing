@@ -5,9 +5,10 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  useRouterState,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { Analytics } from "@vercel/analytics/react";
 
@@ -146,8 +147,40 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+// The stylesheets the pages on screen ask for, one href a line (a string, so the effect below runs
+// only when they change)
+const selectStylesheets = (state: {
+  matches: { links?: ({ rel?: string; href?: string } | undefined)[] }[];
+}) =>
+  state.matches
+    .flatMap((match) => match.links ?? [])
+    .flatMap((link) => (link?.rel === "stylesheet" && link.href ? [link.href] : []))
+    .join("\n");
+
+// Every stylesheet a page's head has asked for during this visit
+const pageStylesheets = new Set<string>();
+
+// The router hands each page's stylesheet to React as a resource, and React never takes a resource
+// out of the document once it has put it in. So after a move to another page the stylesheets of the
+// pages seen before still apply, and their rules clash with this page's (sizes, icons, alignment) until
+// a reload. A page stylesheet the pages on screen don't ask for is switched off here, and one asked for
+// again is switched back on, before the new page is painted. Stylesheets no page's head names are
+// left alone.
+function useCurrentStylesheetsOnly() {
+  const wanted = useRouterState({ select: selectStylesheets });
+  useLayoutEffect(() => {
+    const hrefs = new Set(wanted.split("\n"));
+    hrefs.forEach((href) => pageStylesheets.add(href));
+    document.head.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]').forEach((link) => {
+      const href = link.getAttribute("href") ?? "";
+      if (pageStylesheets.has(href)) link.disabled = !hrefs.has(href);
+    });
+  }, [wanted]);
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useCurrentStylesheetsOnly();
 
   // Smooth scrolling for links within a page, switched on after the router has put the page where it
   // belongs (see styles.css)
