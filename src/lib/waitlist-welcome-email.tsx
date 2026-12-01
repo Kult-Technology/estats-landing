@@ -10,11 +10,11 @@ type WaitlistWelcomeEmailProps = {
 };
 
 // The mail a waitlist sign-up gets, on the chrome of ClickUp's "Welcome to ClickUp!" (measured 2026-11-23)
-// that the app's own welcome wears too (estats backend/app/templates/emails/welcome): the logo over a 600px
-// card with 20px corners, sections down it, the foot under it. It must not read like the app's welcome, which
-// comes once the account exists, so its parts are its own: a dark opening with the app as the picture, the
-// steps to the account, Flipy with investors and the investor's portfolio, and the roadmap drawn as ClickUp
-// draws its AI.
+// that the app's own welcome wears too (estats backend/app/templates/emails/welcome): the logo and the line
+// beside it over a 600px card with 20px corners, sections down it, the foot under it. It must not read like
+// the app's welcome, which comes once the account exists, so its parts are its own: a dark opening with the
+// app as the picture, the steps to the account, Flipy with investors and the investor's portfolio, and the
+// roadmap drawn as ClickUp draws its AI.
 //
 // A mail client is not a browser: tables and inline styles, no flex, no grid. The <style> block reaches only
 // the clients that keep one (Gmail, Apple Mail), so it holds the phone's layout and nothing the desktop's
@@ -27,28 +27,44 @@ const APP_IMAGES = "https://app.estats.pl/email";
 const OWN_IMAGES = `${SITE_URL}/email`;
 const HOME = `${SITE_URL}/?noRedirect=true`;
 
-// Google Sans is what Gmail draws (ClickUp's own stack names it); everywhere else the system's face
-const FONT = "'Google Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif";
+// The site's faces, as every Estats e-mail sets them (render-email.ts loads the files): headings in
+// Plus Jakarta Sans, the rest in Inter, then Gmail's own Google Sans, which it draws where it drops a
+// message's fonts, then the system's
+const SYSTEM = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+const FONT = `Inter,'Google Sans',${SYSTEM}`;
+const HEAD = `'Plus Jakarta Sans','Google Sans',${SYSTEM}`;
+// The line beside the logo at the top of every Estats e-mail
+const TAGLINE = "Więcej zysku z każdej nieruchomości";
 const INK = "#202020";
 const GREY = "#646464";
 const FAINT = "#838383";
 const LINE = "#e8e8e8";
 const DARK = "#0b0b0c";
 
-const type = (size: number, line: number, color = INK, weight = 400): CSSProperties => ({
-  fontFamily: FONT,
+const type = (
+  size: number,
+  line: number,
+  color = INK,
+  weight = 400,
+  face = FONT,
+): CSSProperties => ({
+  fontFamily: face,
   fontSize: `${size}px`,
   lineHeight: `${line}px`,
   fontWeight: weight,
   color,
 });
 
+// The address's map link in the foot's grey (the address one .addr span, as ClickUp's product mail
+// keeps it), then the phone's layout
 const PHONE = `
+.addr a{color:inherit !important;text-decoration:none !important}
 @media only screen and (max-width:480px){
   .w-page{padding:0 10px !important}
   .w-head{padding:26px 0 !important}
-  .w-head td{text-align:center !important}
+  .w-head td{display:block !important;width:100% !important;text-align:center !important}
   .w-head img{margin:0 auto !important}
+  .w-tag{padding-top:8px !important;font-size:12px !important}
   .w-hero{padding:32px 18px 0 !important}
   .w-card{padding:0 18px 30px !important}
   .w-h1{font-size:22px !important;line-height:28px !important}
@@ -71,7 +87,14 @@ const table = {
 function Section({ title, lead }: { title: string; lead: string }) {
   return (
     <div className="w-section" style={{ paddingTop: "50px" }}>
-      <div className="w-h2" style={{ ...type(24, 30, INK, 700), letterSpacing: "-0.7px" }}>
+      <div
+        className="w-h2"
+        style={{
+          ...type(24, 30, INK, 700, HEAD),
+          letterSpacing: "-0.7px",
+          fontFeatureSettings: "'calt' 0",
+        }}
+      >
         {title}
       </div>
       <div style={{ ...type(16, 24, GREY), paddingTop: "6px" }}>{lead}</div>
@@ -317,6 +340,7 @@ function Foot({ children }: { children: ReactNode }) {
 export function WaitlistWelcomeEmail({ email, unsubscribeUrl }: WaitlistWelcomeEmailProps) {
   const year = new Date().getFullYear();
   const link = { color: FAINT, textDecoration: "underline" } as const;
+  const whole = { whiteSpace: "nowrap" } as const;
 
   return (
     <html lang="pl">
@@ -354,13 +378,13 @@ export function WaitlistWelcomeEmail({ email, unsubscribeUrl }: WaitlistWelcomeE
               <td align="center" className="w-page" style={{ padding: "0 24px" }}>
                 <table {...table} width="600" style={{ width: "100%", maxWidth: "600px" }}>
                   <tbody>
-                    {/* The logo alone above the card */}
+                    {/* The logo and the line beside it above the card */}
                     <tr>
                       <td className="w-head" style={{ padding: "40px 0 30px" }}>
                         <table {...table} width="100%">
                           <tbody>
                             <tr>
-                              <td align="left">
+                              <td align="left" width="140" style={{ width: "140px" }}>
                                 <a href={HOME}>
                                   <img
                                     src={`${APP_IMAGES}/logo-filled.png`}
@@ -375,6 +399,17 @@ export function WaitlistWelcomeEmail({ email, unsubscribeUrl }: WaitlistWelcomeE
                                     }}
                                   />
                                 </a>
+                              </td>
+                              <td
+                                className="w-tag"
+                                align="right"
+                                style={{
+                                  ...type(14, 20, GREY),
+                                  letterSpacing: "-0.15px",
+                                  textAlign: "right",
+                                }}
+                              >
+                                {TAGLINE}
                               </td>
                             </tr>
                           </tbody>
@@ -410,8 +445,9 @@ export function WaitlistWelcomeEmail({ email, unsubscribeUrl }: WaitlistWelcomeE
                                 <div
                                   className="w-h1"
                                   style={{
-                                    ...type(28, 35, "#ffffff", 700),
+                                    ...type(28, 35, "#ffffff", 700, HEAD),
                                     letterSpacing: "-0.8px",
+                                    fontFeatureSettings: "'calt' 0",
                                   }}
                                 >
                                   Jesteś na waitliście Estats
@@ -512,17 +548,28 @@ export function WaitlistWelcomeEmail({ email, unsubscribeUrl }: WaitlistWelcomeE
 
                     <Foot>
                       Dostajesz tę wiadomość, bo ten adres zapisano na waitlistę na estats.pl.{" "}
-                      <a href={unsubscribeUrl} style={link}>
-                        Wypisz się jednym kliknięciem
-                      </a>
-                      .
+                      <span style={whole}>
+                        <a href={unsubscribeUrl} style={link}>
+                          Wypisz się jednym kliknięciem
+                        </a>
+                        .
+                      </span>
                       <br />
-                      &copy; {year} {COMPANY.name} / ul.&nbsp;Kraszewskiego 30/23,{" "}
-                      {COMPANY.postcode}
-                      &nbsp;{COMPANY.city} /{" "}
-                      <a href={`${SITE_URL}/prywatnosc`} style={link}>
-                        Polityka prywatności
-                      </a>
+                      {/* Three parts, each whole; the address one span, whose rule (PHONE) gives the
+                          link Gmail draws round it the foot's grey */}
+                      <span style={whole}>
+                        &copy; {year} {COMPANY.name}
+                      </span>{" "}
+                      /{" "}
+                      <span className="addr" style={whole}>
+                        ul. Kraszewskiego 30/23, {COMPANY.postcode} {COMPANY.city}
+                      </span>{" "}
+                      /{" "}
+                      <span style={whole}>
+                        <a href={`${SITE_URL}/prywatnosc`} style={link}>
+                          Polityka prywatności
+                        </a>
+                      </span>
                     </Foot>
 
                     <tr>
