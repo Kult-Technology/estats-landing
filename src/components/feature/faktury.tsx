@@ -544,7 +544,7 @@ export function InvoicesPage() {
             title: "Z Fakturami w Estats",
             items: [
               "Faktury z KSeF pobierają się same",
-              "Estats podpowiada flip i koszt",
+              "Estats podpowiada flipa i koszt",
               "Termin płatności przychodzi z faktury",
               "Lista pokazuje faktury po terminie",
             ],
@@ -569,7 +569,7 @@ export function InvoicesPage() {
           <Shot
             flip
             label="Propozycje"
-            title="Estats podpowiada flip i koszt"
+            title="Estats podpowiada flipa i koszt"
             text="Estats dopasowuje fakturę po ekipie, adresie, numerze zamówienia albo kwocie. Przy propozycji widzisz powody. Jedno kliknięcie ją przyjmuje."
           >
             <ProposalPicture />
@@ -634,7 +634,7 @@ export function InvoicesPage() {
             {
               icon: "zap",
               title: "Automat w wersji beta",
-              text: "Po włączeniu sam przypisuje faktury, które jednoznacznie wskazują flip.",
+              text: "Po włączeniu sam przypisuje faktury, które jednoznacznie wskazują flipa.",
             },
           ]}
         />

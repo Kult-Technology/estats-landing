@@ -1,13 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 
 import {
+  IconArrowRight,
   IconCalendarDue,
   IconChartLine,
   IconCheck,
   IconCheckbox,
   IconCoins,
   IconFolder,
+  IconMail,
   IconPlus,
   IconProductAgency,
   IconProductFlips,
@@ -17,19 +19,21 @@ import { SiteFooter } from "../components/site-footer";
 import { SiteNav } from "../components/site-nav";
 import { WORKSPACE, WorkspaceFace } from "../components/workspace-chip";
 import { joinWaitlist } from "../lib/api/waitlist.functions";
-import { COMPANY } from "../lib/company";
 import { pageHead } from "../lib/seo";
-import { APP_LOGIN_URL } from "../lib/site";
-import { flag } from "../lib/ui";
+import { APP_LOGIN_URL, HELP_URL } from "../lib/site";
+import { flag, prefersReducedMotion } from "../lib/ui";
+import { stylesheetReady } from "../lib/stylesheet";
 import pageCss from "../styles/pages/waitlista.css?url";
 
 export const Route = createFileRoute("/waitlista")({
+  // The page waits for its stylesheet before it is drawn (lib/stylesheet.ts)
+  loader: () => stylesheetReady(pageCss),
   head: () =>
     pageHead({
       path: "/waitlista",
       title: "Estats | Dołącz do listy oczekujących",
       description:
-        "Rejestracja w Estats rusza wkrótce. Dołącz do listy oczekujących, a zaproszenie przyjdzie e-mailem. Flipy, koszty, zespół i inwestorzy w jednym miejscu.",
+        "Trwają zamknięte testy Estats i wpuszczamy kolejne osoby. Dołącz do listy, a zaproszenie przyjdzie e-mailem. Flipy, koszty, zespół i inwestorzy w jednym miejscu.",
       crumb: "Lista oczekujących",
       stylesheet: pageCss,
     }),
@@ -38,6 +42,9 @@ export const Route = createFileRoute("/waitlista")({
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+// A piece of a view that rises in, the i-th after the view appears (see .wzv in waitlista.css)
+const rise = (i: number) => ({ "--i": i }) as CSSProperties;
+
 function WaitlistPage() {
   const emailRef = useRef<HTMLInputElement>(null);
   const [consent, setConsent] = useState(false);
@@ -45,6 +52,35 @@ function WaitlistPage() {
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
   const [sentTo, setSentTo] = useState("");
+  // The open view stepping out before the other one comes in, and the form coming back after a sign-up
+  const [leaving, setLeaving] = useState(false);
+  const [back, setBack] = useState(false);
+  const doneRef = useRef<HTMLHeadingElement>(null);
+
+  // Switches between the form and the confirmation: the open view steps out, then the other one rises
+  // in piece by piece, as ClickUp's waitlist confirmation takes the place of its form
+  const show = (confirmation: boolean) => {
+    const swap = () => {
+      setLeaving(false);
+      setSending(false);
+      setBack(!confirmation);
+      setDone(confirmation);
+    };
+    if (prefersReducedMotion()) return swap();
+    setLeaving(true);
+    window.setTimeout(swap, 180);
+  };
+
+  // The view that came in takes the focus, so a screen reader reads the confirmation out. On a phone
+  // the confirmation starts higher than the button that was pressed, so it is brought into view.
+  useEffect(() => {
+    if (done) {
+      const heading = doneRef.current;
+      heading?.focus({ preventScroll: true });
+      const top = heading?.getBoundingClientRect().top ?? 0;
+      if (top < 72) window.scrollTo({ top: window.scrollY + top - 96 });
+    } else if (back) emailRef.current?.focus({ preventScroll: true });
+  }, [done, back]);
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -63,19 +99,19 @@ function WaitlistPage() {
     setError("");
     try {
       await joinWaitlist({ data: { email } });
-      setSentTo(email);
-      setDone(true);
     } catch {
       setError("server");
-    } finally {
       setSending(false);
+      return;
     }
+    setSentTo(email);
+    show(true);
   };
 
   const startOver = () => {
-    setDone(false);
     setConsent(false);
     setError("");
+    show(false);
   };
 
   return (
@@ -408,17 +444,76 @@ function WaitlistPage() {
           </section>
           <section className="wzr">
             <div className="wzrc">
-              <h1>Dołącz do listy oczekujących</h1>
-              <p className="wzsub">
-                Rejestracja rusza wkrótce. Zaproszenie przyjdzie <em>e-mailem</em>.
-                <span>
-                  Masz już konto? <a href={APP_LOGIN_URL}>Zaloguj się</a>.
-                </span>
-              </p>
-              <div className="wzf">
-                {!done && (
-                  <>
-                    {" "}
+              {done ? (
+                // Each view keeps its own key, so the one coming in is drawn afresh and its pieces rise
+                // in again on every switch, not reused from the view that left
+                <div key="done" className="wzv wzok" role="status" data-out={flag(leaving)}>
+                  <h1 ref={doneRef} tabIndex={-1} data-rise="" style={rise(0)}>
+                    Jesteś na liście oczekujących
+                  </h1>
+                  <p className="wzsub" data-rise="" style={rise(1)}>
+                    Wpuszczamy kolejne osoby z listy. Zaproszenie przyjdzie <em>e-mailem</em>.
+                  </p>
+                  <span className="wzaddr" data-rise="" style={rise(2)}>
+                    <IconMail width="18" height="18" aria-hidden="true" />
+                    <b>{sentTo}</b>
+                  </span>
+                  <div className="wzf" data-rise="" style={rise(3)}>
+                    <p className="wzsh">Co dalej</p>
+                    <ol className="wzst">
+                      <li className="on" data-rise="" style={rise(4)}>
+                        <i>
+                          <IconCheck width="18" height="18" strokeWidth="2.4" aria-hidden="true" />
+                        </i>
+                        <div>
+                          <b>Zapis na liście</b>
+                          <span>Gotowe. Twój adres jest na liście.</span>
+                        </div>
+                      </li>
+                      <li data-rise="" style={rise(5)}>
+                        <i>2</i>
+                        <div>
+                          <b>Zaproszenie e-mailem</b>
+                          <span>Link działa 7 dni i otwiera się raz.</span>
+                        </div>
+                      </li>
+                      <li data-rise="" style={rise(6)}>
+                        <i>3</i>
+                        <div>
+                          <b>Start w Estats</b>
+                          <span>Zaproś zespół i przetestuj Estats!</span>
+                        </div>
+                      </li>
+                    </ol>
+                    <Link className="btn" to="/funkcje" data-rise="" style={rise(7)}>
+                      Zobacz wszystkie funkcje
+                      <IconArrowRight width="20" height="20" aria-hidden="true" />
+                    </Link>
+                    <button
+                      type="button"
+                      className="wzagain"
+                      onClick={startOver}
+                      data-rise=""
+                      style={rise(8)}
+                    >
+                      Zapisz inny adres
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div key="form" className="wzv" data-out={flag(leaving)} data-back={flag(back)}>
+                  <h1 data-rise="" style={rise(0)}>
+                    Dołącz do listy oczekujących
+                  </h1>
+                  <p className="wzsub" data-rise="" style={rise(1)}>
+                    Wpuszczamy kolejne osoby do zamkniętych testów.
+                    <br />
+                    Zaproszenie przyjdzie <em>e-mailem</em>.
+                    <span>
+                      Masz już konto? <a href={APP_LOGIN_URL}>Zaloguj się</a>.
+                    </span>
+                  </p>
+                  <div className="wzf" data-rise="" style={rise(2)}>
                     <form aria-label="Lista oczekujących" noValidate onSubmit={submit}>
                       <label className="wzlb" htmlFor="wz-mail">
                         Adres e-mail <i>*</i>
@@ -461,32 +556,12 @@ function WaitlistPage() {
                       <button type="submit" className="wzgo" disabled={sending} aria-busy={sending}>
                         {sending ? "Wysyłanie..." : "Dołącz do listy"}
                       </button>
-                    </form>{" "}
-                  </>
-                )}{" "}
-                {done && (
-                  <>
-                    {" "}
-                    <div className="wzdone" role="status">
-                      <i>
-                        <IconCheck width="26" height="26" strokeWidth="2.2" aria-hidden="true" />
-                      </i>
-                      <h2>Jesteś na liście</h2>
-                      <p>
-                        Zaproszenie wyślemy na adres <b>{sentTo}</b>, gdy ruszy rejestracja.
-                      </p>
-                      <Link className="wzgo" to="/">
-                        Wróć na stronę główną
-                      </Link>
-                      <button type="button" className="wzagain" onClick={startOver}>
-                        Zapisz inny adres
-                      </button>
-                    </div>{" "}
-                  </>
-                )}
-              </div>
+                    </form>
+                  </div>
+                </div>
+              )}
               <p className="wzhelp">
-                Potrzebujesz pomocy? <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+                <a href={HELP_URL}>Potrzebujesz pomocy?</a>
               </p>
             </div>
           </section>

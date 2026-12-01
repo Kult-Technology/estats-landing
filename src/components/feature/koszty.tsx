@@ -587,7 +587,7 @@ export function CostsPage() {
             {
               title: "KSeF",
               lead: "Faktury z KSeF trafiają do Estats same.",
-              text: "Estats pobiera faktury z KSeF i proponuje flip oraz pasujący koszt. Ty tylko zatwierdzasz.",
+              text: "Estats pobiera faktury z KSeF i proponuje flipa oraz pasujący koszt. Ty tylko zatwierdzasz.",
               size: [280, 177],
               media: <KsefPicture />,
             },

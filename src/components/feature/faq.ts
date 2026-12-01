@@ -140,7 +140,7 @@ export const FAQ = {
   ],
   szablony: [
     {
-      q: "Czy mogę zapisać istniejący flip jako szablon?",
+      q: "Czy mogę zapisać istniejącego flipa jako szablon?",
       a: "Nie. Szablon układasz ręcznie albo dodajesz gotowy z Centrum szablonów.",
     },
     {

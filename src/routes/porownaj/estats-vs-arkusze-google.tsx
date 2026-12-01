@@ -4,9 +4,12 @@ import { IconArrowRight, IconCheck, IconPlus } from "../../components/icons";
 import { SiteFooter } from "../../components/site-footer";
 import { SiteNav } from "../../components/site-nav";
 import { pageHead } from "../../lib/seo";
+import { stylesheetReady } from "../../lib/stylesheet";
 import pageCss from "../../styles/pages/porownaj.css?url";
 
 export const Route = createFileRoute("/porownaj/estats-vs-arkusze-google")({
+  // The page waits for its stylesheet before it is drawn (lib/stylesheet.ts)
+  loader: () => stylesheetReady(pageCss),
   head: () =>
     pageHead({
       path: "/porownaj/estats-vs-arkusze-google",
@@ -43,7 +46,7 @@ function VsSheetsPage() {
                   Zobacz porównanie
                 </a>
                 <span className="vsfree">
-                  <b>Rejestracja wkrótce.</b>Zaproszenie przyjdzie e-mailem.
+                  <b>Trwają zamknięte testy.</b>Wpuszczamy kolejne osoby.
                 </span>
               </div>
               <p className="vsnote">
@@ -383,7 +386,7 @@ function VsSheetsPage() {
                   <tr>
                     <th scope="row">
                       <b>Widok inwestora</b>
-                      <small>Co dostaje osoba, która finansuje flip.</small>
+                      <small>Co dostaje osoba, która finansuje flipa.</small>
                     </th>
                     <td className="vsE">
                       <b>
@@ -624,7 +627,7 @@ function VsSheetsPage() {
           <div className="vsw">
             <h2 className="vsl">Flip w liczbach, a nie w formułach</h2>
             <p className="vsp">
-              Policzmy na przykładzie: 5 flipów i 3 inwestorów. W arkuszu to karta na każdy flip,
+              Policzmy na przykładzie: 5 flipów i 3 inwestorów. W arkuszu to karta na każdego flipa,
               zestawienie zbiorcze i osobny plik dla każdego inwestora.
             </p>
             <div className="vsnum">
@@ -813,11 +816,15 @@ function VsSheetsPage() {
               <div className="vsstep">
                 <i>1</i>
                 <b>Dołącz do listy</b>
-                <span>Rejestracja rusza wkrótce. Zaproszenie przyjdzie e-mailem.</span>
+                <span>
+                  Wpuszczamy kolejne osoby do zamkniętych testów.
+                  <br />
+                  Zaproszenie przyjdzie e-mailem.
+                </span>
               </div>
               <div className="vsstep">
                 <i>2</i>
-                <b>Dodaj flip i budżet</b>
+                <b>Dodaj flipa i budżet</b>
                 <span>Zacznij od szablonu etapów i budżetu albo wpisz własne kategorie.</span>
               </div>
               <div className="vsstep">
@@ -888,7 +895,11 @@ function VsSheetsPage() {
             <h2>
               Zamień arkusz na aplikację, <span>która zna Twoje flipy.</span>
             </h2>
-            <p className="vsp">Rejestracja rusza wkrótce. Zaproszenie przyjdzie e-mailem.</p>{" "}
+            <p className="vsp">
+              Wpuszczamy kolejne osoby do zamkniętych testów.
+              <br />
+              Zaproszenie przyjdzie e-mailem.
+            </p>{" "}
             <Link className="btn" to="/waitlista">
               Dołącz do waitlisty
             </Link>

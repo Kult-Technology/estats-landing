@@ -4,9 +4,12 @@ import { IconCheck, IconCheckbox, IconCircleMinus, IconUsers, IconX } from "../.
 import { SiteFooter } from "../../components/site-footer";
 import { SiteNav } from "../../components/site-nav";
 import { pageHead } from "../../lib/seo";
+import { stylesheetReady } from "../../lib/stylesheet";
 import pageCss from "../../styles/pages/porownaj.css?url";
 
 export const Route = createFileRoute("/porownaj/estats-vs-kalendarz-google")({
+  // The page waits for its stylesheet before it is drawn (lib/stylesheet.ts)
+  loader: () => stylesheetReady(pageCss),
   head: () =>
     pageHead({
       path: "/porownaj/estats-vs-kalendarz-google",
@@ -43,7 +46,7 @@ function VsCalendarPage() {
                   Zobacz porównanie
                 </a>
                 <span className="vsfree">
-                  <b>Rejestracja wkrótce.</b>Zaproszenie przyjdzie e-mailem.
+                  <b>Trwają zamknięte testy.</b>Wpuszczamy kolejne osoby.
                 </span>
               </div>
               <p className="vsnote">
@@ -550,7 +553,11 @@ function VsCalendarPage() {
             <h2>
               Każdy termin flipa <span>z flipem w tle.</span>
             </h2>
-            <p className="vsp">Rejestracja rusza wkrótce. Zaproszenie przyjdzie e-mailem.</p>{" "}
+            <p className="vsp">
+              Wpuszczamy kolejne osoby do zamkniętych testów.
+              <br />
+              Zaproszenie przyjdzie e-mailem.
+            </p>{" "}
             <Link className="btn" to="/waitlista">
               Dołącz do waitlisty
             </Link>

@@ -12,9 +12,12 @@ import { SiteFooter } from "../components/site-footer";
 import { SiteNav } from "../components/site-nav";
 import { useReveal } from "../hooks/use-reveal";
 import { pageHead } from "../lib/seo";
+import { stylesheetReady } from "../lib/stylesheet";
 import pageCss from "../styles/pages/flipy.css?url";
 
 export const Route = createFileRoute("/flipy")({
+  // The page waits for its stylesheet before it is drawn (lib/stylesheet.ts)
+  loader: () => stylesheetReady(pageCss),
   head: () =>
     pageHead({
       path: "/flipy",

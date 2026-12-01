@@ -31,6 +31,7 @@ import {
 } from "../lib/seo";
 import { SIGNED_IN_REDIRECT } from "../lib/session-hint";
 import { CHANGELOG_URL } from "../lib/site";
+import { stylesheetReady } from "../lib/stylesheet";
 import pageCss from "../styles/pages/home.css?url";
 
 // The home page is the one Google ranks for the product's searches ("aplikacja do flipów"), so the
@@ -49,6 +50,8 @@ const VIEW_DURATION: Record<HeroView, number> = {
 };
 
 export const Route = createFileRoute("/")({
+  // The page waits for its stylesheet before it is drawn (lib/stylesheet.ts)
+  loader: () => stylesheetReady(pageCss),
   head: () => {
     const head = pageHead({
       path: "/",

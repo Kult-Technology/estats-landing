@@ -23,8 +23,11 @@ body{margin:0;background:#fff}
 /* A tap leaves no trace, as on ClickUp: no grey flash over what was tapped, and every hover and press
    effect sits inside @media (hover:hover), so it shows for a mouse only and never sticks after a tap */
 html{-webkit-tap-highlight-color:transparent}
+/* A plain link is blue and darkens on hover. :where() keeps the hover as weak as the plain rule, so a
+   link styled as a button, a card or a grey text link keeps its own colour under the pointer instead
+   of turning blue. Such a link sets its own hover where it wants one. */
 a{color:#005ecc;text-decoration:none}
-@media (hover:hover){a:hover{color:#0058c1}}
+@media (hover:hover){a:where(:hover){color:#0058c1}}
 
 /* ---------- base ---------- */
 .es{--accent:#0070f3;--ease:cubic-bezier(.2,.7,.2,1);--spring:cubic-bezier(.3,1.45,.5,1);position:relative;overflow-x:clip;background-color:#fff;transition:background-color .9s var(--ease);font-family:Inter,-apple-system,Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#202020;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}

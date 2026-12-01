@@ -15,9 +15,12 @@ import { SiteFooter } from "../components/site-footer";
 import { SiteNav } from "../components/site-nav";
 import { COMPANY } from "../lib/company";
 import { pageHead } from "../lib/seo";
+import { stylesheetReady } from "../lib/stylesheet";
 import pageCss from "../styles/pages/marka.css?url";
 
 export const Route = createFileRoute("/marka")({
+  // The page waits for its stylesheet before it is drawn (lib/stylesheet.ts)
+  loader: () => stylesheetReady(pageCss),
   head: () =>
     pageHead({
       path: "/marka",

@@ -16,9 +16,12 @@ import { COMPANY } from "../lib/company";
 import { pageHead } from "../lib/seo";
 import { CHANGELOG_URL } from "../lib/site";
 import { flag } from "../lib/ui";
+import { stylesheetReady } from "../lib/stylesheet";
 import pageCss from "../styles/pages/bezpieczenstwo.css?url";
 
 export const Route = createFileRoute("/bezpieczenstwo")({
+  // The page waits for its stylesheet before it is drawn (lib/stylesheet.ts)
+  loader: () => stylesheetReady(pageCss),
   head: () =>
     pageHead({
       path: "/bezpieczenstwo",
@@ -653,7 +656,7 @@ function SecurityPage() {
               <div className="sxdr">
                 <b>Goście</b>
                 <span>
-                  Gość widzi tylko flip lub inwestycję, którą mu udostępniono. Całej firmy nie da
+                  Gość widzi tylko flipa lub inwestycję, którą mu udostępniono. Całej firmy nie da
                   się udostępnić gościowi.
                 </span>
               </div>

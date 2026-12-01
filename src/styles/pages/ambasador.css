@@ -390,6 +390,7 @@ textarea.amin{height:80px;resize:none}
 .amck{display:flex;align-items:flex-start;gap:10px;margin-top:18px;font-size:13.5px;line-height:20px;color:#646464}
 .amck input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:#202020}
 .amck a{color:#333;text-decoration:underline;text-underline-offset:3px}
+@media (hover:hover){.amck a:hover{color:#202020}.amzc li a:hover{text-decoration-color:#202020}}
 .amgo{display:flex;align-items:center;justify-content:center;width:100%;height:48px;margin-top:20px;border:0;border-radius:12px;background:#202020;font-family:inherit;font-size:18px;line-height:24px;font-weight:650;letter-spacing:-.36px;color:#fff;cursor:pointer;transition:background-color .08s,transform .12s}
 .amgo[disabled]{cursor:default;opacity:.7}
 @media (hover:hover){.amgo:not([disabled]):hover{background:#000}.amgo:not([disabled]):active{transform:scale(.985)}.amchip:not([data-on="1"]):hover{box-shadow:inset 0 0 0 1px #b4b8c8}}

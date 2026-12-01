@@ -43,7 +43,7 @@ const CARDS: Card[] = [
   { label: "Napisz do nas", title: "Kontakt", action: "Zadaj pytanie", href: CONTACT_URL },
   { label: "Zobacz plany", title: "Cennik", action: "Porównaj plany", to: "/cennik" },
   {
-    label: "Rejestracja wkrótce",
+    label: "Trwają zamknięte testy",
     title: "Lista oczekujących",
     action: "Dołącz do waitlisty",
     to: "/waitlista",

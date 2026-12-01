@@ -18,7 +18,7 @@ export function ToolsThread() {
             <span className="g">- a z nimi czas i zysk</span>
           </h2>
           <p className="sub" data-rv="2">
-            Rozproszone narzędzia hamują każdy kolejny flip.
+            Rozproszone narzędzia hamują każdego kolejnego flipa.
           </p>
         </div>
         {/* On a phone the thread and its troubles keep their size and scroll sideways together, as

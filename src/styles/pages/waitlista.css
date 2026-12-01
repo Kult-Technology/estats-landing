@@ -90,6 +90,8 @@
 .wzrc{width:100%;max-width:600px;text-align:center}
 .wzrc h1{margin:0;font-family:"Plus Jakarta Sans",-apple-system,Roboto,Helvetica,Arial,sans-serif;font-size:40px;line-height:56px;font-weight:800;letter-spacing:-.8px;color:#333}
 .wzsub{margin:0 0 40px;font-family:"Plus Jakarta Sans",-apple-system,Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:30px;font-weight:500;color:#333}
+/* Lines of the subtitle even out, so no word is left alone on a phone */
+.wzsub{text-wrap:balance}
 .wzsub span{display:block;font-weight:400;color:#7c828d}
 .wzsub em{font-style:normal;white-space:nowrap}
 .wzsub a{color:#7c828d;text-decoration:underline;text-underline-offset:3px}
@@ -110,18 +112,44 @@
 .wzck[data-bad="1"]{color:#b42318}
 .wzgo{display:flex;align-items:center;justify-content:center;width:100%;height:48px;margin-top:22px;padding:12px 20px;border:0;border-radius:12px;background:#202020;box-shadow:0 1px 2px rgba(0,0,0,.05);font-family:inherit;font-size:18px;line-height:24px;font-weight:650;letter-spacing:-.36px;color:#fff;cursor:pointer;transition:background-color .08s,transform .12s}
 @media (hover:hover){.wzgo:hover{background:#000}.wzgo:active{transform:scale(.985)}}
-.wzdone{display:flex;flex-direction:column;align-items:center;padding:14px 0 8px;text-align:center;animation:wzin .42s cubic-bezier(.05,.7,.1,1) backwards}
-@keyframes wzin{from{opacity:0;transform:translateY(12px)}}
-.wzdone>i{display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin-bottom:16px;border-radius:50%;background:#e6f7ef;color:#08724f;animation:wzpop .35s cubic-bezier(.34,1.56,.64,1) .18s backwards}
+/* The confirmation after a sign-up takes the form's place, heading included, as ClickUp's waitlist
+   confirmation does: the address in a pill, then the next steps in the form's card */
+.wzok h1:focus{outline:0}
+.wzok .wzsub{margin:8px 0 0;text-wrap:balance}
+.wzaddr{display:inline-flex;align-items:center;gap:8px;max-width:100%;margin:20px 0 34px;padding:7px 14px 7px 11px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #e8e8ea,0 1px 2px rgba(0,0,0,.04);font-size:15px;line-height:22px;color:#646464}
+.wzaddr svg{flex:none;color:#838383}
+.wzaddr b{font-weight:600;color:#202020;overflow-wrap:anywhere;text-align:left}
+.wzok .wzf{padding:28px 32px}
+.wzsh{margin:0 0 6px;font-family:"Sometype Mono",ui-monospace,Menlo,monospace;font-size:13px;line-height:18px;font-weight:500;letter-spacing:.02em;text-transform:uppercase;color:#838383}
+.wzst{margin:0;padding:0;list-style:none}
+.wzst li{display:grid;grid-template-columns:32px 1fr;column-gap:14px;padding:14px 0}
+.wzst li+li{border-top:1px solid #ececee}
+.wzst i{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px #e8e8ea;font-style:normal;font-family:"Plus Jakarta Sans",-apple-system,Roboto,Helvetica,Arial,sans-serif;font-size:14px;font-weight:700;color:#838383}
+.wzst li.on i{background:#e6f7ef;box-shadow:none;color:#08724f}
+.wzst b{display:block;font-family:"Plus Jakarta Sans",-apple-system,Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:22px;font-weight:650;letter-spacing:-.02em;color:#202020}
+.wzst span{display:block;margin-top:2px;font-size:14px;line-height:20px;color:#646464}
+.wzst li.on span{color:#08724f}
+.wzok .btn{width:100%;margin-top:22px;gap:8px}
+.wzok .wzagain{display:block;margin:14px auto 0}
+/* Moving between the form and the confirmation: the open view steps out, the other rises in piece by
+   piece on ClickUp's ease and the green tick pops last. The form rises only when it comes back, never
+   on the page's first paint. */
+@media (prefers-reduced-motion:no-preference){
+.wzv[data-out="1"]{animation:wzout .18s ease-in forwards}
+.wzok [data-rise],.wzv[data-back="1"] [data-rise]{animation:wzrise .6s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i,0) * 70ms)}
+.wzst li.on i{animation:wzpop .5s cubic-bezier(.34,1.56,.64,1) .42s backwards}
+.wzst li.on i svg{animation:wzpop .4s cubic-bezier(.34,1.56,.64,1) .55s backwards}
+.wzst li.on span{animation:wzfade .4s ease-out .6s backwards}
+}
+@keyframes wzout{to{opacity:0;transform:translateY(-6px)}}
+@keyframes wzrise{from{opacity:0;transform:translateY(14px)}}
 @keyframes wzpop{from{opacity:0;transform:scale(.4)}}
-.wzdone h2{margin:0 0 6px;font-family:"Plus Jakarta Sans",-apple-system,Roboto,Helvetica,Arial,sans-serif;font-size:24px;line-height:32px;font-weight:800;letter-spacing:-.4px;color:#333}
-.wzdone p{margin:0;max-width:380px;font-size:15px;line-height:23px;color:#646464}
-.wzdone p b{font-weight:600;color:#202020;word-break:break-all}
-.wzdone .wzgo{width:auto;padding:12px 22px;text-decoration:none}
+@keyframes wzfade{from{opacity:0}}
 .wzagain{margin-top:14px;padding:0;border:0;background:none;font-family:inherit;font-size:13px;line-height:18px;color:#7c828d;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media (hover:hover){.wzagain:hover{color:#333}}
 .wzhelp{margin:22px 0 0;font-size:12px;line-height:18px;color:#838383}
 .wzhelp a{color:#646464;text-decoration:underline;text-underline-offset:3px}
+@media (hover:hover){.wzck a:hover,.wzhelp a:hover{color:#202020}}
 .wzwin,.wzcard,.wzbdg,.wztl span{opacity:1}
 
 .wzm[data-js="1"] .wzcard{animation:wzflt 7s ease-in-out infinite alternate}
@@ -140,6 +168,7 @@
 .wzl{order:2;padding:56px 20px 56px}
 .wzlc{zoom:.92}
 .wzf{padding:24px 20px 22px;border-radius:24px}
+.wzok .wzf{padding:22px 18px}
 }
 @media (max-width:640px){.wzlc{zoom:.74}}
 @media (max-width:520px){.wzlc{zoom:.6}.wzrc h1{font-size:28px;line-height:36px}}

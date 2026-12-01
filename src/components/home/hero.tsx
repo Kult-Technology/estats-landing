@@ -1050,7 +1050,8 @@ export function Hero({ view, onShowView, stageRef }: HeroProps) {
                           <b>Mateusz</b>
                           <small>17:20</small>
                           <p>
-                            Dodaję kolejny flip: <em>Mokotów 45/8</em>. Budżet remontu 105 000 zł.
+                            Dodaję kolejnego flipa: <em>Mokotów 45/8</em>. Budżet remontu 105 000
+                            zł.
                           </p>
                         </div>
                       </div>
@@ -1084,7 +1085,8 @@ export function Hero({ view, onShowView, stageRef }: HeroProps) {
                           <b>Mateusz</b>
                           <small>17:20</small>
                           <p>
-                            Dodaję kolejny flip: <em>Mokotów 45/8</em>. Budżet remontu 105 000 zł.
+                            Dodaję kolejnego flipa: <em>Mokotów 45/8</em>. Budżet remontu 105 000
+                            zł.
                           </p>
                         </div>
                       </div>
@@ -1207,7 +1209,8 @@ export function Hero({ view, onShowView, stageRef }: HeroProps) {
                           <b>Mateusz</b>
                           <small>17:20</small>
                           <p>
-                            Dodaję kolejny flip: <em>Mokotów 45/8</em>. Budżet remontu 105 000 zł.
+                            Dodaję kolejnego flipa: <em>Mokotów 45/8</em>. Budżet remontu 105 000
+                            zł.
                           </p>
                         </div>
                       </div>
@@ -1244,7 +1247,8 @@ export function Hero({ view, onShowView, stageRef }: HeroProps) {
                           <b>Mateusz</b>
                           <small>17:20</small>
                           <p>
-                            Dodaję kolejny flip: <em>Mokotów 45/8</em>. Budżet remontu 105 000 zł.
+                            Dodaję kolejnego flipa: <em>Mokotów 45/8</em>. Budżet remontu 105 000
+                            zł.
                           </p>
                         </div>
                       </div>
@@ -1354,7 +1358,7 @@ export function Hero({ view, onShowView, stageRef }: HeroProps) {
                   <div aria-hidden="true">
                     <div className="toast">
                       <IconCircleCheck width="15" height="15" aria-hidden="true" />
-                      Dodano flip Mokotów 45/8
+                      Dodano flipa Mokotów 45/8
                     </div>
                     <div className="cur cl">
                       <i />

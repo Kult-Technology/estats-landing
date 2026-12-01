@@ -39,9 +39,12 @@ import { applyToAmbassadorProgram } from "../lib/api/ambassador.functions";
 import { pageHead } from "../lib/seo";
 import { AMBASSADOR_RULES_URL, AMBASSADOR_URL, CONTACT_URL } from "../lib/site";
 import { flag, inView } from "../lib/ui";
+import { stylesheetReady } from "../lib/stylesheet";
 import pageCss from "../styles/pages/ambasador.css?url";
 
 export const Route = createFileRoute("/ambasador")({
+  // The page waits for its stylesheet before it is drawn (lib/stylesheet.ts)
+  loader: () => stylesheetReady(pageCss),
   head: () =>
     pageHead({
       path: "/ambasador",

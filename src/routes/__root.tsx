@@ -5,7 +5,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
-  useRouterState,
+  useMatches,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, useLayoutEffect, useState, type ReactNode } from "react";
@@ -16,6 +16,7 @@ import appCss from "../styles.css?url";
 import notFoundCss from "../styles/pages/not-found.css?url";
 import { NotFoundPage } from "../components/not-found";
 import { animateDetails } from "../lib/details-motion";
+import { switchStylesheet } from "../lib/stylesheet";
 import { prefersReducedMotion } from "../lib/ui";
 import {
   OG_IMAGE,
@@ -149,10 +150,10 @@ function RootShell({ children }: { children: ReactNode }) {
 
 // The stylesheets the pages on screen ask for, one href a line (a string, so the effect below runs
 // only when they change)
-const selectStylesheets = (state: {
-  matches: { links?: ({ rel?: string; href?: string } | undefined)[] }[];
-}) =>
-  state.matches
+const selectStylesheets = (
+  matches: { links?: ({ rel?: string; href?: string } | undefined)[] }[],
+) =>
+  matches
     .flatMap((match) => match.links ?? [])
     .flatMap((link) => (link?.rel === "stylesheet" && link.href ? [link.href] : []))
     .join("\n");
@@ -164,16 +165,17 @@ const pageStylesheets = new Set<string>();
 // out of the document once it has put it in. So after a move to another page the stylesheets of the
 // pages seen before still apply, and their rules clash with this page's (sizes, icons, alignment) until
 // a reload. A page stylesheet the pages on screen don't ask for is switched off here, and one asked for
-// again is switched back on, before the new page is painted. Stylesheets no page's head names are
-// left alone.
+// - again, or fetched ahead by its page's loader - is switched on, before the new page is painted
+// (lib/stylesheet.ts). Stylesheets no page's head names are left alone. It reads the router's matches
+// as the page outlet and the head do, so the switch lands in the same update that draws the new page.
 function useCurrentStylesheetsOnly() {
-  const wanted = useRouterState({ select: selectStylesheets });
+  const wanted = useMatches({ select: selectStylesheets });
   useLayoutEffect(() => {
     const hrefs = new Set(wanted.split("\n"));
     hrefs.forEach((href) => pageStylesheets.add(href));
     document.head.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]').forEach((link) => {
       const href = link.getAttribute("href") ?? "";
-      if (pageStylesheets.has(href)) link.disabled = !hrefs.has(href);
+      if (pageStylesheets.has(href)) switchStylesheet(link, hrefs.has(href));
     });
   }, [wanted]);
 }

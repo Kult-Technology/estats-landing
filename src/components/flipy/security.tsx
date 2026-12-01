@@ -18,7 +18,7 @@ export function Security() {
             </h2>
           </div>
           <p className="fy-aside">
-            Ty widzisz cały flip. Koordynator prowadzi etapy i zadania bez cen i zysku. Inwestor
+            Ty widzisz całego flipa. Koordynator prowadzi etapy i zadania bez cen i zysku. Inwestor
             widzi swój wkład i udział w zysku. Resztę włączasz mu w uprawnieniach.
           </p>
         </div>

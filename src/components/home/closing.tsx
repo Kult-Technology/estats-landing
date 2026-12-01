@@ -61,7 +61,9 @@ export function Closing() {
               color: "#ffffff",
             }}
           >
-            Rejestracja rusza wkrótce. Zaproszenie przyjdzie e-mailem.
+            Wpuszczamy kolejne osoby do zamkniętych testów.
+            <br />
+            Zaproszenie przyjdzie e-mailem.
           </p>
           <div data-rv="3">
             <Link className="btn btn-w" to="/waitlista">

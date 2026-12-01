@@ -364,7 +364,7 @@ function UsePicture() {
           </p>
           <p className="ft-c">
             <Box sq on />
-            Otwórz flip po dopisaniu
+            Otwórz flipa po dopisaniu
           </p>
           <p className="ft-mut" style={{ fontSize: 12, whiteSpace: "normal" }}>
             Szablon tylko dopisuje - nic nie nadpisze i nic nie usunie.
@@ -437,7 +437,7 @@ export function TemplatesPage() {
       <Hero
         label="Szablony w Estats"
         height={548}
-        title="Kolejny flip zaczynasz od gotowego planu."
+        title="Kolejnego flipa zaczynasz od gotowego planu."
         sub="Etapy remontu i kategorie budżetu zapisujesz raz jako szablon. W kolejnym flipie wczytujesz je jednym kliknięciem."
       >
         <TemplatesWindow />
@@ -549,7 +549,7 @@ export function TemplatesPage() {
 
       <Security />
       <Faq label="FAQ" title="Pytania o Szablony w Estats" items={FAQ.szablony} />
-      <Closing title="Zacznij kolejny flip od gotowego planu.">
+      <Closing title="Zacznij kolejnego flipa od gotowego planu.">
         <TemplatesWindow />
       </Closing>
     </Page>

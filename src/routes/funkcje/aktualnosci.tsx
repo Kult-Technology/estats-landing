@@ -3,11 +3,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { UpdatesPage } from "../../components/feature/aktualnosci";
 import { FAQ } from "../../components/feature/faq";
 import { pageHead } from "../../lib/seo";
+import { stylesheetReady } from "../../lib/stylesheet";
 import pageCss from "../../styles/pages/funkcje.css?url";
 
 // The title and the description are worded as the ClickUp page's this one is built on
 // (clickup.com/features/forms: "Online Form Builder with Task Routing and AI | ClickUp")
 export const Route = createFileRoute("/funkcje/aktualnosci")({
+  // The page waits for its stylesheet before it is drawn (lib/stylesheet.ts)
+  loader: () => stylesheetReady(pageCss),
   head: () =>
     pageHead({
       path: "/funkcje/aktualnosci",

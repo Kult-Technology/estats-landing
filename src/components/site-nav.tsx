@@ -588,8 +588,8 @@ export function SiteNav({ variant = "light" }: SiteNavProps) {
           <div className="nvcol nvcol-c d3">
             <p className="nvcap">Lista oczekujących</p>
             <Link className="nvcard" to="/waitlista">
-              <span className="nvct">Rejestracja rusza wkrótce</span>
-              <span className="nvcd">Zaproszenie przyjdzie e-mailem.</span>
+              <span className="nvct">Wpuszczamy kolejne osoby</span>
+              <span className="nvcd">Trwają zamknięte testy. Zaproszenie przyjdzie e-mailem.</span>
               <span className="nvcc">Dołącz do waitlisty →</span>
             </Link>
           </div>

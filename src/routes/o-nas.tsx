@@ -10,9 +10,12 @@ import { COMPANY } from "../lib/company";
 import { pageHead } from "../lib/seo";
 import { FEEDBACK_URL } from "../lib/site";
 import { flag, inView, prefersReducedMotion } from "../lib/ui";
+import { stylesheetReady } from "../lib/stylesheet";
 import pageCss from "../styles/pages/o-nas.css?url";
 
 export const Route = createFileRoute("/o-nas")({
+  // The page waits for its stylesheet before it is drawn (lib/stylesheet.ts)
+  loader: () => stylesheetReady(pageCss),
   head: () =>
     pageHead({
       path: "/o-nas",

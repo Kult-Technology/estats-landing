@@ -614,7 +614,7 @@ export function DiskPage() {
         <Row
           flip
           title="Szukasz po nazwie w całej firmie"
-          text="Wyszukiwarka znajduje pliki i foldery po nazwie albo po osobie, która je dodała. Przy wyniku widzisz flip i folder."
+          text="Wyszukiwarka znajduje pliki i foldery po nazwie albo po osobie, która je dodała. Przy wyniku widzisz flipa i folder."
         >
           <SearchPicture />
         </Row>

@@ -97,7 +97,7 @@ const FLIP: Category[] = [
         name: "Udostępnij",
         where: "Flip",
         icon: "share",
-        text: "Udostępnij flipa osobie, zespołowi albo gościowi z adresem e-mail. Gość widzi tylko ten flip.",
+        text: "Udostępnij flipa osobie, zespołowi albo gościowi z adresem e-mail. Gość widzi tylko tego flipa.",
       },
       {
         name: "Przenieś do inwestycji",
@@ -109,7 +109,7 @@ const FLIP: Category[] = [
         name: "Oś czasu",
         where: "Flipy",
         icon: "view-timeline",
-        text: "Zobacz każdy flip jako pasek między zakupem a sprzedażą i przesuń planowaną sprzedaż końcem paska.",
+        text: "Zobacz każdego flipa jako pasek między zakupem a sprzedażą i przesuń planowaną sprzedaż końcem paska.",
       },
     ],
   },
@@ -675,7 +675,7 @@ const DOCS: Category[] = [
         name: "Propozycje",
         where: "Faktury",
         icon: "bulb",
-        text: "Sprawdź, jaki flip i koszt podpowiada Estats i dlaczego. Zatwierdź propozycję przyciskiem Przyjmij.",
+        text: "Sprawdź, jakiego flipa i koszt podpowiada Estats i dlaczego. Zatwierdź propozycję przyciskiem Przyjmij.",
       },
       {
         name: "Nowy koszt z faktury",
@@ -735,7 +735,7 @@ const DOCS: Category[] = [
         name: "Przypisuj automatycznie",
         where: "Ustawienia firmy",
         icon: "zap",
-        text: "Włącz automatyczne przypisywanie, a Estats sam przypisze faktury jednoznacznie wskazujące flip. To wersja beta.",
+        text: "Włącz automatyczne przypisywanie, a Estats sam przypisze faktury jednoznacznie wskazujące flipa. To wersja beta.",
       },
     ],
   },
@@ -1701,7 +1701,7 @@ const INVESTOR: Category[] = [
     name: "Flipy i inwestycje",
     icon: "rail-flips",
     tone: "blue",
-    text: "Śledź każdy finansowany flip i inwestycję ze swoim wkładem i zyskiem. Dane przychodzą prosto od flippera.",
+    text: "Śledź każdego finansowanego flipa i inwestycję ze swoim wkładem i zyskiem. Dane przychodzą prosto od flippera.",
     features: [
       {
         name: "Flipy",

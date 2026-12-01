@@ -208,7 +208,7 @@ function Settled() {
 const STEPS = [
   {
     title: "Flipper zaprasza Cię do flipa",
-    text: "Wpisuje Twój wkład i wysyła Ci zaproszenie. Po przyjęciu od razu widzisz ten flip na swoim koncie.",
+    text: "Wpisuje Twój wkład i wysyła Ci zaproszenie. Po przyjęciu od razu widzisz tego flipa na swoim koncie.",
     Screen: Invite,
   },
   {

@@ -571,7 +571,7 @@ export function Closing() {
           na piechotę.
         </h2>
         <p className="fy-sub" data-rv="1">
-          Poprowadź kolejny flip w Estats. Koszty i etapy. Zespół i zysk. Wszystko w jednej
+          Poprowadź kolejnego flipa w Estats. Koszty i etapy. Zespół i zysk. Wszystko w jednej
           aplikacji.
         </p>
         <div className="fy-end-b" data-rv="1">

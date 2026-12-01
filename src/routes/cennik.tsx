@@ -5,9 +5,12 @@ import { SiteFooter } from "../components/site-footer";
 import { SiteNav } from "../components/site-nav";
 import { pageHead } from "../lib/seo";
 import { CONTACT_URL } from "../lib/site";
+import { stylesheetReady } from "../lib/stylesheet";
 import pageCss from "../styles/pages/cennik.css?url";
 
 export const Route = createFileRoute("/cennik")({
+  // The page waits for its stylesheet before it is drawn (lib/stylesheet.ts)
+  loader: () => stylesheetReady(pageCss),
   head: () =>
     pageHead({
       path: "/cennik",
@@ -48,7 +51,7 @@ const QUESTIONS = [
   },
   {
     q: "Kiedy mogę zacząć?",
-    a: "Rejestracja rusza wkrótce. Dołącz do listy oczekujących - zaproszenie przyjdzie e-mailem.",
+    a: "Gdy dostaniesz zaproszenie. Trwają zamknięte testy i wpuszczamy kolejne osoby z listy oczekujących.",
   },
 ];
 
@@ -110,7 +113,11 @@ function PricingPage() {
                 </a>
               </div>
             </div>
-            <p className="cennote">Rejestracja rusza wkrótce. Zaproszenie przyjdzie e-mailem.</p>
+            <p className="cennote">
+              Wpuszczamy kolejne osoby do zamkniętych testów.
+              <br />
+              Zaproszenie przyjdzie e-mailem.
+            </p>
           </div>
         </div>
 

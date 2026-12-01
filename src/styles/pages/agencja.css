@@ -113,7 +113,6 @@
 .ag-gl li{display:flex;align-items:flex-start;gap:9px;font-size:15px;line-height:22px;letter-spacing:-.2px;font-weight:500;color:#e2e2e2}
 .ag-gl svg{flex:none;margin-top:3px;color:var(--gr)}
 .ag-act{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:24px}
-.ag-act small{font-size:13px;line-height:18px;color:#8a8a8a}
 .ag-thread{width:min(100%,440px);margin-top:28px}
 .ag-th{display:flex;flex-direction:column;align-items:center;margin-bottom:12px;transform:translateX(-48px)}
 .ag-tha{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#1c1c1e;box-shadow:0 4px 16px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.35)}

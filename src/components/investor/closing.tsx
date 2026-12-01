@@ -170,7 +170,11 @@ export function Closing() {
           </b>
         </div>
         <h2>Zobacz swoje inwestycje w&nbsp;jednym miejscu</h2>
-        <p className="iw-lede">Rejestracja rusza wkrótce. Zaproszenie przyjdzie e-mailem.</p>
+        <p className="iw-lede">
+          Wpuszczamy kolejne osoby do zamkniętych testów.
+          <br />
+          Zaproszenie przyjdzie e-mailem.
+        </p>
         <Link className="iw-btn" to="/waitlista">
           Dołącz do waitlisty
           <IconArrowSmall width="14" height="14" aria-hidden="true" />

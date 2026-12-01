@@ -115,7 +115,6 @@ export function Hero() {
             Zacznij. ZA DARMO
             <IconArrowSmall width="14" height="14" aria-hidden="true" />
           </Link>
-          <small>Zaproszenie przyjdzie e-mailem.</small>
         </div>
         <Thread />
       </div>

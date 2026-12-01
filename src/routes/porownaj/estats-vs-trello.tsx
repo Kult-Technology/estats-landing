@@ -4,9 +4,12 @@ import { IconCheck, IconCircleMinus, IconEye, IconX } from "../../components/ico
 import { SiteFooter } from "../../components/site-footer";
 import { SiteNav } from "../../components/site-nav";
 import { pageHead } from "../../lib/seo";
+import { stylesheetReady } from "../../lib/stylesheet";
 import pageCss from "../../styles/pages/porownaj.css?url";
 
 export const Route = createFileRoute("/porownaj/estats-vs-trello")({
+  // The page waits for its stylesheet before it is drawn (lib/stylesheet.ts)
+  loader: () => stylesheetReady(pageCss),
   head: () =>
     pageHead({
       path: "/porownaj/estats-vs-trello",
@@ -43,7 +46,7 @@ function VsTrelloPage() {
                   Zobacz porównanie
                 </a>
                 <span className="vsfree">
-                  <b>Rejestracja wkrótce.</b>Zaproszenie przyjdzie e-mailem.
+                  <b>Trwają zamknięte testy.</b>Wpuszczamy kolejne osoby.
                 </span>
               </div>
               <p className="vsnote">
@@ -678,7 +681,11 @@ function VsTrelloPage() {
             <h2>
               Wszystko, czego potrzebuje flip. <span>Nie tylko zadania.</span>
             </h2>
-            <p className="vsp">Rejestracja rusza wkrótce. Zaproszenie przyjdzie e-mailem.</p>{" "}
+            <p className="vsp">
+              Wpuszczamy kolejne osoby do zamkniętych testów.
+              <br />
+              Zaproszenie przyjdzie e-mailem.
+            </p>{" "}
             <Link className="btn" to="/waitlista">
               Dołącz do waitlisty
             </Link>

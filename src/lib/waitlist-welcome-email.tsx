@@ -363,7 +363,7 @@ export function WaitlistWelcomeEmail({ email, unsubscribeUrl }: WaitlistWelcomeE
                               <td align="left">
                                 <a href={HOME}>
                                   <img
-                                    src={`${APP_IMAGES}/logo.png`}
+                                    src={`${APP_IMAGES}/logo-filled.png`}
                                     width="112"
                                     height="35"
                                     alt="Estats"
@@ -555,7 +555,7 @@ export function WaitlistWelcomeEmail({ email, unsubscribeUrl }: WaitlistWelcomeE
                             <tr>
                               <td align="left" valign="middle">
                                 <img
-                                  src={`${APP_IMAGES}/logo-grey.png`}
+                                  src={`${APP_IMAGES}/logo-grey-filled.png`}
                                   width="80"
                                   height="25"
                                   alt="Estats"
