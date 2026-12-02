@@ -28,7 +28,7 @@
 .tk-pic{position:absolute;left:0;top:0;width:100%;height:100%}
 .tk-cord{position:absolute;left:0;top:0;width:100%;height:58%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .tk-cord img{position:absolute;left:0;top:-6.05cqw;width:100%;height:auto;display:block;filter:saturate(.22) brightness(1.03)}
-.tk-lines{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.tk-lines{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;-webkit-mask-image:linear-gradient(transparent 52.5%,#000 62.5%,#000 89.5%,transparent);mask-image:linear-gradient(transparent 52.5%,#000 62.5%,#000 89.5%,transparent)}
 .tk-tile{position:absolute;width:3.6cqw;height:3.6cqw;margin:-1.8cqw 0 0 -1.8cqw;border-radius:27%;background:linear-gradient(#fff,#f7f8fa);box-shadow:0 0 0 1px rgba(0,0,0,.05),0 1.1cqw 2cqw -.6cqw rgba(20,30,60,.3),0 .15cqw .3cqw rgba(20,30,60,.06),inset 0 1px 0 #fff;display:flex;align-items:center;justify-content:center}
 .tk-tile img{width:56%;height:56%;object-fit:contain;display:block}
 .tk-ask{position:absolute;translate:-50% -50%;padding:.62em 1.05em;border-radius:.85em;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 1cqw 2cqw -.8cqw rgba(20,30,60,.32);font-size:1.18cqw;line-height:1.25;font-weight:500;letter-spacing:-.01em;color:#202020;white-space:nowrap}

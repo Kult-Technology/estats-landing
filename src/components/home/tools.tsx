@@ -28,7 +28,8 @@ const ASKS: { text: string; x: number; y: number }[] = [
 ];
 
 // Each trouble's column starts under the left of its knot; its line leaves the knot's foot and runs down
-// the column's edge
+// the column's edge. The lines are one plain colour, faded at both ends by the drawing's mask (home.css):
+// Safari on an iPhone drew nothing at all for a line painted with a gradient.
 const TROUBLES: { x: number; from: [number, number]; title: string; text: ReactNode }[] = [
   {
     x: 9,
@@ -106,14 +107,6 @@ export function ToolsThread() {
                 aria-hidden="true"
                 focusable="false"
               >
-                <defs>
-                  <linearGradient id="tk-fade" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stopColor="#e1e4e8" stopOpacity="0" />
-                    <stop offset=".22" stopColor="#e1e4e8" />
-                    <stop offset=".78" stopColor="#e1e4e8" />
-                    <stop offset="1" stopColor="#e1e4e8" stopOpacity="0" />
-                  </linearGradient>
-                </defs>
                 {TROUBLES.map((t) => {
                   const x = (t.x / 100) * W;
                   const fx = (t.from[0] / 100) * W;
@@ -124,7 +117,7 @@ export function ToolsThread() {
                       key={t.title}
                       d={`M${fx} ${fy}L${x} ${turn}L${x} ${H}`}
                       fill="none"
-                      stroke="url(#tk-fade)"
+                      stroke="#e1e4e8"
                       strokeWidth="1"
                       vectorEffect="non-scaling-stroke"
                     />

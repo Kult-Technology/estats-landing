@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 import { nb } from "../../lib/text";
-import { flag, inView, prefersReducedMotion } from "../../lib/ui";
+import { flag, inView, prefersReducedMotion, TOUCH } from "../../lib/ui";
 import {
   IconCalendarDue,
   IconChevronDown,
@@ -470,7 +470,7 @@ export function Questions() {
   const ref = useRef<HTMLDivElement>(null);
   const threadRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(0);
-  // The server draws the first thread whole; with script it starts from nothing
+  // The server draws the first thread whole; with script on a wide screen it starts from nothing
   const [view, setView] = useState({ shown: STORIES[0].lines.length, typing: false });
   const [held, setHeld] = useState(false);
   const clock = useRef({ t: 0, open: 0, held: false });
@@ -481,7 +481,16 @@ export function Questions() {
       return;
     }
     const c = clock.current;
-    setView({ shown: 0, typing: false });
+    if (window.matchMedia(TOUCH).matches) {
+      // On a touch screen the first thread stays as the server drew it, whole, and the walk goes on from
+      // its last line once the panel is in view: a panel that came in empty and then filled read as a
+      // flash on a phone (use-reveal.ts)
+      const first = STORIES[0];
+      c.t = first.lines[first.lines.length - 1].at;
+      ref.current?.style.setProperty("--p", (c.t / first.length).toFixed(3));
+    } else {
+      setView({ shown: 0, typing: false });
+    }
     const timer = setInterval(() => {
       const root = ref.current;
       if (c.held || !root || !inView(root, 0.85)) return;

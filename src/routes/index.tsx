@@ -89,12 +89,11 @@ export const Route = createFileRoute("/")({
 function Home() {
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const sceneRef = useRef<HTMLDivElement>(null);
   const bleedRef = useRef<HTMLDivElement>(null);
 
   useReveal(rootRef, { threshold: 0.06, rootMargin: "0px 0px -4% 0px" });
   useStageScale(stageRef);
-  useScrollScenes({ rootRef, sceneRef, stageRef, bleedRef });
+  useScrollScenes({ rootRef, stageRef, bleedRef });
 
   // The other pages link to sections of this one (/#cena, /#role). The router's scroll restoration
   // leaves the page at the top, so the jump to the section is made once the page is on screen. Links
@@ -130,7 +129,7 @@ function Home() {
       <Hero stageRef={stageRef} />
       <ToolsThread />
       <Features />
-      <Team sceneRef={sceneRef} />
+      <Team />
       <Numbers />
       <Security bleedRef={bleedRef} />
       <Roles />

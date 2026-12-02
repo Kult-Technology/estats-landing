@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import type { Ref } from "react";
 
 import {
   IconCursorSmall,
@@ -9,7 +8,7 @@ import {
   IconStatusPlanned,
 } from "../icons";
 
-export function Team({ sceneRef }: { sceneRef: Ref<HTMLDivElement> }) {
+export function Team() {
   return (
     <section id="zespol" style={{ padding: "0 20px 150px", scrollMarginTop: "80px" }}>
       <div
@@ -42,7 +41,7 @@ export function Team({ sceneRef }: { sceneRef: Ref<HTMLDivElement> }) {
           </a>
         </div>
       </div>
-      <div className="team" data-es-scene="1" ref={sceneRef}>
+      <div className="team">
         <div className="teambg" aria-hidden="true">
           <svg className="grain">
             <rect width="100%" height="100%" filter="url(#esgrain)" />

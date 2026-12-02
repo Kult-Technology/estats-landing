@@ -4,8 +4,6 @@ import { prefersReducedMotion } from "../../lib/ui";
 
 type ScrollScenes = {
   rootRef: RefObject<HTMLElement | null>;
-  // The floating 3D stack in "Flipuj w zespole": it rises (--st) and fans out (--sp) as it scrolls in
-  sceneRef: RefObject<HTMLElement | null>;
   // The product window in the hero: --mp is how far it has risen into view
   stageRef: RefObject<HTMLElement | null>;
   // The dark security band: --bleed takes it from a card to full width while it fills the window
@@ -16,7 +14,7 @@ const clamp = (v: number) => Math.max(0, Math.min(1, v));
 
 // The home page's scroll-linked motion. Every value eases towards its target on animation frames
 // and the loop stops once everything has settled, to start again on the next scroll.
-export function useScrollScenes({ rootRef, sceneRef, stageRef, bleedRef }: ScrollScenes) {
+export function useScrollScenes({ rootRef, stageRef, bleedRef }: ScrollScenes) {
   useEffect(() => {
     const root = rootRef.current;
     if (!root || prefersReducedMotion()) return;
@@ -34,25 +32,17 @@ export function useScrollScenes({ rootRef, sceneRef, stageRef, bleedRef }: Scrol
 
     // -1: not measured yet. Each value starts where it belongs, so a page restored mid-way on reload
     // is drawn in place rather than easing into it
-    const current = { sp: -1, st: -1, mp: -1, bleed: -1 };
+    const current = { mp: -1, bleed: -1 };
     let gutter = -1;
     let frame = 0;
 
     const tick = () => {
       const vh = window.innerHeight || 800;
-      const scene = sceneRef.current;
       const stage = stageRef.current;
       const bleed = bleedRef.current;
-      let sp = 0;
-      let st = 1;
       let mp = 1;
       let r: DOMRect;
 
-      if (scene) {
-        r = scene.getBoundingClientRect();
-        sp = clamp((vh * 0.55 - r.top) / (vh * 0.8));
-        st = clamp((vh - r.top) / (vh * 0.62));
-      }
       if (stage) {
         r = stage.getBoundingClientRect();
         mp = clamp((vh - r.top) / (vh * 0.3));
@@ -82,19 +72,11 @@ export function useScrollScenes({ rootRef, sceneRef, stageRef, bleedRef }: Scrol
         bleed.style.setProperty("--bleed", current.bleed.toFixed(4));
       }
 
-      if (current.sp < 0) current.sp = sp;
       if (current.mp < 0) current.mp = mp;
-      if (current.st < 0) current.st = st;
-      current.sp += (sp - current.sp) * 0.12;
-      current.st += (st - current.st) * 0.12;
       current.mp += (mp - current.mp) * 0.14;
       // Once risen, the window lies exactly flat: a tilt of a thousandth would still blur its text
       if (Math.abs(mp - current.mp) < 0.001) current.mp = mp;
 
-      if (scene) {
-        scene.style.setProperty("--sp", current.sp.toFixed(4));
-        scene.style.setProperty("--st", current.st.toFixed(4));
-      }
       if (stage) stage.style.setProperty("--mp", current.mp.toFixed(4));
 
       for (const p of parallax) {
@@ -107,11 +89,7 @@ export function useScrollScenes({ rootRef, sceneRef, stageRef, bleedRef }: Scrol
         }
       }
 
-      const settled =
-        Math.abs(sp - current.sp) < 0.001 &&
-        Math.abs(st - current.st) < 0.001 &&
-        Math.abs(mp - current.mp) < 0.001 &&
-        Math.abs(bt - current.bleed) < 0.001;
+      const settled = Math.abs(mp - current.mp) < 0.001 && Math.abs(bt - current.bleed) < 0.001;
       frame = settled ? 0 : requestAnimationFrame(tick);
     };
 
@@ -127,7 +105,7 @@ export function useScrollScenes({ rootRef, sceneRef, stageRef, bleedRef }: Scrol
       window.removeEventListener("scroll", wake, { capture: true });
       window.removeEventListener("resize", wake);
     };
-  }, [rootRef, sceneRef, stageRef, bleedRef]);
+  }, [rootRef, stageRef, bleedRef]);
 }
 
 // The product window is drawn at 1080 px and scaled to the width it gets (--ws)

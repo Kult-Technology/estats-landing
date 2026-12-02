@@ -4,17 +4,16 @@ import { prefersReducedMotion, TOUCH } from "../lib/ui";
 
 type RevealOptions = { threshold?: number; rootMargin?: string };
 
-// On a touch screen the blocks are not faded in at all (each page's stylesheet keeps them drawn under
-// TOUCH): Safari pushed along by a thumb painted a block that started fading mid-scroll only once the
-// scrolling stopped, so a section sat as an empty space and then appeared at once, its motion already
-// over. What still moves there is inside the blocks - the pieces of a dashboard, the tiles of a picture -
-// and they are started a tenth of a screen before they arrive, so they are moving as they come into view.
-const TOUCH_REVEAL: IntersectionObserverInit = { threshold: 0, rootMargin: "0px 0px 10% 0px" };
-
 // Scroll reveal: an element marked data-rv rises into place the first time it comes into view (the
 // stylesheet's part) and gets data-in, which also sets off the motion inside it. The stylesheet hides such
 // elements only under [data-js], which is set here, so without script (or with reduced motion) the page is
 // simply shown as it is.
+//
+// On a touch screen nothing waits for the scroll, as on ClickUp's phone pages: every block gets data-in at
+// once, so the motion inside it is already running when the page loads (each page's stylesheet keeps the
+// blocks themselves drawn under TOUCH). Safari pushed along by a thumb repaints late whatever starts to
+// change mid-scroll: the cards of "Flipuj w zespole" went blank as their hundred loops started on arrival,
+// and came back only once the scrolling slowed.
 export function useReveal(
   rootRef: RefObject<HTMLElement | null>,
   { threshold = 0.08, rootMargin = "0px 0px -5% 0px" }: RevealOptions = {},
@@ -23,7 +22,19 @@ export function useReveal(
     const root = rootRef.current;
     if (!root || prefersReducedMotion() || !("IntersectionObserver" in window)) return;
 
-    const touch = window.matchMedia(TOUCH).matches;
+    if (window.matchMedia(TOUCH).matches) {
+      const start = () => {
+        for (const el of root.querySelectorAll("[data-rv]:not([data-in])"))
+          el.setAttribute("data-in", "1");
+      };
+      start();
+      root.setAttribute("data-js", "1");
+      // Parts drawn later - a tab switched in - start as they appear
+      const added = new MutationObserver(start);
+      added.observe(root, { childList: true, subtree: true });
+      return () => added.disconnect();
+    }
+
     let reported = false;
     const observer = new IntersectionObserver(
       (entries) => {
@@ -34,7 +45,7 @@ export function useReveal(
           observer.unobserve(entry.target);
         }
       },
-      touch ? TOUCH_REVEAL : { threshold, rootMargin },
+      { threshold, rootMargin },
     );
     const watch = () => {
       for (const el of root.querySelectorAll("[data-rv]:not([data-in]):not([data-ob])")) {
