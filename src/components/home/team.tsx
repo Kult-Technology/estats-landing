@@ -27,8 +27,8 @@ export function Team({ sceneRef }: { sceneRef: Ref<HTMLDivElement> }) {
           Flipuj w zespole. <span className="g">Skaluj bez chaosu.</span>
         </h2>
         <p className="sub" data-rv="2" style={{ maxWidth: "650px" }}>
-          Jeden flip to kilka osób: flipper, koordynator, sprzedawca i inwestor. Estats daje im
-          wspólne miejsce pracy - i pozwala prowadzić więcej flipów naraz.
+          Jeden flip to kilka osób: flipper, koordynator, sprzedawca i&nbsp;inwestor. W&nbsp;Estats
+          pracują w&nbsp;jednym miejscu, więc prowadzisz więcej flipów naraz.
         </p>
         <div
           data-rv="3"
@@ -373,7 +373,7 @@ export function Team({ sceneRef }: { sceneRef: Ref<HTMLDivElement> }) {
               <p className="zgeb">
                 <span>[ Zespół ]</span>
                 <em>
-                  <i />4 osoby w flipie
+                  <i />4 osoby we flipie
                 </em>
               </p>
               <p className="zgar zgar0">
@@ -541,10 +541,10 @@ export function Team({ sceneRef }: { sceneRef: Ref<HTMLDivElement> }) {
                   <IconStatusDone className="zgk" />
                 </i>
                 <b>
-                  Wypłata po akcie
+                  Wypłata inwestora
                   <s />
                 </b>
-                <small>29 gru</small>
+                <small>22 gru</small>
               </p>
             </div>
           </div>

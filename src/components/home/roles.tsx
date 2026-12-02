@@ -80,10 +80,10 @@ export function Roles() {
           }}
         >
           <h2 className="h2" data-rv="1">
-            Skrojony na miarę Twojej pracy
+            Dla każdego, kto zarabia na nieruchomościach
           </h2>
           <p className="sub" data-rv="2">
-            Flipy, inwestycje, pośrednictwo czy deweloperka - wybierz, czym się zajmujesz.
+            Wybierz swoją rolę i&nbsp;zobacz, co zyskasz.
           </p>
           <div
             ref={tabsRef}
@@ -133,15 +133,13 @@ export function Roles() {
               }}
             >
               <h3 className="rpt">
-                Prowadź więcej flipów, <span className="g">bez chaosu</span>
+                Wszystkie flipy <span className="g">w&nbsp;jednym przeglądzie</span>
               </h3>
-              <p className="rpp">
-                Kapitał, budżety i terminy wszystkich flipów w jednym przeglądzie.
-              </p>
+              <p className="rpp">Kapitał, budżety i&nbsp;terminy masz na jednym ekranie.</p>
               <div className="rep">
                 <span className="eb">Zastępuje</span>
                 <span className="mp">Excel</span>
-                <span className="mp">Komunikatory</span>
+                <span className="mp">WhatsApp</span>
                 <span className="mp">Segregatory</span>
               </div>
               <Link
@@ -353,8 +351,8 @@ export function Roles() {
                 Sprzedawaj szybciej, <span className="g">całym zespołem</span>
               </h3>
               <p className="rpp">
-                Klienci, prezentacje, rezerwacje i prowizje w jednym miejscu - dla biura
-                nieruchomości i każdego sprzedawcy.
+                Biuro i&nbsp;każdy sprzedawca mają klientów, prezentacje, rezerwacje i&nbsp;prowizje
+                w&nbsp;jednym miejscu.
               </p>
               <div className="rep">
                 <span className="eb">Zastępuje</span>
@@ -440,8 +438,8 @@ export function Roles() {
                 Estats Deweloper, <span className="g">lokal po lokalu</span>
               </h3>
               <p className="rpp">
-                Przestrzeń dla deweloperów i firm, które wykańczają wiele lokali naraz, będzie
-                dostępna już niedługo.
+                Wkrótce udostępnimy Estats deweloperom i&nbsp;firmom, które wykańczają wiele lokali
+                naraz.
               </p>
               <Link
                 className="btn btn-sm"

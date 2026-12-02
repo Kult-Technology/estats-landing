@@ -16,7 +16,7 @@ import {
 } from "./sheet-kit";
 import { App, Box, Chip, Ic, Ksef, Pill, Thumb, Tr, Views, type Tone } from "./ui";
 
-// /funkcje/faktury, built on clickup.com/features/sheets: the centred hero, before/after, four rows with
+// /funkcjonalnosci/faktury, built on clickup.com/features/sheets: the centred hero, before/after, four rows with
 // pictures in grey cards, one feature in a card of its own (ClickUp's is its AI reading a sheet; here the
 // whole invoice as Estats reads it), the grid of six, "which one do I need", the rest of Estats, questions
 // and the black closing card. The invoices are those of Mokotów 12/3's costs on the Koszty page.
@@ -665,7 +665,7 @@ export function InvoicesPage() {
           label="Część Estats"
           title="Faktury to dopiero początek"
           text="Faktura trafia do kosztu, koszt do budżetu, a budżet do prognozy zysku flipa. Wszystko poniżej działa razem z Fakturami."
-          self="/funkcje/faktury"
+          self="/funkcjonalnosci/faktury"
         />
       </XSec>
 

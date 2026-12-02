@@ -23,7 +23,7 @@ import {
 
 export function Features() {
   return (
-    <section id="funkcje" style={{ padding: "0 0 150px", scrollMarginTop: "80px" }}>
+    <section id="funkcjonalnosci" style={{ padding: "0 0 150px", scrollMarginTop: "80px" }}>
       <div className="w" style={{ paddingBottom: "48px" }}>
         <div
           style={{
@@ -40,7 +40,7 @@ export function Features() {
             Flipy, inwestorzy i sprzedaż <span className="g">w Estats</span>
           </h2>
           <p className="sub" data-rv="2">
-            Jedna przestrzeń zastępuje Excela, komunikatory i foldery.
+            Ponad 40 funkcjonalności zastępuje Excela, WhatsAppa i&nbsp;foldery.
           </p>
         </div>
       </div>

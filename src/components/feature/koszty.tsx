@@ -3,7 +3,7 @@ import { Banner, Bento, Faq, Head, Hero, Page, Sec, SideNav, Tabs } from "./kit"
 import { zl } from "./data";
 import { App, Box, Chip, Fit, Ic, Ksef, Pill, Prog, Tr, Views, type IcName, type Tone } from "./ui";
 
-// /funkcje/koszty-i-budzet, built on clickup.com/features/views: the hero, a picture with tabs, five cards
+// /funkcjonalnosci/koszty-i-budzet, built on clickup.com/features/views: the hero, a picture with tabs, five cards
 // with a picture at the foot, four articles with a pinned list of them, the dark card. ClickUp's page also
 // has reviews and blog posts; Estats has neither to show, so they are left out. The figures are the /flipy
 // example: Mokotów 12/3 with an 83 000 zł renovation budget and 48 300 zł spent, the floors 1 100 zł over.

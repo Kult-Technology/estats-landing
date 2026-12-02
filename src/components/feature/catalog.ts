@@ -1,6 +1,6 @@
 import type { IcName } from "./icons";
 
-// Every feature of Estats for /funkcje, grouped as ClickUp's All features page groups its own: areas (the
+// Every feature of Estats for /funkcjonalnosci, grouped as ClickUp's All features page groups its own: areas (the
 // hero's cards), categories (a row each) and features (a card each). Checked in the app's code
 // (~/Documents/PyCharm/estats) on 2026-11-30; only what works today is listed. A feature's name is the
 // app's own label where it has one; "where" is the place in the app it lives.

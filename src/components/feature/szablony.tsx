@@ -30,7 +30,7 @@ import {
   type Who,
 } from "./ui";
 
-// /funkcje/szablony, built on clickup.com/features/whiteboards: hero, three rows, the dark card, two rows
+// /funkcjonalnosci/szablony, built on clickup.com/features/whiteboards: hero, three rows, the dark card, two rows
 // (ClickUp's are about its AI; here the two places a template is at hand inside a flip), the grid of six,
 // the rest of Estats, security, questions, the closing card.
 // Checked in the app (features/templates, 2026-11-29): four kinds - Szablon flipa (stages and budget
@@ -544,7 +544,7 @@ export function TemplatesPage() {
 
       <Sec>
         <Head title="Szablony to dopiero początek" />
-        <Platform self="/funkcje/szablony" />
+        <Platform self="/funkcjonalnosci/szablony" />
       </Sec>
 
       <Security />

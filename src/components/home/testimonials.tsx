@@ -15,7 +15,8 @@ export function Testimonials() {
           }}
         >
           <h2 className="h2" data-rv="1" style={{ maxWidth: "720px" }}>
-            Sprawdzone przez tych, <span className="g">którzy flipują na co dzień</span>
+            W&nbsp;Estats pracują{" "}
+            <span className="g">flipperzy, inwestorzy i&nbsp;biura nieruchomości</span>
           </h2>
           <div className="aw" data-rv="2">
             <span className="awb">

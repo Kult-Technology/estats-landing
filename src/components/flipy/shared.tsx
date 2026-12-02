@@ -173,7 +173,9 @@ const FLIP_TABS: { id: TabId; label: string; Icon: (p: GlyphProps) => ReactNode 
 // Estats in a window: the top bar, the rail, the Flipy panel and one flip open on a tab. It is drawn at a
 // fixed size (--w by --h) and scaled down to its column on narrower screens. The box keeps the window's
 // proportions by aspect-ratio, so nothing below moves; the scale itself is measured here, as Safari works
-// out atan2() of a container's width wrongly, and the stylesheet's per-width guess holds until then.
+// out atan2() of a container's width wrongly, and the stylesheet's per-width guess holds until then. The
+// stylesheet may draw a window narrower than `width` (the hero leaves out its Flipy panel on a phone), so
+// the scale follows the width the window is drawn at.
 export function AppWindow({
   tab,
   hint,
@@ -193,8 +195,13 @@ export function AppWindow({
 
   useEffect(() => {
     const box = ref.current;
-    if (!box) return;
-    const fit = () => box.style.setProperty("--fit", String(Math.min(1, box.clientWidth / width)));
+    const app = box?.firstElementChild as HTMLElement | null;
+    if (!box || !app) return;
+    const fit = () =>
+      box.style.setProperty(
+        "--fit",
+        String(Math.min(1, box.clientWidth / (app.offsetWidth || width))),
+      );
     fit();
     if (!("ResizeObserver" in window)) return;
     const observer = new ResizeObserver(fit);

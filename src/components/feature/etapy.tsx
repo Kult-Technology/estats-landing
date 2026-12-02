@@ -5,7 +5,7 @@ import { Faq, Hero, Page, Row, Rows } from "./kit";
 import { StageTemplatePicture } from "./pictures";
 import { App, Box, Chip, Face, Faces, Ic, Pill, Prog, Tr, Views, type Who } from "./ui";
 
-// /funkcje/etapy, built on clickup.com/features/inbox: the hero, then three rows of words beside a picture.
+// /funkcjonalnosci/etapy, built on clickup.com/features/inbox: the hero, then three rows of words beside a picture.
 // ClickUp's Inbox page asks no questions; the FAQ under the rows is the one its Tasks page ends on, so
 // every feature page of Estats has one.
 // The example is the renovation of Mokotów 12/3 on the day its bathroom is three days late. Checked in the

@@ -19,7 +19,7 @@ import {
   type Who,
 } from "./ui";
 
-// /funkcje/zespoly, built on clickup.com/features/mind-maps: the hero, a centred head, four rows of words
+// /funkcjonalnosci/zespoly, built on clickup.com/features/mind-maps: the hero, a centred head, four rows of words
 // beside a picture lying on a wash of colour, and the dark card with the button. ClickUp's Mind Maps page
 // asks no questions; the FAQ before the dark card is there because every feature page of Estats has one.
 // Checked in the app (features/users, features/team, 2026-11-30): a team has a name, an icon and colour,

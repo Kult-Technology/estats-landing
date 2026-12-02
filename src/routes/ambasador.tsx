@@ -1006,7 +1006,7 @@ const DONT = [
   "Nie wysyłaj spamu ani wiadomości do osób, które o nie nie prosiły.",
   "Nie kupuj reklam na nazwę Estats i nie podawaj się za zespół Estats.",
   "Nie zakładaj kont z własnego linku - dla siebie ani dla swojej firmy.",
-  "Nie obiecuj w imieniu Estats rabatów ani funkcji, których nie ma.",
+  "Nie obiecuj w imieniu Estats rabatów ani funkcjonalności, których nie ma.",
 ];
 
 // What to do and what not to, as ClickUp's guidelines for its affiliates

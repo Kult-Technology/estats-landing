@@ -20,7 +20,7 @@ import {
 import { App, Chip, Face, Fit, Ic, Pill, Thumb, type IcName, type Who } from "./ui";
 import { PEOPLE } from "./data";
 
-// /funkcje/aktualnosci, built on clickup.com/features/forms: the hero, a head over three rows, the dark
+// /funkcjonalnosci/aktualnosci, built on clickup.com/features/forms: the hero, a head over three rows, the dark
 // card, a head over two rows (ClickUp's AI rows, here what Estats does by itself), a grid of six, pills
 // over one wide picture, the links to the rest of Estats, security, the questions and the closing card.
 // Checked in the app (features/updates, features/media, 2026-11-30): a post is text up to 5 000 characters
@@ -757,7 +757,7 @@ export function UpdatesPage() {
 
       <Sec>
         <Head title="Aktualności to dopiero początek" />
-        <Platform self="/funkcje/aktualnosci" />
+        <Platform self="/funkcjonalnosci/aktualnosci" />
       </Sec>
 
       <Security />

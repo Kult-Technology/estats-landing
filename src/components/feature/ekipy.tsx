@@ -20,7 +20,7 @@ import {
 import { zl } from "./data";
 import { App, Chip, Face, Fit, Ic, Pill, Thumb, Tr, Views } from "./ui";
 
-// /funkcje/ekipy, built on clickup.com/features/notepad: the hero, four labelled rows and one more, the
+// /funkcjonalnosci/ekipy, built on clickup.com/features/notepad: the hero, four labelled rows and one more, the
 // column of linked cards, the how-to card, the comparison table, the use cases, the black card leading
 // elsewhere (to the help centre's article, where ClickUp's leads to its free notepad), the questions and
 // the closing card. ClickUp's blog posts are left out. Its AI row is what Estats works out by itself.

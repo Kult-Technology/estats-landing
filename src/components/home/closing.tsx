@@ -46,8 +46,8 @@ export function Closing() {
             gap: "26px",
           }}
         >
-          <h2 className="ctah" data-rv="1" style={{ maxWidth: "1000px" }}>
-            Zacznij skalować flipy już dziś
+          <h2 className="ctah" data-rv="1" style={{ maxWidth: "1200px" }}>
+            Cały biznes nieruchomości w&nbsp;jednym miejscu
           </h2>
           <p
             data-rv="2"

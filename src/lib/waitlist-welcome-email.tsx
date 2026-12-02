@@ -275,14 +275,14 @@ function Cell({ glyph, label, href }: { glyph: string; label: string; href: stri
 // The features the site gives a page each, three across in two rows under one hairline frame
 const FEATURES = [
   [
-    { glyph: "stages", label: "Etapy", path: "/funkcje/etapy" },
-    { glyph: "add-cost", label: "Koszty i budżet", path: "/funkcje/koszty-i-budzet" },
-    { glyph: "sources", label: "Finansowanie", path: "/funkcje/finansowanie" },
+    { glyph: "stages", label: "Etapy", path: "/funkcjonalnosci/etapy" },
+    { glyph: "add-cost", label: "Koszty i budżet", path: "/funkcjonalnosci/koszty-i-budzet" },
+    { glyph: "sources", label: "Finansowanie", path: "/funkcjonalnosci/finansowanie" },
   ],
   [
-    { glyph: "sale", label: "Sprzedaż", path: "/funkcje/sprzedaz" },
-    { glyph: "invoices", label: "Faktury", path: "/funkcje/faktury" },
-    { glyph: "drive", label: "Dysk", path: "/funkcje/dysk" },
+    { glyph: "sale", label: "Sprzedaż", path: "/funkcjonalnosci/sprzedaz" },
+    { glyph: "invoices", label: "Faktury", path: "/funkcjonalnosci/faktury" },
+    { glyph: "drive", label: "Dysk", path: "/funkcjonalnosci/dysk" },
   ],
 ];
 
@@ -509,11 +509,11 @@ export function WaitlistWelcomeEmail({ email, unsubscribeUrl }: WaitlistWelcomeE
                                   href={`${SITE_URL}/flipy`}
                                 />
                                 <Grid />
-                                <Button label="Zobacz wszystkie funkcje" href={HOME} />
+                                <Button label="Zobacz wszystkie funkcjonalności" href={HOME} />
 
                                 <Section
                                   title="Zobacz, co budujemy"
-                                  lead="Sprawdź nasz plan rozwoju i zagłosuj na nowe funkcje"
+                                  lead="Sprawdź nasz plan rozwoju i zagłosuj na nowe funkcjonalności"
                                 />
                                 <Picture
                                   name="waitlist-roadmap.jpg"

@@ -547,17 +547,22 @@
   .fy-seg button{gap:8px;height:34px;padding:0 13px 0 8px;font-size:13.5px}
   .fy-ring{width:16px;height:16px}
   .fy-seg [data-on="1"] .fy-ring{-webkit-mask:radial-gradient(circle,transparent 5.6px,#000 6.2px);mask:radial-gradient(circle,transparent 5.6px,#000 6.2px)}
+  /* the hero window lies whole on the screen, as ClickUp's does on a phone: the Flipy panel is left out and
+     the window drawn that much narrower, so the flip keeps its desktop width (--w beats the inline size;
+     --fit is the guess for a 390px phone until AppWindow measures it). The invoice card sits under it in
+     two rows: the sentence, then the chip and the button */
   .fy-stage{margin-top:18px;padding:0 16px 40px;overflow-x:clip}
-  .fy-stage .fy-fit{--fit:.556;width:max(100%,600px)}
+  .fy-stage .fy-fit{--w:848!important;--fit:.422}
   .fy-stage .fy-panel{display:none}
-  .fy-prompt{max-width:none;margin:-34px 0 0;box-shadow:0 0 22px rgba(79,157,255,.45),0 0 64px rgba(20,101,255,.3)}
-  .fy-prompt-in{padding:12px 12px 11px}
-  .fy-prompt-in>p{gap:9px;font-size:13.5px;line-height:19px;letter-spacing:-.1px}
-  .fy-prompt .fy-ksef{height:11px}
-  .fy-prompt-row{flex-wrap:wrap;gap:8px;margin-top:9px}
-  .fy-prompt .fy-chip{height:26px;padding:0 8px;font-size:12px}
+  .fy-prompt{max-width:none;margin:14px 0 0;border-radius:14px;box-shadow:0 0 18px rgba(79,157,255,.4),0 0 56px rgba(20,101,255,.28)}
+  .fy-prompt-in{padding:10px 11px 11px;border-radius:12.5px}
+  .fy-prompt-in>p{gap:8px;font-size:12px;line-height:17px;letter-spacing:-.1px;text-wrap:balance}
+  .fy-prompt .fy-ksef{height:10px}
+  .fy-prompt-row{flex-wrap:wrap;gap:8px;margin-top:8px}
+  .fy-prompt .fy-chip{height:24px;padding:0 7px;gap:5px;border-radius:7px;font-size:11px}
+  .fy-prompt .fy-chip svg{width:12px;height:12px}
   .fy-prompt-ok{display:none}
-  .fy-send{height:26px;margin-left:auto;padding:0 11px;font-size:12.5px}
+  .fy-send{height:24px;margin-left:auto;padding:0 10px;border-radius:7px;font-size:11.5px}
   .fy-strip{padding:26px 24px 54px}
   .fy-marks{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;gap:18px 34px}
   .fy-marks li{font-size:16px}
@@ -572,6 +577,9 @@
   .fy-arrows{display:none}
   .fy-track{gap:12px;margin:0 -16px;padding:0 16px;scroll-padding:0 16px}
   .fy-card{flex-basis:300px}
+  /* a card's picture is the desktop one drawn smaller (288 of its 337px), so every row keeps the room it
+     has there and no text is cut */
+  .fy-thumb{zoom:.854}
   .fy-card h4{margin-top:14px;font-size:20px;line-height:24px}
   .fy-card>p{font-size:14px;line-height:21px}
   .fy-turn{flex-direction:column;align-items:flex-start;margin-top:44px;padding:24px 22px}
@@ -617,6 +625,15 @@
   .fy-end-b{flex-direction:column;align-items:stretch}
   .fy-end-glow{bottom:-30px;height:200px}
 }
+/* the hero window's scale guessed nearer the narrow and the wide phones, so it barely moves once measured */
+@media (max-width:380px){.fy-stage .fy-fit{--fit:.395}}
+@media (max-width:340px){.fy-stage .fy-fit{--fit:.34}}
+@media (min-width:410px) and (max-width:760px){.fy-stage .fy-fit{--fit:.46}}
+/* the invoice card keeps its two rows down to 360px: the sentence a little smaller, the chip without its
+   icon; on a smaller phone the sentence takes two lines and the button a row of its own */
+@media (max-width:389px){.fy-prompt-in>p{font-size:11.5px}}
+@media (max-width:374px){.fy-prompt-in>p{font-size:11px}.fy-prompt .fy-chip svg{display:none}}
+@media (max-width:359px){.fy-send{flex:1 0 100%;justify-content:center}}
 @media (max-width:360px){
   .fy-cc-pics img:nth-of-type(3){display:none}
 }

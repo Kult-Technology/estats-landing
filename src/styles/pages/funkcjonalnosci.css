@@ -1,5 +1,5 @@
 /*
- * Estats - the feature pages (/funkcje/*), built on ClickUp's feature pages (clickup.com/features/inbox, tasks,
+ * Estats - the feature pages (/funkcjonalnosci/*), built on ClickUp's feature pages (clickup.com/features/inbox, tasks,
  * views, sync-up, project-time-tracking; measured 2026-11-28). One sheet for all five: they share ClickUp's
  * parts - the two-column hero, the hairline rows, the before/after cards, the dark card, the icon grid, the
  * security strip, the questions and the closing card. ClickUp's purple is Estats blue here and its
@@ -726,7 +726,7 @@
  .ft-tablist button{padding:9px 9px;font-size:15px}
 }
 
-/* ---------- /funkcje: ClickUp's All features page (clickup.com/features, its styles read 2026-11-30) ---------- */
+/* ---------- /funkcjonalnosci: ClickUp's All features page (clickup.com/features, its styles read 2026-11-30) ---------- */
 .ft{--ease:cubic-bezier(.16,1,.3,1)}
 html:has(.fa-sheet[open]){overflow:hidden}
 @keyframes fa-rise{from{opacity:0;transform:translateY(14px)}}

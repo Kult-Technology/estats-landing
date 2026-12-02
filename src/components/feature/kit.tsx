@@ -694,7 +694,7 @@ export function Table({ tools, rows }: { tools: Tool[]; rows: TableRow[] }) {
         <thead>
           <tr>
             <th>
-              <span className="ft-sr">Funkcja</span>
+              <span className="ft-sr">Funkcjonalność</span>
             </th>
             {tools.map((tool, i) => (
               <th key={tool.name} data-on={flag(i === 0)}>

@@ -12,7 +12,14 @@ export default defineConfig({
       server: { entry: "server" },
     }),
     viteReact(),
-    // The build Vercel deploys: .vercel/output
-    nitro({ preset: "vercel" }),
+    // The build Vercel deploys: .vercel/output. The feature pages lived under /funkcje until 2026-12-01; their
+    // old addresses (and anything linked or indexed there) move for good to /funkcjonalnosci.
+    nitro({
+      preset: "vercel",
+      routeRules: {
+        "/funkcje": { redirect: { to: "/funkcjonalnosci", status: 301 } },
+        "/funkcje/**": { redirect: { to: "/funkcjonalnosci/**", status: 301 } },
+      },
+    }),
   ],
 });

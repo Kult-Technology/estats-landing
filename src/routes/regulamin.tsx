@@ -226,8 +226,8 @@ function TermsPage() {
               godzinami największego ruchu.
             </p>
             <p>
-              Estats jest stale rozwijany. O usunięciu istotnej funkcji Usługodawca informuje z
-              wyprzedzeniem, a Klient może wtedy rozwiązać Umowę bez kosztów.
+              Estats jest stale rozwijany. O usunięciu istotnej funkcjonalności Usługodawca
+              informuje z wyprzedzeniem, a Klient może wtedy rozwiązać Umowę bez kosztów.
             </p>
           </section>
           <section className="lgb" id="s11">
@@ -296,7 +296,7 @@ function TermsPage() {
               <li>
                 <b>Zakres i cel.</b> Usługodawca przetwarza dane osobowe zawarte w Danych Klienta
                 wyłącznie w celu świadczenia usług, przez czas trwania Umowy i na udokumentowane
-                polecenie Klienta, którym jest także korzystanie z funkcji aplikacji.
+                polecenie Klienta, którym jest także korzystanie z funkcjonalności aplikacji.
               </li>
               <li>
                 <b>Poufność i bezpieczeństwo.</b> Do danych mają dostęp tylko osoby upoważnione i
@@ -361,7 +361,8 @@ function TermsPage() {
             <h2>§ 18. Zmiany Regulaminu</h2>
             <p>
               Usługodawca może zmienić Regulamin z ważnych powodów: zmiany przepisów, wprowadzenia
-              nowych funkcji lub planów, względów bezpieczeństwa albo zmiany danych Usługodawcy.
+              nowych funkcjonalności lub planów, względów bezpieczeństwa albo zmiany danych
+              Usługodawcy.
             </p>
             <p>
               O zmianie informuje e-mailem albo w aplikacji co najmniej 7 dni przed jej wejściem w

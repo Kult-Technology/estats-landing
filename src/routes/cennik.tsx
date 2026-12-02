@@ -39,7 +39,7 @@ const PAID = [
 const QUESTIONS = [
   {
     q: "Czy plan darmowy jest naprawdę za darmo?",
-    a: "Tak. Plan darmowy zostanie na stałe, a obok niego pojawią się plany płatne. W fazie testów cała aplikacja jest za darmo ze wszystkimi funkcjami.",
+    a: "Tak. Plan darmowy zostanie na stałe, a obok niego pojawią się plany płatne. W fazie testów cała aplikacja jest za darmo ze wszystkimi funkcjonalnościami.",
   },
   {
     q: "Czy muszę podać kartę płatniczą?",

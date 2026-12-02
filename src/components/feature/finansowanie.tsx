@@ -32,7 +32,7 @@ import {
   type Who,
 } from "./ui";
 
-// /funkcje/finansowanie, built on clickup.com/features/sync-up: hero, before/after, three rows (here the
+// /funkcjonalnosci/finansowanie, built on clickup.com/features/sync-up: hero, before/after, three rows (here the
 // three kinds of source), two rows (what Estats counts), a wide picture (what the investor sees), two
 // cards over six small points, three steps, security, the closing card. The example is Żoliborz 2/5:
 // bought for 420 000 zł with a 90 000 zł budget, paid for with 160 000 zł of own money, 200 000 zł from

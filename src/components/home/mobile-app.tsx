@@ -42,9 +42,9 @@ export function MobileApp() {
               <span className="g">Aplikacja na telefon już wkrótce.</span>
             </h3>
             <p className="rpp">
-              Nowe zdjęcia z remontu, faktura do zapłaty, termin aktu czy wpłata inwestora - Estats
-              da Ci znać od razu, na ekranie blokady. Do premiery aplikacji Estats działa w
-              przeglądarce telefonu.
+              Estats da Ci znać o&nbsp;nowych zdjęciach z&nbsp;remontu, fakturze do zapłaty
+              i&nbsp;wpłacie inwestora. Zobaczysz to od razu na ekranie blokady. Do premiery
+              aplikacji Estats działa w&nbsp;przeglądarce telefonu.
             </p>
             <div className="mfl">
               <div className="mfi">
@@ -57,8 +57,8 @@ export function MobileApp() {
                   )}
                 </span>
                 <span>
-                  <b>Powiadomienia o tym, co ważne</b>Zdjęcia, koszty, zmiany etapów i wpłaty -
-                  tylko z flipów, w których bierzesz udział.
+                  <b>Powiadomienia o tym, co ważne</b>Tylko z&nbsp;Twoich flipów: zdjęcia, koszty,
+                  etapy i&nbsp;wpłaty.
                 </span>
               </div>
               <div className="mfi">
@@ -66,8 +66,8 @@ export function MobileApp() {
                   <IconCalendarDue width="20" height="20" strokeWidth="1.6" aria-hidden="true" />
                 </span>
                 <span>
-                  <b>Przypomnienia, zanim minie termin</b>Akt, odbiór etapu czy rata dla inwestora -
-                  Estats przypomni na czas.
+                  <b>Przypomnienia, zanim minie termin</b>Estats przypomni na czas o&nbsp;akcie,
+                  odbiorze etapu i&nbsp;racie dla inwestora.
                 </span>
               </div>
               <div className="mfi">

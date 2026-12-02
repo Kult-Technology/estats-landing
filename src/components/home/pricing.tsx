@@ -19,8 +19,7 @@ export function Pricing() {
               Zacznij za darmo. <span className="g">Rośnij we własnym tempie.</span>
             </h2>
             <p className="sub" data-rv="2">
-              Plan darmowy nie ma limitu czasu. Plan płatny wybierzesz, gdy będziesz potrzebował
-              więcej.
+              Plan darmowy nie ma limitu czasu. Plan płatny wybierzesz, gdy Twój zespół urośnie.
             </p>
           </div>
           <div data-rv="3">

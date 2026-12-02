@@ -31,14 +31,14 @@ const tone = (t: Tone, i?: number) =>
     ...(i === undefined ? {} : { "--i": i }),
   }) as CSSProperties;
 
-// 1 funkcja, 2 funkcje, 5 funkcji, 22 funkcje
+// 1 funkcjonalność, 2 funkcjonalności, 5 funkcjonalności, 22 funkcjonalności
 const plural = (n: number, [one, few, many]: [string, string, string]) => {
   if (n === 1) return `${n} ${one}`;
   const d = n % 10;
   const t = n % 100;
   return `${n} ${d >= 2 && d <= 4 && (t < 12 || t > 14) ? few : many}`;
 };
-const features = (n: number) => plural(n, ["funkcja", "funkcje", "funkcji"]);
+const features = (n: number) => plural(n, ["funkcjonalność", "funkcjonalności", "funkcjonalności"]);
 const categories = (n: number) => plural(n, ["kategoria", "kategorie", "kategorii"]);
 
 // A search ignores case and Polish marks: "zrodla" finds "Źródła"
@@ -89,7 +89,7 @@ function Directory({ counts }: { counts: Record<string, number> | null }) {
   })).filter((a) => a.cats.length > 0);
   if (!areas.length) return null;
   return (
-    <nav className="fa-map" aria-label="Kategorie funkcji">
+    <nav className="fa-map" aria-label="Kategorie funkcjonalności">
       {areas.map(({ area, cats }, i) => (
         <div
           key={area.name}
@@ -154,8 +154,8 @@ function Search({ q, setQ }: { q: string; setQ: (q: string) => void }) {
         ref={ref}
         type="search"
         value={q}
-        placeholder="Szukaj funkcji"
-        aria-label="Szukaj funkcji"
+        placeholder="Szukaj funkcjonalności"
+        aria-label="Szukaj funkcjonalności"
         onChange={(e) => setQ(e.target.value)}
         onKeyDown={(e) => {
           if (e.key === "Escape") setQ("");
@@ -326,7 +326,7 @@ function Sheet({
             <button
               type="button"
               className="fa-ib"
-              aria-label="Poprzednia funkcja"
+              aria-label="Poprzednia funkcjonalność"
               onClick={() => onGo((at.i - 1 + n) % n)}
             >
               <Ic n="chevron-left" s={16} />
@@ -337,7 +337,7 @@ function Sheet({
             <button
               type="button"
               className="fa-ib"
-              aria-label="Następna funkcja"
+              aria-label="Następna funkcjonalność"
               onClick={() => onGo((at.i + 1) % n)}
             >
               <Ic n="chevron-right" s={16} />
@@ -386,7 +386,7 @@ function Sheet({
             </div>
             {others.length ? (
               <div>
-                <p className="fa-label">Pozostałe funkcje</p>
+                <p className="fa-label">Pozostałe funkcjonalności</p>
                 <ul className="fa-subs">
                   {others.map((x) => (
                     <li key={x.name}>
@@ -437,7 +437,7 @@ function Closing() {
         </div>
       </section>
       <section className="fa-band">
-        <p>Wszystkie funkcje w jednej aplikacji.</p>
+        <p>Wszystkie funkcjonalności w jednej aplikacji.</p>
         <Start tone="w" />
       </section>
       <ul className="fa-trust">
@@ -516,7 +516,7 @@ function Idea() {
         <span className="fa-idea-m">
           <Ic n="bulb" s={16} />
         </span>
-        <span>Albo zgłoś własną funkcję</span>
+        <span>Albo zgłoś własną funkcjonalność</span>
       </button>
       <div className="fa-idea-p" id="fa-idea-p">
         <div className="fa-idea-pi">
@@ -546,13 +546,13 @@ export function AllFeaturesPage() {
   // the cards wait for their rise only once the page runs; without it they simply show
   const [motion, setMotion] = useState(false);
   useEffect(() => setMotion(true), []);
-  const search = useSearch({ from: "/funkcje/" });
-  const navigate = useNavigate({ from: "/funkcje/" });
-  const at = useMemo(() => find(search.funkcja), [search.funkcja]);
+  const search = useSearch({ from: "/funkcjonalnosci/" });
+  const navigate = useNavigate({ from: "/funkcjonalnosci/" });
+  const at = useMemo(() => find(search.funkcjonalnosc), [search.funkcjonalnosc]);
 
   const go = (c: Category, i: number) =>
     void navigate({
-      search: { funkcja: keyOf(c, c.features[i]) },
+      search: { funkcjonalnosc: keyOf(c, c.features[i]) },
       replace: true,
       resetScroll: false,
     });
@@ -572,7 +572,7 @@ export function AllFeaturesPage() {
         <i className="fa-hero-bg" />
         <div className="fa-hero-in">
           <p className="ft-label">{features(TOTAL)}</p>
-          <h1 className="ft-h1 ft-grad">{"Wszystkie funkcje, zero\u00a0bałaganu."}</h1>
+          <h1 className="ft-h1 ft-grad">{"Wszystkie funkcjonalności, zero\u00a0bałaganu."}</h1>
           <p className="fa-sub">{tie("Włącz to, czego potrzebujesz, a resztę ukryj.")}</p>
           <Directory counts={counts} />
         </div>
@@ -591,7 +591,7 @@ export function AllFeaturesPage() {
           <p className="fa-none">
             Brak wyników.{" "}
             <button type="button" onClick={() => setQ("")}>
-              Zobacz wszystkie funkcje.
+              Zobacz wszystkie funkcjonalności.
             </button>
           </p>
         )}

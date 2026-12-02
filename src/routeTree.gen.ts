@@ -22,20 +22,20 @@ import { Route as PrywatnoscRouteImport } from './routes/prywatnosc'
 import { Route as RegulaminRouteImport } from './routes/regulamin'
 import { Route as WaitlistaRouteImport } from './routes/waitlista'
 import { Route as WypiszRouteImport } from './routes/wypisz'
-import { Route as FunkcjeIndexRouteImport } from './routes/funkcje/index'
-import { Route as FunkcjeAktualnosciRouteImport } from './routes/funkcje/aktualnosci'
-import { Route as FunkcjeDyskRouteImport } from './routes/funkcje/dysk'
-import { Route as FunkcjeEkipyRouteImport } from './routes/funkcje/ekipy'
-import { Route as FunkcjeEtapyRouteImport } from './routes/funkcje/etapy'
-import { Route as FunkcjeFakturyRouteImport } from './routes/funkcje/faktury'
-import { Route as FunkcjeFinansowanieRouteImport } from './routes/funkcje/finansowanie'
-import { Route as FunkcjeKalendarzRouteImport } from './routes/funkcje/kalendarz'
-import { Route as FunkcjeKosztyIBudzetRouteImport } from './routes/funkcje/koszty-i-budzet'
-import { Route as FunkcjeRoleIUprawnieniaRouteImport } from './routes/funkcje/role-i-uprawnienia'
-import { Route as FunkcjeSprzedazRouteImport } from './routes/funkcje/sprzedaz'
-import { Route as FunkcjeSzablonyRouteImport } from './routes/funkcje/szablony'
-import { Route as FunkcjeZadaniaRouteImport } from './routes/funkcje/zadania'
-import { Route as FunkcjeZespolyRouteImport } from './routes/funkcje/zespoly'
+import { Route as FunkcjonalnosciIndexRouteImport } from './routes/funkcjonalnosci/index'
+import { Route as FunkcjonalnosciAktualnosciRouteImport } from './routes/funkcjonalnosci/aktualnosci'
+import { Route as FunkcjonalnosciDyskRouteImport } from './routes/funkcjonalnosci/dysk'
+import { Route as FunkcjonalnosciEkipyRouteImport } from './routes/funkcjonalnosci/ekipy'
+import { Route as FunkcjonalnosciEtapyRouteImport } from './routes/funkcjonalnosci/etapy'
+import { Route as FunkcjonalnosciFakturyRouteImport } from './routes/funkcjonalnosci/faktury'
+import { Route as FunkcjonalnosciFinansowanieRouteImport } from './routes/funkcjonalnosci/finansowanie'
+import { Route as FunkcjonalnosciKalendarzRouteImport } from './routes/funkcjonalnosci/kalendarz'
+import { Route as FunkcjonalnosciKosztyIBudzetRouteImport } from './routes/funkcjonalnosci/koszty-i-budzet'
+import { Route as FunkcjonalnosciRoleIUprawnieniaRouteImport } from './routes/funkcjonalnosci/role-i-uprawnienia'
+import { Route as FunkcjonalnosciSprzedazRouteImport } from './routes/funkcjonalnosci/sprzedaz'
+import { Route as FunkcjonalnosciSzablonyRouteImport } from './routes/funkcjonalnosci/szablony'
+import { Route as FunkcjonalnosciZadaniaRouteImport } from './routes/funkcjonalnosci/zadania'
+import { Route as FunkcjonalnosciZespolyRouteImport } from './routes/funkcjonalnosci/zespoly'
 import { Route as PorownajEstatsVsArkuszeGoogleRouteImport } from './routes/porownaj/estats-vs-arkusze-google'
 import { Route as PorownajEstatsVsDyskGoogleRouteImport } from './routes/porownaj/estats-vs-dysk-google'
 import { Route as PorownajEstatsVsKalendarzGoogleRouteImport } from './routes/porownaj/estats-vs-kalendarz-google'
@@ -108,74 +108,79 @@ const WypiszRoute = WypiszRouteImport.update({
   path: '/wypisz',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FunkcjeIndexRoute = FunkcjeIndexRouteImport.update({
-  id: '/funkcje/',
-  path: '/funkcje/',
+const FunkcjonalnosciIndexRoute = FunkcjonalnosciIndexRouteImport.update({
+  id: '/funkcjonalnosci/',
+  path: '/funkcjonalnosci/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FunkcjeAktualnosciRoute = FunkcjeAktualnosciRouteImport.update({
-  id: '/funkcje/aktualnosci',
-  path: '/funkcje/aktualnosci',
+const FunkcjonalnosciAktualnosciRoute =
+  FunkcjonalnosciAktualnosciRouteImport.update({
+    id: '/funkcjonalnosci/aktualnosci',
+    path: '/funkcjonalnosci/aktualnosci',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const FunkcjonalnosciDyskRoute = FunkcjonalnosciDyskRouteImport.update({
+  id: '/funkcjonalnosci/dysk',
+  path: '/funkcjonalnosci/dysk',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FunkcjeDyskRoute = FunkcjeDyskRouteImport.update({
-  id: '/funkcje/dysk',
-  path: '/funkcje/dysk',
+const FunkcjonalnosciEkipyRoute = FunkcjonalnosciEkipyRouteImport.update({
+  id: '/funkcjonalnosci/ekipy',
+  path: '/funkcjonalnosci/ekipy',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FunkcjeEkipyRoute = FunkcjeEkipyRouteImport.update({
-  id: '/funkcje/ekipy',
-  path: '/funkcje/ekipy',
+const FunkcjonalnosciEtapyRoute = FunkcjonalnosciEtapyRouteImport.update({
+  id: '/funkcjonalnosci/etapy',
+  path: '/funkcjonalnosci/etapy',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FunkcjeEtapyRoute = FunkcjeEtapyRouteImport.update({
-  id: '/funkcje/etapy',
-  path: '/funkcje/etapy',
+const FunkcjonalnosciFakturyRoute = FunkcjonalnosciFakturyRouteImport.update({
+  id: '/funkcjonalnosci/faktury',
+  path: '/funkcjonalnosci/faktury',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FunkcjeFakturyRoute = FunkcjeFakturyRouteImport.update({
-  id: '/funkcje/faktury',
-  path: '/funkcje/faktury',
+const FunkcjonalnosciFinansowanieRoute =
+  FunkcjonalnosciFinansowanieRouteImport.update({
+    id: '/funkcjonalnosci/finansowanie',
+    path: '/funkcjonalnosci/finansowanie',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const FunkcjonalnosciKalendarzRoute =
+  FunkcjonalnosciKalendarzRouteImport.update({
+    id: '/funkcjonalnosci/kalendarz',
+    path: '/funkcjonalnosci/kalendarz',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const FunkcjonalnosciKosztyIBudzetRoute =
+  FunkcjonalnosciKosztyIBudzetRouteImport.update({
+    id: '/funkcjonalnosci/koszty-i-budzet',
+    path: '/funkcjonalnosci/koszty-i-budzet',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const FunkcjonalnosciRoleIUprawnieniaRoute =
+  FunkcjonalnosciRoleIUprawnieniaRouteImport.update({
+    id: '/funkcjonalnosci/role-i-uprawnienia',
+    path: '/funkcjonalnosci/role-i-uprawnienia',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const FunkcjonalnosciSprzedazRoute = FunkcjonalnosciSprzedazRouteImport.update({
+  id: '/funkcjonalnosci/sprzedaz',
+  path: '/funkcjonalnosci/sprzedaz',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FunkcjeFinansowanieRoute = FunkcjeFinansowanieRouteImport.update({
-  id: '/funkcje/finansowanie',
-  path: '/funkcje/finansowanie',
+const FunkcjonalnosciSzablonyRoute = FunkcjonalnosciSzablonyRouteImport.update({
+  id: '/funkcjonalnosci/szablony',
+  path: '/funkcjonalnosci/szablony',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FunkcjeKalendarzRoute = FunkcjeKalendarzRouteImport.update({
-  id: '/funkcje/kalendarz',
-  path: '/funkcje/kalendarz',
+const FunkcjonalnosciZadaniaRoute = FunkcjonalnosciZadaniaRouteImport.update({
+  id: '/funkcjonalnosci/zadania',
+  path: '/funkcjonalnosci/zadania',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FunkcjeKosztyIBudzetRoute = FunkcjeKosztyIBudzetRouteImport.update({
-  id: '/funkcje/koszty-i-budzet',
-  path: '/funkcje/koszty-i-budzet',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FunkcjeRoleIUprawnieniaRoute = FunkcjeRoleIUprawnieniaRouteImport.update({
-  id: '/funkcje/role-i-uprawnienia',
-  path: '/funkcje/role-i-uprawnienia',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FunkcjeSprzedazRoute = FunkcjeSprzedazRouteImport.update({
-  id: '/funkcje/sprzedaz',
-  path: '/funkcje/sprzedaz',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FunkcjeSzablonyRoute = FunkcjeSzablonyRouteImport.update({
-  id: '/funkcje/szablony',
-  path: '/funkcje/szablony',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FunkcjeZadaniaRoute = FunkcjeZadaniaRouteImport.update({
-  id: '/funkcje/zadania',
-  path: '/funkcje/zadania',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FunkcjeZespolyRoute = FunkcjeZespolyRouteImport.update({
-  id: '/funkcje/zespoly',
-  path: '/funkcje/zespoly',
+const FunkcjonalnosciZespolyRoute = FunkcjonalnosciZespolyRouteImport.update({
+  id: '/funkcjonalnosci/zespoly',
+  path: '/funkcjonalnosci/zespoly',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PorownajEstatsVsArkuszeGoogleRoute =
@@ -227,25 +232,25 @@ export interface FileRoutesByFullPath {
   '/regulamin': typeof RegulaminRoute
   '/waitlista': typeof WaitlistaRoute
   '/wypisz': typeof WypiszRoute
-  '/funkcje/aktualnosci': typeof FunkcjeAktualnosciRoute
-  '/funkcje/dysk': typeof FunkcjeDyskRoute
-  '/funkcje/ekipy': typeof FunkcjeEkipyRoute
-  '/funkcje/etapy': typeof FunkcjeEtapyRoute
-  '/funkcje/faktury': typeof FunkcjeFakturyRoute
-  '/funkcje/finansowanie': typeof FunkcjeFinansowanieRoute
-  '/funkcje/kalendarz': typeof FunkcjeKalendarzRoute
-  '/funkcje/koszty-i-budzet': typeof FunkcjeKosztyIBudzetRoute
-  '/funkcje/role-i-uprawnienia': typeof FunkcjeRoleIUprawnieniaRoute
-  '/funkcje/sprzedaz': typeof FunkcjeSprzedazRoute
-  '/funkcje/szablony': typeof FunkcjeSzablonyRoute
-  '/funkcje/zadania': typeof FunkcjeZadaniaRoute
-  '/funkcje/zespoly': typeof FunkcjeZespolyRoute
+  '/funkcjonalnosci/aktualnosci': typeof FunkcjonalnosciAktualnosciRoute
+  '/funkcjonalnosci/dysk': typeof FunkcjonalnosciDyskRoute
+  '/funkcjonalnosci/ekipy': typeof FunkcjonalnosciEkipyRoute
+  '/funkcjonalnosci/etapy': typeof FunkcjonalnosciEtapyRoute
+  '/funkcjonalnosci/faktury': typeof FunkcjonalnosciFakturyRoute
+  '/funkcjonalnosci/finansowanie': typeof FunkcjonalnosciFinansowanieRoute
+  '/funkcjonalnosci/kalendarz': typeof FunkcjonalnosciKalendarzRoute
+  '/funkcjonalnosci/koszty-i-budzet': typeof FunkcjonalnosciKosztyIBudzetRoute
+  '/funkcjonalnosci/role-i-uprawnienia': typeof FunkcjonalnosciRoleIUprawnieniaRoute
+  '/funkcjonalnosci/sprzedaz': typeof FunkcjonalnosciSprzedazRoute
+  '/funkcjonalnosci/szablony': typeof FunkcjonalnosciSzablonyRoute
+  '/funkcjonalnosci/zadania': typeof FunkcjonalnosciZadaniaRoute
+  '/funkcjonalnosci/zespoly': typeof FunkcjonalnosciZespolyRoute
   '/porownaj/estats-vs-arkusze-google': typeof PorownajEstatsVsArkuszeGoogleRoute
   '/porownaj/estats-vs-dysk-google': typeof PorownajEstatsVsDyskGoogleRoute
   '/porownaj/estats-vs-kalendarz-google': typeof PorownajEstatsVsKalendarzGoogleRoute
   '/porownaj/estats-vs-trello': typeof PorownajEstatsVsTrelloRoute
   '/porownaj/estats-vs-whatsapp': typeof PorownajEstatsVsWhatsappRoute
-  '/funkcje/': typeof FunkcjeIndexRoute
+  '/funkcjonalnosci/': typeof FunkcjonalnosciIndexRoute
   '/api/help-search/$': typeof ApiHelpSearchSplatRoute
 }
 export interface FileRoutesByTo {
@@ -262,25 +267,25 @@ export interface FileRoutesByTo {
   '/regulamin': typeof RegulaminRoute
   '/waitlista': typeof WaitlistaRoute
   '/wypisz': typeof WypiszRoute
-  '/funkcje/aktualnosci': typeof FunkcjeAktualnosciRoute
-  '/funkcje/dysk': typeof FunkcjeDyskRoute
-  '/funkcje/ekipy': typeof FunkcjeEkipyRoute
-  '/funkcje/etapy': typeof FunkcjeEtapyRoute
-  '/funkcje/faktury': typeof FunkcjeFakturyRoute
-  '/funkcje/finansowanie': typeof FunkcjeFinansowanieRoute
-  '/funkcje/kalendarz': typeof FunkcjeKalendarzRoute
-  '/funkcje/koszty-i-budzet': typeof FunkcjeKosztyIBudzetRoute
-  '/funkcje/role-i-uprawnienia': typeof FunkcjeRoleIUprawnieniaRoute
-  '/funkcje/sprzedaz': typeof FunkcjeSprzedazRoute
-  '/funkcje/szablony': typeof FunkcjeSzablonyRoute
-  '/funkcje/zadania': typeof FunkcjeZadaniaRoute
-  '/funkcje/zespoly': typeof FunkcjeZespolyRoute
+  '/funkcjonalnosci/aktualnosci': typeof FunkcjonalnosciAktualnosciRoute
+  '/funkcjonalnosci/dysk': typeof FunkcjonalnosciDyskRoute
+  '/funkcjonalnosci/ekipy': typeof FunkcjonalnosciEkipyRoute
+  '/funkcjonalnosci/etapy': typeof FunkcjonalnosciEtapyRoute
+  '/funkcjonalnosci/faktury': typeof FunkcjonalnosciFakturyRoute
+  '/funkcjonalnosci/finansowanie': typeof FunkcjonalnosciFinansowanieRoute
+  '/funkcjonalnosci/kalendarz': typeof FunkcjonalnosciKalendarzRoute
+  '/funkcjonalnosci/koszty-i-budzet': typeof FunkcjonalnosciKosztyIBudzetRoute
+  '/funkcjonalnosci/role-i-uprawnienia': typeof FunkcjonalnosciRoleIUprawnieniaRoute
+  '/funkcjonalnosci/sprzedaz': typeof FunkcjonalnosciSprzedazRoute
+  '/funkcjonalnosci/szablony': typeof FunkcjonalnosciSzablonyRoute
+  '/funkcjonalnosci/zadania': typeof FunkcjonalnosciZadaniaRoute
+  '/funkcjonalnosci/zespoly': typeof FunkcjonalnosciZespolyRoute
   '/porownaj/estats-vs-arkusze-google': typeof PorownajEstatsVsArkuszeGoogleRoute
   '/porownaj/estats-vs-dysk-google': typeof PorownajEstatsVsDyskGoogleRoute
   '/porownaj/estats-vs-kalendarz-google': typeof PorownajEstatsVsKalendarzGoogleRoute
   '/porownaj/estats-vs-trello': typeof PorownajEstatsVsTrelloRoute
   '/porownaj/estats-vs-whatsapp': typeof PorownajEstatsVsWhatsappRoute
-  '/funkcje': typeof FunkcjeIndexRoute
+  '/funkcjonalnosci': typeof FunkcjonalnosciIndexRoute
   '/api/help-search/$': typeof ApiHelpSearchSplatRoute
 }
 export interface FileRoutesById {
@@ -298,25 +303,25 @@ export interface FileRoutesById {
   '/regulamin': typeof RegulaminRoute
   '/waitlista': typeof WaitlistaRoute
   '/wypisz': typeof WypiszRoute
-  '/funkcje/aktualnosci': typeof FunkcjeAktualnosciRoute
-  '/funkcje/dysk': typeof FunkcjeDyskRoute
-  '/funkcje/ekipy': typeof FunkcjeEkipyRoute
-  '/funkcje/etapy': typeof FunkcjeEtapyRoute
-  '/funkcje/faktury': typeof FunkcjeFakturyRoute
-  '/funkcje/finansowanie': typeof FunkcjeFinansowanieRoute
-  '/funkcje/kalendarz': typeof FunkcjeKalendarzRoute
-  '/funkcje/koszty-i-budzet': typeof FunkcjeKosztyIBudzetRoute
-  '/funkcje/role-i-uprawnienia': typeof FunkcjeRoleIUprawnieniaRoute
-  '/funkcje/sprzedaz': typeof FunkcjeSprzedazRoute
-  '/funkcje/szablony': typeof FunkcjeSzablonyRoute
-  '/funkcje/zadania': typeof FunkcjeZadaniaRoute
-  '/funkcje/zespoly': typeof FunkcjeZespolyRoute
+  '/funkcjonalnosci/aktualnosci': typeof FunkcjonalnosciAktualnosciRoute
+  '/funkcjonalnosci/dysk': typeof FunkcjonalnosciDyskRoute
+  '/funkcjonalnosci/ekipy': typeof FunkcjonalnosciEkipyRoute
+  '/funkcjonalnosci/etapy': typeof FunkcjonalnosciEtapyRoute
+  '/funkcjonalnosci/faktury': typeof FunkcjonalnosciFakturyRoute
+  '/funkcjonalnosci/finansowanie': typeof FunkcjonalnosciFinansowanieRoute
+  '/funkcjonalnosci/kalendarz': typeof FunkcjonalnosciKalendarzRoute
+  '/funkcjonalnosci/koszty-i-budzet': typeof FunkcjonalnosciKosztyIBudzetRoute
+  '/funkcjonalnosci/role-i-uprawnienia': typeof FunkcjonalnosciRoleIUprawnieniaRoute
+  '/funkcjonalnosci/sprzedaz': typeof FunkcjonalnosciSprzedazRoute
+  '/funkcjonalnosci/szablony': typeof FunkcjonalnosciSzablonyRoute
+  '/funkcjonalnosci/zadania': typeof FunkcjonalnosciZadaniaRoute
+  '/funkcjonalnosci/zespoly': typeof FunkcjonalnosciZespolyRoute
   '/porownaj/estats-vs-arkusze-google': typeof PorownajEstatsVsArkuszeGoogleRoute
   '/porownaj/estats-vs-dysk-google': typeof PorownajEstatsVsDyskGoogleRoute
   '/porownaj/estats-vs-kalendarz-google': typeof PorownajEstatsVsKalendarzGoogleRoute
   '/porownaj/estats-vs-trello': typeof PorownajEstatsVsTrelloRoute
   '/porownaj/estats-vs-whatsapp': typeof PorownajEstatsVsWhatsappRoute
-  '/funkcje/': typeof FunkcjeIndexRoute
+  '/funkcjonalnosci/': typeof FunkcjonalnosciIndexRoute
   '/api/help-search/$': typeof ApiHelpSearchSplatRoute
 }
 export interface FileRouteTypes {
@@ -335,25 +340,25 @@ export interface FileRouteTypes {
     | '/regulamin'
     | '/waitlista'
     | '/wypisz'
-    | '/funkcje/aktualnosci'
-    | '/funkcje/dysk'
-    | '/funkcje/ekipy'
-    | '/funkcje/etapy'
-    | '/funkcje/faktury'
-    | '/funkcje/finansowanie'
-    | '/funkcje/kalendarz'
-    | '/funkcje/koszty-i-budzet'
-    | '/funkcje/role-i-uprawnienia'
-    | '/funkcje/sprzedaz'
-    | '/funkcje/szablony'
-    | '/funkcje/zadania'
-    | '/funkcje/zespoly'
+    | '/funkcjonalnosci/aktualnosci'
+    | '/funkcjonalnosci/dysk'
+    | '/funkcjonalnosci/ekipy'
+    | '/funkcjonalnosci/etapy'
+    | '/funkcjonalnosci/faktury'
+    | '/funkcjonalnosci/finansowanie'
+    | '/funkcjonalnosci/kalendarz'
+    | '/funkcjonalnosci/koszty-i-budzet'
+    | '/funkcjonalnosci/role-i-uprawnienia'
+    | '/funkcjonalnosci/sprzedaz'
+    | '/funkcjonalnosci/szablony'
+    | '/funkcjonalnosci/zadania'
+    | '/funkcjonalnosci/zespoly'
     | '/porownaj/estats-vs-arkusze-google'
     | '/porownaj/estats-vs-dysk-google'
     | '/porownaj/estats-vs-kalendarz-google'
     | '/porownaj/estats-vs-trello'
     | '/porownaj/estats-vs-whatsapp'
-    | '/funkcje/'
+    | '/funkcjonalnosci/'
     | '/api/help-search/$'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -370,25 +375,25 @@ export interface FileRouteTypes {
     | '/regulamin'
     | '/waitlista'
     | '/wypisz'
-    | '/funkcje/aktualnosci'
-    | '/funkcje/dysk'
-    | '/funkcje/ekipy'
-    | '/funkcje/etapy'
-    | '/funkcje/faktury'
-    | '/funkcje/finansowanie'
-    | '/funkcje/kalendarz'
-    | '/funkcje/koszty-i-budzet'
-    | '/funkcje/role-i-uprawnienia'
-    | '/funkcje/sprzedaz'
-    | '/funkcje/szablony'
-    | '/funkcje/zadania'
-    | '/funkcje/zespoly'
+    | '/funkcjonalnosci/aktualnosci'
+    | '/funkcjonalnosci/dysk'
+    | '/funkcjonalnosci/ekipy'
+    | '/funkcjonalnosci/etapy'
+    | '/funkcjonalnosci/faktury'
+    | '/funkcjonalnosci/finansowanie'
+    | '/funkcjonalnosci/kalendarz'
+    | '/funkcjonalnosci/koszty-i-budzet'
+    | '/funkcjonalnosci/role-i-uprawnienia'
+    | '/funkcjonalnosci/sprzedaz'
+    | '/funkcjonalnosci/szablony'
+    | '/funkcjonalnosci/zadania'
+    | '/funkcjonalnosci/zespoly'
     | '/porownaj/estats-vs-arkusze-google'
     | '/porownaj/estats-vs-dysk-google'
     | '/porownaj/estats-vs-kalendarz-google'
     | '/porownaj/estats-vs-trello'
     | '/porownaj/estats-vs-whatsapp'
-    | '/funkcje'
+    | '/funkcjonalnosci'
     | '/api/help-search/$'
   id:
     | '__root__'
@@ -405,25 +410,25 @@ export interface FileRouteTypes {
     | '/regulamin'
     | '/waitlista'
     | '/wypisz'
-    | '/funkcje/aktualnosci'
-    | '/funkcje/dysk'
-    | '/funkcje/ekipy'
-    | '/funkcje/etapy'
-    | '/funkcje/faktury'
-    | '/funkcje/finansowanie'
-    | '/funkcje/kalendarz'
-    | '/funkcje/koszty-i-budzet'
-    | '/funkcje/role-i-uprawnienia'
-    | '/funkcje/sprzedaz'
-    | '/funkcje/szablony'
-    | '/funkcje/zadania'
-    | '/funkcje/zespoly'
+    | '/funkcjonalnosci/aktualnosci'
+    | '/funkcjonalnosci/dysk'
+    | '/funkcjonalnosci/ekipy'
+    | '/funkcjonalnosci/etapy'
+    | '/funkcjonalnosci/faktury'
+    | '/funkcjonalnosci/finansowanie'
+    | '/funkcjonalnosci/kalendarz'
+    | '/funkcjonalnosci/koszty-i-budzet'
+    | '/funkcjonalnosci/role-i-uprawnienia'
+    | '/funkcjonalnosci/sprzedaz'
+    | '/funkcjonalnosci/szablony'
+    | '/funkcjonalnosci/zadania'
+    | '/funkcjonalnosci/zespoly'
     | '/porownaj/estats-vs-arkusze-google'
     | '/porownaj/estats-vs-dysk-google'
     | '/porownaj/estats-vs-kalendarz-google'
     | '/porownaj/estats-vs-trello'
     | '/porownaj/estats-vs-whatsapp'
-    | '/funkcje/'
+    | '/funkcjonalnosci/'
     | '/api/help-search/$'
   fileRoutesById: FileRoutesById
 }
@@ -441,25 +446,25 @@ export interface RootRouteChildren {
   RegulaminRoute: typeof RegulaminRoute
   WaitlistaRoute: typeof WaitlistaRoute
   WypiszRoute: typeof WypiszRoute
-  FunkcjeAktualnosciRoute: typeof FunkcjeAktualnosciRoute
-  FunkcjeDyskRoute: typeof FunkcjeDyskRoute
-  FunkcjeEkipyRoute: typeof FunkcjeEkipyRoute
-  FunkcjeEtapyRoute: typeof FunkcjeEtapyRoute
-  FunkcjeFakturyRoute: typeof FunkcjeFakturyRoute
-  FunkcjeFinansowanieRoute: typeof FunkcjeFinansowanieRoute
-  FunkcjeKalendarzRoute: typeof FunkcjeKalendarzRoute
-  FunkcjeKosztyIBudzetRoute: typeof FunkcjeKosztyIBudzetRoute
-  FunkcjeRoleIUprawnieniaRoute: typeof FunkcjeRoleIUprawnieniaRoute
-  FunkcjeSprzedazRoute: typeof FunkcjeSprzedazRoute
-  FunkcjeSzablonyRoute: typeof FunkcjeSzablonyRoute
-  FunkcjeZadaniaRoute: typeof FunkcjeZadaniaRoute
-  FunkcjeZespolyRoute: typeof FunkcjeZespolyRoute
+  FunkcjonalnosciAktualnosciRoute: typeof FunkcjonalnosciAktualnosciRoute
+  FunkcjonalnosciDyskRoute: typeof FunkcjonalnosciDyskRoute
+  FunkcjonalnosciEkipyRoute: typeof FunkcjonalnosciEkipyRoute
+  FunkcjonalnosciEtapyRoute: typeof FunkcjonalnosciEtapyRoute
+  FunkcjonalnosciFakturyRoute: typeof FunkcjonalnosciFakturyRoute
+  FunkcjonalnosciFinansowanieRoute: typeof FunkcjonalnosciFinansowanieRoute
+  FunkcjonalnosciKalendarzRoute: typeof FunkcjonalnosciKalendarzRoute
+  FunkcjonalnosciKosztyIBudzetRoute: typeof FunkcjonalnosciKosztyIBudzetRoute
+  FunkcjonalnosciRoleIUprawnieniaRoute: typeof FunkcjonalnosciRoleIUprawnieniaRoute
+  FunkcjonalnosciSprzedazRoute: typeof FunkcjonalnosciSprzedazRoute
+  FunkcjonalnosciSzablonyRoute: typeof FunkcjonalnosciSzablonyRoute
+  FunkcjonalnosciZadaniaRoute: typeof FunkcjonalnosciZadaniaRoute
+  FunkcjonalnosciZespolyRoute: typeof FunkcjonalnosciZespolyRoute
   PorownajEstatsVsArkuszeGoogleRoute: typeof PorownajEstatsVsArkuszeGoogleRoute
   PorownajEstatsVsDyskGoogleRoute: typeof PorownajEstatsVsDyskGoogleRoute
   PorownajEstatsVsKalendarzGoogleRoute: typeof PorownajEstatsVsKalendarzGoogleRoute
   PorownajEstatsVsTrelloRoute: typeof PorownajEstatsVsTrelloRoute
   PorownajEstatsVsWhatsappRoute: typeof PorownajEstatsVsWhatsappRoute
-  FunkcjeIndexRoute: typeof FunkcjeIndexRoute
+  FunkcjonalnosciIndexRoute: typeof FunkcjonalnosciIndexRoute
   ApiHelpSearchSplatRoute: typeof ApiHelpSearchSplatRoute
 }
 
@@ -556,102 +561,102 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WypiszRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/funkcje/': {
-      id: '/funkcje/'
-      path: '/funkcje'
-      fullPath: '/funkcje/'
-      preLoaderRoute: typeof FunkcjeIndexRouteImport
+    '/funkcjonalnosci/': {
+      id: '/funkcjonalnosci/'
+      path: '/funkcjonalnosci'
+      fullPath: '/funkcjonalnosci/'
+      preLoaderRoute: typeof FunkcjonalnosciIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/funkcje/aktualnosci': {
-      id: '/funkcje/aktualnosci'
-      path: '/funkcje/aktualnosci'
-      fullPath: '/funkcje/aktualnosci'
-      preLoaderRoute: typeof FunkcjeAktualnosciRouteImport
+    '/funkcjonalnosci/aktualnosci': {
+      id: '/funkcjonalnosci/aktualnosci'
+      path: '/funkcjonalnosci/aktualnosci'
+      fullPath: '/funkcjonalnosci/aktualnosci'
+      preLoaderRoute: typeof FunkcjonalnosciAktualnosciRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/funkcje/dysk': {
-      id: '/funkcje/dysk'
-      path: '/funkcje/dysk'
-      fullPath: '/funkcje/dysk'
-      preLoaderRoute: typeof FunkcjeDyskRouteImport
+    '/funkcjonalnosci/dysk': {
+      id: '/funkcjonalnosci/dysk'
+      path: '/funkcjonalnosci/dysk'
+      fullPath: '/funkcjonalnosci/dysk'
+      preLoaderRoute: typeof FunkcjonalnosciDyskRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/funkcje/ekipy': {
-      id: '/funkcje/ekipy'
-      path: '/funkcje/ekipy'
-      fullPath: '/funkcje/ekipy'
-      preLoaderRoute: typeof FunkcjeEkipyRouteImport
+    '/funkcjonalnosci/ekipy': {
+      id: '/funkcjonalnosci/ekipy'
+      path: '/funkcjonalnosci/ekipy'
+      fullPath: '/funkcjonalnosci/ekipy'
+      preLoaderRoute: typeof FunkcjonalnosciEkipyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/funkcje/etapy': {
-      id: '/funkcje/etapy'
-      path: '/funkcje/etapy'
-      fullPath: '/funkcje/etapy'
-      preLoaderRoute: typeof FunkcjeEtapyRouteImport
+    '/funkcjonalnosci/etapy': {
+      id: '/funkcjonalnosci/etapy'
+      path: '/funkcjonalnosci/etapy'
+      fullPath: '/funkcjonalnosci/etapy'
+      preLoaderRoute: typeof FunkcjonalnosciEtapyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/funkcje/faktury': {
-      id: '/funkcje/faktury'
-      path: '/funkcje/faktury'
-      fullPath: '/funkcje/faktury'
-      preLoaderRoute: typeof FunkcjeFakturyRouteImport
+    '/funkcjonalnosci/faktury': {
+      id: '/funkcjonalnosci/faktury'
+      path: '/funkcjonalnosci/faktury'
+      fullPath: '/funkcjonalnosci/faktury'
+      preLoaderRoute: typeof FunkcjonalnosciFakturyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/funkcje/finansowanie': {
-      id: '/funkcje/finansowanie'
-      path: '/funkcje/finansowanie'
-      fullPath: '/funkcje/finansowanie'
-      preLoaderRoute: typeof FunkcjeFinansowanieRouteImport
+    '/funkcjonalnosci/finansowanie': {
+      id: '/funkcjonalnosci/finansowanie'
+      path: '/funkcjonalnosci/finansowanie'
+      fullPath: '/funkcjonalnosci/finansowanie'
+      preLoaderRoute: typeof FunkcjonalnosciFinansowanieRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/funkcje/kalendarz': {
-      id: '/funkcje/kalendarz'
-      path: '/funkcje/kalendarz'
-      fullPath: '/funkcje/kalendarz'
-      preLoaderRoute: typeof FunkcjeKalendarzRouteImport
+    '/funkcjonalnosci/kalendarz': {
+      id: '/funkcjonalnosci/kalendarz'
+      path: '/funkcjonalnosci/kalendarz'
+      fullPath: '/funkcjonalnosci/kalendarz'
+      preLoaderRoute: typeof FunkcjonalnosciKalendarzRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/funkcje/koszty-i-budzet': {
-      id: '/funkcje/koszty-i-budzet'
-      path: '/funkcje/koszty-i-budzet'
-      fullPath: '/funkcje/koszty-i-budzet'
-      preLoaderRoute: typeof FunkcjeKosztyIBudzetRouteImport
+    '/funkcjonalnosci/koszty-i-budzet': {
+      id: '/funkcjonalnosci/koszty-i-budzet'
+      path: '/funkcjonalnosci/koszty-i-budzet'
+      fullPath: '/funkcjonalnosci/koszty-i-budzet'
+      preLoaderRoute: typeof FunkcjonalnosciKosztyIBudzetRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/funkcje/role-i-uprawnienia': {
-      id: '/funkcje/role-i-uprawnienia'
-      path: '/funkcje/role-i-uprawnienia'
-      fullPath: '/funkcje/role-i-uprawnienia'
-      preLoaderRoute: typeof FunkcjeRoleIUprawnieniaRouteImport
+    '/funkcjonalnosci/role-i-uprawnienia': {
+      id: '/funkcjonalnosci/role-i-uprawnienia'
+      path: '/funkcjonalnosci/role-i-uprawnienia'
+      fullPath: '/funkcjonalnosci/role-i-uprawnienia'
+      preLoaderRoute: typeof FunkcjonalnosciRoleIUprawnieniaRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/funkcje/sprzedaz': {
-      id: '/funkcje/sprzedaz'
-      path: '/funkcje/sprzedaz'
-      fullPath: '/funkcje/sprzedaz'
-      preLoaderRoute: typeof FunkcjeSprzedazRouteImport
+    '/funkcjonalnosci/sprzedaz': {
+      id: '/funkcjonalnosci/sprzedaz'
+      path: '/funkcjonalnosci/sprzedaz'
+      fullPath: '/funkcjonalnosci/sprzedaz'
+      preLoaderRoute: typeof FunkcjonalnosciSprzedazRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/funkcje/szablony': {
-      id: '/funkcje/szablony'
-      path: '/funkcje/szablony'
-      fullPath: '/funkcje/szablony'
-      preLoaderRoute: typeof FunkcjeSzablonyRouteImport
+    '/funkcjonalnosci/szablony': {
+      id: '/funkcjonalnosci/szablony'
+      path: '/funkcjonalnosci/szablony'
+      fullPath: '/funkcjonalnosci/szablony'
+      preLoaderRoute: typeof FunkcjonalnosciSzablonyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/funkcje/zadania': {
-      id: '/funkcje/zadania'
-      path: '/funkcje/zadania'
-      fullPath: '/funkcje/zadania'
-      preLoaderRoute: typeof FunkcjeZadaniaRouteImport
+    '/funkcjonalnosci/zadania': {
+      id: '/funkcjonalnosci/zadania'
+      path: '/funkcjonalnosci/zadania'
+      fullPath: '/funkcjonalnosci/zadania'
+      preLoaderRoute: typeof FunkcjonalnosciZadaniaRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/funkcje/zespoly': {
-      id: '/funkcje/zespoly'
-      path: '/funkcje/zespoly'
-      fullPath: '/funkcje/zespoly'
-      preLoaderRoute: typeof FunkcjeZespolyRouteImport
+    '/funkcjonalnosci/zespoly': {
+      id: '/funkcjonalnosci/zespoly'
+      path: '/funkcjonalnosci/zespoly'
+      fullPath: '/funkcjonalnosci/zespoly'
+      preLoaderRoute: typeof FunkcjonalnosciZespolyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/porownaj/estats-vs-arkusze-google': {
@@ -713,25 +718,25 @@ const rootRouteChildren: RootRouteChildren = {
   RegulaminRoute: RegulaminRoute,
   WaitlistaRoute: WaitlistaRoute,
   WypiszRoute: WypiszRoute,
-  FunkcjeAktualnosciRoute: FunkcjeAktualnosciRoute,
-  FunkcjeDyskRoute: FunkcjeDyskRoute,
-  FunkcjeEkipyRoute: FunkcjeEkipyRoute,
-  FunkcjeEtapyRoute: FunkcjeEtapyRoute,
-  FunkcjeFakturyRoute: FunkcjeFakturyRoute,
-  FunkcjeFinansowanieRoute: FunkcjeFinansowanieRoute,
-  FunkcjeKalendarzRoute: FunkcjeKalendarzRoute,
-  FunkcjeKosztyIBudzetRoute: FunkcjeKosztyIBudzetRoute,
-  FunkcjeRoleIUprawnieniaRoute: FunkcjeRoleIUprawnieniaRoute,
-  FunkcjeSprzedazRoute: FunkcjeSprzedazRoute,
-  FunkcjeSzablonyRoute: FunkcjeSzablonyRoute,
-  FunkcjeZadaniaRoute: FunkcjeZadaniaRoute,
-  FunkcjeZespolyRoute: FunkcjeZespolyRoute,
+  FunkcjonalnosciAktualnosciRoute: FunkcjonalnosciAktualnosciRoute,
+  FunkcjonalnosciDyskRoute: FunkcjonalnosciDyskRoute,
+  FunkcjonalnosciEkipyRoute: FunkcjonalnosciEkipyRoute,
+  FunkcjonalnosciEtapyRoute: FunkcjonalnosciEtapyRoute,
+  FunkcjonalnosciFakturyRoute: FunkcjonalnosciFakturyRoute,
+  FunkcjonalnosciFinansowanieRoute: FunkcjonalnosciFinansowanieRoute,
+  FunkcjonalnosciKalendarzRoute: FunkcjonalnosciKalendarzRoute,
+  FunkcjonalnosciKosztyIBudzetRoute: FunkcjonalnosciKosztyIBudzetRoute,
+  FunkcjonalnosciRoleIUprawnieniaRoute: FunkcjonalnosciRoleIUprawnieniaRoute,
+  FunkcjonalnosciSprzedazRoute: FunkcjonalnosciSprzedazRoute,
+  FunkcjonalnosciSzablonyRoute: FunkcjonalnosciSzablonyRoute,
+  FunkcjonalnosciZadaniaRoute: FunkcjonalnosciZadaniaRoute,
+  FunkcjonalnosciZespolyRoute: FunkcjonalnosciZespolyRoute,
   PorownajEstatsVsArkuszeGoogleRoute: PorownajEstatsVsArkuszeGoogleRoute,
   PorownajEstatsVsDyskGoogleRoute: PorownajEstatsVsDyskGoogleRoute,
   PorownajEstatsVsKalendarzGoogleRoute: PorownajEstatsVsKalendarzGoogleRoute,
   PorownajEstatsVsTrelloRoute: PorownajEstatsVsTrelloRoute,
   PorownajEstatsVsWhatsappRoute: PorownajEstatsVsWhatsappRoute,
-  FunkcjeIndexRoute: FunkcjeIndexRoute,
+  FunkcjonalnosciIndexRoute: FunkcjonalnosciIndexRoute,
   ApiHelpSearchSplatRoute: ApiHelpSearchSplatRoute,
 }
 export const routeTree = rootRouteImport

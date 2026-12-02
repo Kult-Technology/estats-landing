@@ -30,7 +30,7 @@ import {
   type Who,
 } from "./ui";
 
-// /funkcje/zadania, built on clickup.com/features/tasks: hero, before/after, three rows, the dark card, two
+// /funkcjonalnosci/zadania, built on clickup.com/features/tasks: hero, before/after, three rows, the dark card, two
 // rows (ClickUp's are about its AI; Estats has none, so these are what the app does by itself: notices and
 // the reader's own list), the grid of nine, the rest of Estats, security, questions, the closing card.
 // Checked in the app (features/tasks, 2026-11-28): four statuses and four priorities, people and teams as
@@ -707,7 +707,7 @@ export function TasksPage() {
           title="Zadania to dopiero początek"
           sub="Zadania łączą się z etapami, kosztami i sprzedażą flipa. Zobacz resztę Estats."
         />
-        <Platform self="/funkcje/zadania" />
+        <Platform self="/funkcjonalnosci/zadania" />
       </Sec>
 
       <Security />

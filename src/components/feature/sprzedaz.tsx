@@ -16,7 +16,7 @@ import { FAQ } from "./faq";
 import { zl } from "./data";
 import { App, Box, Chip, Face, Fit, Ic, Pill, Tr, type Tone, type Who } from "./ui";
 
-// /funkcje/sprzedaz, built on clickup.com/features/project-time-tracking: hero, three rows, the dark card,
+// /funkcjonalnosci/sprzedaz, built on clickup.com/features/project-time-tracking: hero, three rows, the dark card,
 // two rows (ClickUp's are about its AI; here the settlement and the seller's view), the grid of six, the
 // rest of Estats, security, questions, the closing card. The figures are the /flipy example: Mokotów 12/3
 // costs 553 000 zł in all (470 000 purchase + 83 000 budget), Marta W. holds 40% of the profit for
@@ -469,7 +469,7 @@ export function SalesPage() {
           title="Sprzedaż to dopiero początek"
           sub="Sprzedaż korzysta z kosztów, finansowania i etapów tego samego flipa. Zobacz resztę Estats."
         />
-        <Platform self="/funkcje/sprzedaz" />
+        <Platform self="/funkcjonalnosci/sprzedaz" />
       </Sec>
 
       <Security />

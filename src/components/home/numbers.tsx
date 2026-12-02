@@ -10,7 +10,7 @@ export function Numbers() {
         <div className="imh" data-rv="1">
           <div className="imt">
             <h2 className="h2">
-              To jak dodatkowy pracownik <span className="g">przy każdej inwestycji</span>
+              To jak dodatkowy pracownik <span className="g">przy każdym flipie</span>
             </h2>
             <p className="sub">
               Zespoły flipperów prowadzą w Estats ponad 200 flipów: zakup, remont, sprzedaż i
@@ -31,9 +31,7 @@ export function Numbers() {
                 </span>
               </p>
             </div>
-            <p className="imd">
-              Tyle flipów prowadzą dziś zespoły w Estats - od zakupu po rozliczenie z inwestorem.
-            </p>
+            <p className="imd">Tyle flipów zespoły prowadzą dziś w&nbsp;Estats.</p>
           </div>
           <div className="imc">
             <div className="imk">
@@ -48,7 +46,7 @@ export function Numbers() {
           </div>
           <div className="imc">
             <div className="imk">
-              <p className="iml">Funkcje</p>
+              <p className="iml">Funkcjonalności</p>
               <p className="imv">40+</p>
             </div>
             <p className="imd">Od etapów i kosztów po faktury z KSeF i rozliczenie z inwestorem.</p>

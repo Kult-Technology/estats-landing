@@ -36,23 +36,23 @@ const FEATURES = [
   "Zespoły",
   "Ekipy",
   "Aktualności",
-  "Wszystkie funkcje",
+  "Wszystkie funkcjonalności",
 ];
 const FEATURE_PAGES = {
-  Etapy: "/funkcje/etapy",
-  Zadania: "/funkcje/zadania",
-  "Koszty i budżet": "/funkcje/koszty-i-budzet",
-  Finansowanie: "/funkcje/finansowanie",
-  Sprzedaż: "/funkcje/sprzedaz",
-  Dysk: "/funkcje/dysk",
-  Faktury: "/funkcje/faktury",
-  Szablony: "/funkcje/szablony",
-  Kalendarz: "/funkcje/kalendarz",
-  "Role i uprawnienia": "/funkcje/role-i-uprawnienia",
-  Zespoły: "/funkcje/zespoly",
-  Ekipy: "/funkcje/ekipy",
-  Aktualności: "/funkcje/aktualnosci",
-  "Wszystkie funkcje": "/funkcje",
+  Etapy: "/funkcjonalnosci/etapy",
+  Zadania: "/funkcjonalnosci/zadania",
+  "Koszty i budżet": "/funkcjonalnosci/koszty-i-budzet",
+  Finansowanie: "/funkcjonalnosci/finansowanie",
+  Sprzedaż: "/funkcjonalnosci/sprzedaz",
+  Dysk: "/funkcjonalnosci/dysk",
+  Faktury: "/funkcjonalnosci/faktury",
+  Szablony: "/funkcjonalnosci/szablony",
+  Kalendarz: "/funkcjonalnosci/kalendarz",
+  "Role i uprawnienia": "/funkcjonalnosci/role-i-uprawnienia",
+  Zespoły: "/funkcjonalnosci/zespoly",
+  Ekipy: "/funkcjonalnosci/ekipy",
+  Aktualności: "/funkcjonalnosci/aktualnosci",
+  "Wszystkie funkcjonalności": "/funkcjonalnosci",
 } as const;
 const hasPage = (feature: string): feature is keyof typeof FEATURE_PAGES =>
   feature in FEATURE_PAGES;
@@ -173,7 +173,7 @@ export function SiteFooter({ variant = "light" }: SiteFooterProps) {
               Deweloper<span className="tag">Wkrótce</span>
             </span>
           </Column>
-          <Column {...column("Funkcje")}>
+          <Column {...column("Funkcjonalności")}>
             {FEATURES.map((feature) =>
               hasPage(feature) ? (
                 <Link key={feature} className="fl" to={FEATURE_PAGES[feature]}>

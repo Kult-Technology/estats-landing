@@ -20,7 +20,7 @@ import {
   type Who,
 } from "./ui";
 
-// /funkcje/kalendarz, built on clickup.com/features/calendar: the hero, the old way beside the new, six
+// /funkcjonalnosci/kalendarz, built on clickup.com/features/calendar: the hero, the old way beside the new, six
 // cards cut three fifths and two fifths, pills over one wide picture, a grid of nine, the questions and
 // the dark card. ClickUp's "join any call" cards are left out: Estats has no call or calendar links yet.
 // Checked in the app (features/agency EventCalendar, features/portfolio, 2026-11-30): one calendar in

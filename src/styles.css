@@ -174,11 +174,12 @@ a{color:#005ecc;text-decoration:none}
 .nvcol-n{flex:0 0 225px}
 .nvstack{display:flex;flex:1 1 0;flex-direction:column;min-width:0}
 .nvcols{display:flex;align-items:flex-start}
-/* ClickUp's More column last; Dokumenty, the shortest, gives it some room. Narrower, More stands under
-   Dokumenty so the columns keep their width */
-.nvcols>.d3{flex-grow:.8}
-.nvcols>.d5{flex-grow:1.2}
-@media (min-width:900px) and (max-width:1240px){.nvcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);align-items:start}.nvcols>.d2{grid-area:1/1/3/2}.nvcols>.d3{grid-area:1/2/2/3}.nvcols>.d4{grid-area:1/3/3/4}.nvcols>.d5{grid-area:2/2/3/3;padding-top:4px}}
+/* ClickUp's More column last, as wide as its longest name ("Wszystkie funkcjonalności"), the other three sharing
+   the rest; Dokumenty, the shortest, gives way first. Narrower, More stands under Dokumenty so the columns keep
+   their width, and there a long name takes a second line rather than running under the column's edge */
+.nvcols>.d3{flex-grow:.7}
+.nvcols>.d5{flex:0 0 auto}
+@media (min-width:900px) and (max-width:1240px){.nvcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);align-items:start}.nvcols>.d2{grid-area:1/1/3/2}.nvcols>.d3{grid-area:1/2/2/3}.nvcols>.d4{grid-area:1/3/3/4}.nvcols>.d5{grid-area:2/2/3/3;padding-top:4px}.nvcols>.d5 .nvfi{white-space:normal}}
 .nvcap{margin:0;padding:0 6px;font-family:"Sometype Mono",ui-monospace,Menlo,monospace;font-size:14px;line-height:18px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;color:#838383;white-space:nowrap}
 .nvlist{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .nvlist-w{align-items:stretch;gap:12px}

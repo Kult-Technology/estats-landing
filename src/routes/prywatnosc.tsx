@@ -349,9 +349,9 @@ function PrivacyPage() {
           <section className="lgb" id="s14">
             <h2>14. Zmiany polityki</h2>
             <p>
-              Politykę aktualizujemy, gdy zmieniają się funkcje, dostawcy albo przepisy. O istotnych
-              zmianach informujemy e-mailem albo w aplikacji. Aktualna wersja jest zawsze dostępna
-              pod adresem estats.pl/prywatnosc.
+              Politykę aktualizujemy, gdy zmieniają się funkcjonalności, dostawcy albo przepisy. O
+              istotnych zmianach informujemy e-mailem albo w aplikacji. Aktualna wersja jest zawsze
+              dostępna pod adresem estats.pl/prywatnosc.
             </p>
           </section>
           <section className="lgb" id="s15">

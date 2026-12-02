@@ -172,9 +172,10 @@ export function Security({ bleedRef }: { bleedRef: Ref<HTMLDivElement> }) {
               </div>
             </div>
             <div className="dcl" onPointerMove={spotlight} onPointerLeave={spotlightOut}>
-              <h3>Inwestor widzi tylko swoje</h3>
+              <h3>Inwestor widzi tylko swoje pieniądze</h3>
               <p>
-                Każdy inwestor czyta wyłącznie swoje pieniądze. Cudze liczby dla niego nie istnieją.
+                Każdy inwestor widzi swój wkład, zysk i&nbsp;wypłatę. Kwot innych inwestorów
+                nie&nbsp;zobaczy.
               </p>
               <div className="figb" aria-hidden="true">
                 <span className="figl">Flipper widzi wszystkich</span>
@@ -383,9 +384,7 @@ export function Security({ bleedRef }: { bleedRef: Ref<HTMLDivElement> }) {
           <div className="dsh" data-rv="1">
             <span className="deb">Twoje dane</span>
             <h3>Jeden cel: Twoja praca w Estats</h3>
-            <p>
-              Przetwarzamy je wyłącznie po to, żeby Estats działał dla Ciebie. Do niczego innego.
-            </p>
+            <p>Przetwarzamy je tylko po to, żeby Estats działał dla Ciebie.</p>
           </div>
           <div className="dgr dg3" data-rv="2">
             <div className="dcl" onPointerMove={spotlight} onPointerLeave={spotlightOut}>

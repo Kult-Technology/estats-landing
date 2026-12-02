@@ -882,7 +882,7 @@ function SecurityPage() {
               <div className="sxnr">
                 <i>01</i>
                 <div>
-                  <b>Uprawnienia powstają razem z funkcją</b>
+                  <b>Uprawnienia powstają razem z funkcjonalnością</b>
                   <span>
                     Każdy nowy widok, lista i licznik od pierwszej wersji pokazuje dane tylko
                     osobom, które mają do nich dostęp.

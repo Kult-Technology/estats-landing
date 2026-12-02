@@ -21,7 +21,7 @@ import {
   type Who,
 } from "./ui";
 
-// /funkcje/role-i-uprawnienia, built on clickup.com/features/views - as /funkcje/koszty-i-budzet is: the
+// /funkcjonalnosci/role-i-uprawnienia, built on clickup.com/features/views - as /funkcjonalnosci/koszty-i-budzet is: the
 // hero, a picture with tabs, five cards with a picture at the foot, articles with a pinned list of them,
 // the questions and the dark card. ClickUp's reviews and blog posts are left out; Estats has neither.
 // Checked in the app (features/access, pages/RoleAccess, 2026-11-30): six built-in roles (Administrator,

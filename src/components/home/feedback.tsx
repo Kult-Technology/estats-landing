@@ -87,10 +87,12 @@ export function Feedback() {
             <h3>
               Twoje pomysły <span className="g">trafiają do Estats</span>
             </h3>
-            <p>Zgłaszaj pomysły, głosuj na kolejne funkcje i śledź ważne zmiany w Estats.</p>
+            <p>
+              Zgłaszaj pomysły, głosuj na kolejne funkcjonalności i śledź ważne zmiany w Estats.
+            </p>
             <div className="ib">
               <a className="ibh" href={FEEDBACK_URL}>
-                <span>Zaproponuj nową funkcję…</span>
+                <span>Zaproponuj nową funkcjonalność…</span>
                 <i>
                   <IconPlus width="16" height="16" strokeWidth="2.2" aria-hidden="true" />
                 </i>

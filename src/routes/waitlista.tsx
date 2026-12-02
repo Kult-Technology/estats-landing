@@ -485,8 +485,8 @@ function WaitlistPage() {
                         </div>
                       </li>
                     </ol>
-                    <Link className="btn" to="/funkcje" data-rise="" style={rise(7)}>
-                      Zobacz wszystkie funkcje
+                    <Link className="btn" to="/funkcjonalnosci" data-rise="" style={rise(7)}>
+                      Zobacz wszystkie funkcjonalności
                       <IconArrowRight width="20" height="20" aria-hidden="true" />
                     </Link>
                     <button

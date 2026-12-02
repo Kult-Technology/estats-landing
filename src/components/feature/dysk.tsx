@@ -31,7 +31,7 @@ import {
   type Who,
 } from "./ui";
 
-// /funkcje/dysk, built on clickup.com/features/docs: the stacked hero, before/after, three rows, the dark
+// /funkcjonalnosci/dysk, built on clickup.com/features/docs: the stacked hero, before/after, three rows, the dark
 // card, two rows (ClickUp's are about its AI; here what Estats does without being asked), the grid of six,
 // the rest of Estats, security, questions, the closing card. The example is the documents of Mokotów 12/3.
 // Checked in the app (features/docs and features/files, 2026-11-29): Dysk is a workspace page with the
@@ -666,7 +666,7 @@ export function DiskPage() {
 
       <Sec>
         <Head title="Dysk to dopiero początek" />
-        <Platform self="/funkcje/dysk" />
+        <Platform self="/funkcjonalnosci/dysk" />
       </Sec>
 
       <Security />

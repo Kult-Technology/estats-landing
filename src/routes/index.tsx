@@ -1,14 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useCallback, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 
 import { Closing } from "../components/home/closing";
 import { Features } from "../components/home/features";
 import { Feedback } from "../components/home/feedback";
-import { Hero, type HeroView } from "../components/home/hero";
+import { Hero } from "../components/home/hero";
 import { MobileApp } from "../components/home/mobile-app";
 import { Numbers } from "../components/home/numbers";
 import { Pricing } from "../components/home/pricing";
-import { ProductStrip } from "../components/home/products";
 import { Roles } from "../components/home/roles";
 import { Security } from "../components/home/security";
 import { Team } from "../components/home/team";
@@ -17,7 +16,6 @@ import { ToolsThread } from "../components/home/tools";
 import { useScrollScenes, useStageScale } from "../components/home/use-scroll-scenes";
 import { SiteFooter } from "../components/site-footer";
 import { SiteNav } from "../components/site-nav";
-import { useAutoAdvance } from "../hooks/use-auto-advance";
 import { useReveal } from "../hooks/use-reveal";
 import {
   OG_IMAGE,
@@ -39,15 +37,6 @@ import pageCss from "../styles/pages/home.css?url";
 const TITLE = "Estats | Aplikacja do flipów nieruchomości • Flipperzy i inwestorzy";
 const DESCRIPTION =
   "Estats to aplikacja do flipów nieruchomości. Od zakupu i remontu po sprzedaż i podział zysku w jednym miejscu. Dla flipperów, inwestorów i biur nieruchomości.";
-
-// The product window walks through these views, each held for its own time
-const VIEWS: HeroView[] = ["list", "flip", "board", "timeline"];
-const VIEW_DURATION: Record<HeroView, number> = {
-  list: 10500,
-  flip: 9000,
-  board: 7500,
-  timeline: 7500,
-};
 
 export const Route = createFileRoute("/")({
   // The page waits for its stylesheet before it is drawn (lib/stylesheet.ts)
@@ -97,13 +86,6 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-// Whether any part of an element is inside the window
-const onScreen = (el: Element | null) => {
-  if (!el) return false;
-  const r = el.getBoundingClientRect();
-  return r.bottom > 0 && r.top < (window.innerHeight || 800);
-};
-
 function Home() {
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -122,24 +104,14 @@ function Home() {
     if (id) document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
   }, []);
 
-  // The product window walks its views while it is on screen; a view picked by hand holds for 20 s
-  const [viewIndex, pickViewIndex] = useAutoAdvance({
-    count: VIEWS.length,
-    duration: (i) => VIEW_DURATION[VIEWS[i]],
-    active: () => onScreen(stageRef.current),
-    resumeAfter: 20000,
-    onProgress: (p) => stageRef.current?.style.setProperty("--vp", p.toFixed(3)),
-  });
-  const showView = useCallback(
-    (view: HeroView) => pickViewIndex(VIEWS.indexOf(view)),
-    [pickViewIndex],
-  );
-
   return (
     <div className="es" ref={rootRef}>
+      {/* The newest update on the changelog (25 listopada 2026); on hover the whole line takes ClickUp's
+          streaming highlight */}
       <a className="ann" href={CHANGELOG_URL}>
-        <span className="annt">NOWOŚĆ:</span>
-        <b>Wyniki, cele i ranking w Agencji</b>
+        <span className="annx">
+          NOWOŚĆ: <b>Powiadomienia i&nbsp;logowanie przez Google</b>
+        </span>
         <svg
           width="16"
           height="16"
@@ -155,8 +127,7 @@ function Home() {
         </svg>
       </a>
       <SiteNav />
-      <Hero view={VIEWS[viewIndex]} onShowView={showView} stageRef={stageRef} />
-      <ProductStrip />
+      <Hero stageRef={stageRef} />
       <ToolsThread />
       <Features />
       <Team sceneRef={sceneRef} />

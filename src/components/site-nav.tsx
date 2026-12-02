@@ -12,18 +12,18 @@ type Menu = "" | "p" | "s" | "h";
 const AHEAD: Record<Menu, string[]> = {
   "": ["/cennik", "/bezpieczenstwo", "/waitlista"],
   p: [
-    "/funkcje",
+    "/funkcjonalnosci",
     "/flipy",
     "/inwestor",
     "/agencja",
-    "/funkcje/etapy",
-    "/funkcje/zadania",
-    "/funkcje/koszty-i-budzet",
-    "/funkcje/finansowanie",
-    "/funkcje/sprzedaz",
-    "/funkcje/dysk",
-    "/funkcje/faktury",
-    "/funkcje/szablony",
+    "/funkcjonalnosci/etapy",
+    "/funkcjonalnosci/zadania",
+    "/funkcjonalnosci/koszty-i-budzet",
+    "/funkcjonalnosci/finansowanie",
+    "/funkcjonalnosci/sprzedaz",
+    "/funkcjonalnosci/dysk",
+    "/funkcjonalnosci/faktury",
+    "/funkcjonalnosci/szablony",
   ],
   s: [],
   h: ["/regulamin", "/prywatnosc"],
@@ -142,7 +142,7 @@ const PRODUCTS = [
   },
 ] as const;
 
-// What the product does. Every feature has its own page (/funkcje/*).
+// What the product does. Every feature has its own page (/funkcjonalnosci/*).
 const FEATURES = [
   {
     title: "Flip od A do Z",
@@ -150,27 +150,27 @@ const FEATURES = [
     items: [
       {
         label: "Etapy",
-        to: "/funkcje/etapy",
+        to: "/funkcjonalnosci/etapy",
         icon: <AppGlyph n="flag" />,
       },
       {
         label: "Zadania",
-        to: "/funkcje/zadania",
+        to: "/funkcjonalnosci/zadania",
         icon: <AppGlyph n="check-square" />,
       },
       {
         label: "Koszty i budżet",
-        to: "/funkcje/koszty-i-budzet",
+        to: "/funkcjonalnosci/koszty-i-budzet",
         icon: <AppGlyph n="wallet" />,
       },
       {
         label: "Finansowanie",
-        to: "/funkcje/finansowanie",
+        to: "/funkcjonalnosci/finansowanie",
         icon: <AppGlyph n="bank" />,
       },
       {
         label: "Sprzedaż",
-        to: "/funkcje/sprzedaz",
+        to: "/funkcjonalnosci/sprzedaz",
         icon: <AppGlyph n="tag" />,
       },
     ],
@@ -181,13 +181,13 @@ const FEATURES = [
     items: [
       {
         label: "Dysk",
-        to: "/funkcje/dysk",
+        to: "/funkcjonalnosci/dysk",
         icon: <AppGlyph n="rail-docs" />,
       },
-      { label: "Faktury", to: "/funkcje/faktury", icon: <i className="ksg" /> },
+      { label: "Faktury", to: "/funkcjonalnosci/faktury", icon: <i className="ksg" /> },
       {
         label: "Szablony",
-        to: "/funkcje/szablony",
+        to: "/funkcjonalnosci/szablony",
         icon: <AppGlyph n="template" />,
       },
     ],
@@ -198,27 +198,27 @@ const FEATURES = [
     items: [
       {
         label: "Role i uprawnienia",
-        to: "/funkcje/role-i-uprawnienia",
+        to: "/funkcjonalnosci/role-i-uprawnienia",
         icon: <AppGlyph n="shield" />,
       },
       {
         label: "Zespoły",
-        to: "/funkcje/zespoly",
+        to: "/funkcjonalnosci/zespoly",
         icon: <AppGlyph n="rail-teams" />,
       },
       {
         label: "Ekipy",
-        to: "/funkcje/ekipy",
+        to: "/funkcjonalnosci/ekipy",
         icon: <AppGlyph n="wrench" />,
       },
       {
         label: "Kalendarz",
-        to: "/funkcje/kalendarz",
+        to: "/funkcjonalnosci/kalendarz",
         icon: <AppGlyph n="calendar" />,
       },
       {
         label: "Aktualności",
-        to: "/funkcje/aktualnosci",
+        to: "/funkcjonalnosci/aktualnosci",
         icon: <AppGlyph n="message" />,
       },
     ],
@@ -229,7 +229,11 @@ const FEATURES = [
 // listed, not linked, as Deweloper is. Both marks are in colour, as ClickUp's are: four squares under the
 // app's rail glyphs, and the tile the app's settings put over Integracje.
 const MORE = [
-  { label: "Wszystkie funkcje", to: "/funkcje", icon: <AppGlyph n="all-features" /> },
+  {
+    label: "Wszystkie funkcjonalności",
+    to: "/funkcjonalnosci",
+    icon: <AppGlyph n="all-features" />,
+  },
   { label: "Integracje", to: null, icon: <AppGlyph n="app-center" />, soon: true },
 ] as const;
 

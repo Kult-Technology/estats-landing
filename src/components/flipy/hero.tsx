@@ -100,7 +100,7 @@ export function Hero() {
           <div className="fy-prompt-in">
             <p>
               <KsefMark />
-              Nowa faktura od Leroy Merlin Polska na 860,00&nbsp;zł.
+              Nowa faktura od Leroy&nbsp;Merlin&nbsp;Polska na 860,00&nbsp;zł.
             </p>
             <div className="fy-prompt-row">
               <span className="fy-chip">
