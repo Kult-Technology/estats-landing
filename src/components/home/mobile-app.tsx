@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { nb } from "../../lib/text";
 import { IconCalendarDue, IconCheck, IconDeviceMobile, IconPlus, IconWorld } from "../icons";
 import { IosNotification, IosStatusBar, IosTabBar } from "./ios";
 
@@ -37,14 +38,15 @@ export function MobileApp() {
         <div className="mob" data-rv="1">
           <div className="mobt">
             <span className="eb">Aplikacja mobilna</span>
+            {/* For every audience at once: the flipper's renovations, the investor's payouts and the
+                agency's reservations */}
             <h3 className="rpt">
-              Wiesz, zanim ktoś zadzwoni.{" "}
-              <span className="g">Aplikacja na telefon już wkrótce.</span>
+              Twój biznes w&nbsp;kieszeni. <span className="g">Aplikacja już wkrótce.</span>
             </h3>
             <p className="rpp">
-              Estats da Ci znać o&nbsp;nowych zdjęciach z&nbsp;remontu, fakturze do zapłaty
-              i&nbsp;wpłacie inwestora. Zobaczysz to od razu na ekranie blokady. Do premiery
-              aplikacji Estats działa w&nbsp;przeglądarce telefonu.
+              {nb(
+                "Remonty, wypłaty i rezerwacje sprawdzisz z każdego miejsca. Ważne zmiany zobaczysz od razu na ekranie blokady.",
+              )}
             </p>
             <div className="mfl">
               <div className="mfi">
@@ -56,19 +58,13 @@ export function MobileApp() {
                     </>,
                   )}
                 </span>
-                <span>
-                  <b>Powiadomienia o tym, co ważne</b>Tylko z&nbsp;Twoich flipów: zdjęcia, koszty,
-                  etapy i&nbsp;wpłaty.
-                </span>
+                <b>Powiadomienia o&nbsp;tym, co ważne</b>
               </div>
               <div className="mfi">
                 <span className="ico i-b">
                   <IconCalendarDue width="20" height="20" strokeWidth="1.6" aria-hidden="true" />
                 </span>
-                <span>
-                  <b>Przypomnienia, zanim minie termin</b>Estats przypomni na czas o&nbsp;akcie,
-                  odbiorze etapu i&nbsp;racie dla inwestora.
-                </span>
+                <b>Przypomnienia o&nbsp;terminach</b>
               </div>
               <div className="mfi">
                 <span className="ico i-b">
@@ -79,10 +75,7 @@ export function MobileApp() {
                     </>,
                   )}
                 </span>
-                <span>
-                  <b>Aktualizacja prosto z nieruchomości</b>Zdjęcia i opis dodasz, zanim wyjdziesz z
-                  lokalu.
-                </span>
+                <b>Zdjęcia i&nbsp;dokumenty z&nbsp;każdego miejsca</b>
               </div>
             </div>
             <div className="mpl">

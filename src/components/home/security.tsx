@@ -441,26 +441,11 @@ export function Security({ bleedRef }: { bleedRef: Ref<HTMLDivElement> }) {
               <p className="sm">Nikomu nie sprzedajemy danych i nie wyświetlamy reklam.</p>
             </div>
           </div>
-          <div
-            data-rv="2"
-            style={{
-              marginTop: "72px",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: "20px",
-              textAlign: "center",
-            }}
-          >
+          {/* Where Estats works and where to read more: one row of platforms and one of links on a wide screen; on
+              a phone the platforms are a 2x2 grid ruled like the cards above and the links a list (home.css) */}
+          <div className="dav" data-rv="2">
             <span className="deb">Dostępne wszędzie</span>
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                justifyContent: "center",
-                gap: "12px 32px",
-              }}
-            >
+            <div className="dpl">
               <span className="plat">
                 <IconWorld width="16" height="16" aria-hidden="true" />
                 Przeglądarka
@@ -491,16 +476,7 @@ export function Security({ bleedRef }: { bleedRef: Ref<HTMLDivElement> }) {
                 Aplikacja mobilna<span className="tag tag-d">Wkrótce</span>
               </span>
             </div>
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                justifyContent: "center",
-                alignItems: "center",
-                gap: "10px 24px",
-                marginTop: "12px",
-              }}
-            >
+            <div className="dln">
               <Link className="btn btn-w" to="/waitlista">
                 Zacznij
               </Link>

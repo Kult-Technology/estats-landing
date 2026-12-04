@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 
 import { CHANGELOG_URL, CONTACT_URL, FEEDBACK_URL, HELP_URL } from "../../lib/site";
-import { IconArrowRight, IconCheck, IconPlus } from "../icons";
+import { nb } from "../../lib/text";
+import { IconArrowRight, IconPlus } from "../icons";
 
 const icon = (children: ReactNode) => (
   <svg
@@ -19,15 +20,28 @@ const icon = (children: ReactNode) => (
   </svg>
 );
 
-// The ideas board, as it looks on the feedback site: what is planned and what has just shipped
+// The ideas board, as it looks on the feedback site: one idea up for a vote for each audience, its chip
+// naming who it is for and its votes beside it, so a reader sees an idea can be voted on. These are ideas,
+// not promises, so none is marked as planned or shipped
 const IDEAS = [
-  { title: "Generator umów", desc: "Szkic umowy z danych flipa, gotowy do podpisu", done: false },
   {
-    title: "Automatyczne przypisywanie faktur",
-    desc: "Wrzucasz fakturę, a ona trafia na właściwy flip",
-    done: false,
+    title: "Asystent AI Twoich flipów",
+    desc: "Pytasz, ile kosztowały łazienki w tym roku, i od razu dostajesz odpowiedź.",
+    group: "Flipperzy",
+    votes: 48,
   },
-  { title: "Strona sprzedawcy w Agencji", desc: "Wyniki, cele i ranking", done: true },
+  {
+    title: "Alert ryzyka",
+    desc: "Dostajesz powiadomienie, gdy flip przekracza budżet albo termin.",
+    group: "Inwestorzy",
+    votes: 36,
+  },
+  {
+    title: "Klienci dopasowani do ofert",
+    desc: "Nowa nieruchomość sama trafia do klientów, którzy jej szukają.",
+    group: "Biura nieruchomości",
+    votes: 29,
+  },
 ];
 
 const HELP = [
@@ -92,35 +106,30 @@ export function Feedback() {
             </p>
             <div className="ib">
               <a className="ibh" href={FEEDBACK_URL}>
-                <span>Zaproponuj nową funkcjonalność…</span>
+                <span>Zaproponuj pomysł…</span>
                 <i>
                   <IconPlus width="16" height="16" strokeWidth="2.2" aria-hidden="true" />
                 </i>
               </a>
               {IDEAS.map((idea) => (
-                <a key={idea.title} className="ibr" href={idea.done ? CHANGELOG_URL : FEEDBACK_URL}>
-                  <span className={idea.done ? "ibv done" : "ibv"}>
-                    {idea.done ? (
-                      <IconCheck width="16" height="16" strokeWidth="2.6" aria-hidden="true" />
-                    ) : (
-                      <svg
-                        width="14"
-                        height="14"
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        aria-hidden="true"
-                      >
-                        <path d="M11.2 5.2a1 1 0 0 1 1.6 0l7 9.6a1 1 0 0 1-.8 1.6H5a1 1 0 0 1-.8-1.6z" />
-                      </svg>
-                    )}
+                <a key={idea.title} className="ibr" href={FEEDBACK_URL}>
+                  <span className="ibv">
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M11.2 5.2a1 1 0 0 1 1.6 0l7 9.6a1 1 0 0 1-.8 1.6H5a1 1 0 0 1-.8-1.6z" />
+                    </svg>
+                    {idea.votes}
                   </span>
                   <span className="ibt">
-                    <b>{idea.title}</b>
-                    {idea.desc}
+                    <b>{nb(idea.title)}</b>
+                    {nb(idea.desc)}
                   </span>
-                  <span className={idea.done ? "ibs done" : "ibs"}>
-                    {idea.done ? "Gotowe" : "W planach"}
-                  </span>
+                  <span className="ibs">{idea.group}</span>
                 </a>
               ))}
             </div>

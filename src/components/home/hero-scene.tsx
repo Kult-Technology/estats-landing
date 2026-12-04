@@ -1361,7 +1361,7 @@ function ActorPointer({ who, at }: { who: Actor; at: Point }) {
   );
 }
 
-function TopBar() {
+export function TopBar() {
   return (
     <div className="sbar" aria-hidden="true">
       <WorkspaceChip />
@@ -1380,7 +1380,7 @@ function TopBar() {
 
 // The app's rail (estats features/workspace/productRail.ts): no logo, Główna first, Flipy lit with its filled
 // mark, Więcej for the rest, Zaproś and Pomoc at its foot. The AI mark is left out: it is not built yet.
-function Rail() {
+export function Rail() {
   const items: [HeroGlyphName, string, boolean?][] = [
     ["home", "Główna"],
     ["rail-flips-filled", "Flipy", true],

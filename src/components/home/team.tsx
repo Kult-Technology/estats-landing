@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 
+import { nb } from "../../lib/text";
 import {
   IconCursorSmall,
   IconStatusActive,
@@ -26,8 +27,9 @@ export function Team() {
           Flipuj w zespole. <span className="g">Skaluj bez chaosu.</span>
         </h2>
         <p className="sub" data-rv="2" style={{ maxWidth: "650px" }}>
-          Jeden flip to kilka osób: flipper, koordynator, sprzedawca i&nbsp;inwestor. W&nbsp;Estats
-          pracują w&nbsp;jednym miejscu, więc prowadzisz więcej flipów naraz.
+          {nb(
+            "Gdy wszystko masz w głowie, utkniesz na dwóch flipach. W Estats zespół wie, co robić i na kiedy. Inwestor widzi postęp na bieżąco, a Ty kupujesz kolejne mieszkania.",
+          )}
         </p>
         <div
           data-rv="3"

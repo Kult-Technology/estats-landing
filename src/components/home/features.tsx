@@ -1,3 +1,4 @@
+import { nb } from "../../lib/text";
 import { spotlight, spotlightOut } from "../../lib/ui";
 import {
   IconCalendarDue,
@@ -27,7 +28,7 @@ export function Features() {
       <div className="w" style={{ paddingBottom: "48px" }}>
         <div
           style={{
-            maxWidth: "560px",
+            maxWidth: "640px",
             margin: "0 auto",
             display: "flex",
             flexDirection: "column",
@@ -36,11 +37,15 @@ export function Features() {
             textAlign: "center",
           }}
         >
+          {/* What every reader gains, flipper, investor or agency alike; "zarabiać na nieruchomościach" is a
+              phrase people search for */}
           <h2 className="h2" data-rv="1">
-            Flipy, inwestorzy i sprzedaż <span className="g">w Estats</span>
+            Zarabiaj więcej <span className="g">na nieruchomościach</span>
           </h2>
           <p className="sub" data-rv="2">
-            Ponad 40 funkcjonalności zastępuje Excela, WhatsAppa i&nbsp;foldery.
+            {nb(
+              "Ponad 40 funkcjonalności dla flipperów, inwestorów i biur nieruchomości. Mniej czasu tracisz na Excela i telefony, więcej masz na kolejne transakcje.",
+            )}
           </p>
         </div>
       </div>

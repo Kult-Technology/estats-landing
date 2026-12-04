@@ -80,9 +80,9 @@ export function Hero({ stageRef }: { stageRef: RefObject<HTMLDivElement | null> 
         {/* ClickUp's hero: the headline on one line, the description on two (the break is ClickUp's too) */}
         <h1 className="h1 h1-one">Prowadź więcej flipów w&nbsp;jednej aplikacji</h1>
         <p className="hsub hsub-two">
-          {nb("Estats to aplikacja do flipów nieruchomości i dla inwestorów.")}
+          {nb("Estats to aplikacja do flipów, inwestycji i sprzedaży nieruchomości.")}
           <br className="hbr" />{" "}
-          {nb("Skaluj swój biznes nieruchomości dzięki dedykowanym narzędziom.")}
+          {nb("Znasz zysk z każdej transakcji i zamykasz ich więcej w tym samym czasie.")}
         </p>
         <div className="hcta">
           <span className="hbt">

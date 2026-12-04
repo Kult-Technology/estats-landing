@@ -1,14 +1,187 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type CSSProperties, type FocusEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type FocusEvent,
+  type ReactNode,
+} from "react";
 
+import { nb } from "../../lib/text";
 import { flag, prefersReducedMotion } from "../../lib/ui";
-import { IconEye, IconPercentage, IconUsers } from "../icons";
+import { IconEye, IconUsers } from "../icons";
 
 const TABS = [
   { label: "Flipperzy" },
   { label: "Inwestorzy" },
   { label: "Biura nieruchomości" },
   { label: "Deweloperzy", soon: true },
+];
+
+const glyph = (...paths: string[]) => (
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.6"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    {paths.map((d) => (
+      <path key={d} d={d} />
+    ))}
+  </svg>
+);
+
+type Panel = {
+  title: string;
+  grey: string;
+  text: string;
+  // The tools the audience leaves behind, drawn with their logos as ClickUp's "Replaces" row
+  replaces: { name: string; logo: string }[];
+  rows: { icon: ReactNode; text: string }[];
+  img: string;
+};
+
+// What each audience gains, said as the result and not as the feature. Facts checked in the app: the profit
+// forecast follows every cost, Oś czasu plans sales and free capital, a KSeF invoice is taken with one
+// "Przyjmij", an investor sees flips from every workspace that funds them, Agencja counts commissions
+const PANELS: Panel[] = [
+  {
+    title: "Każdy flip",
+    grey: "z większym zyskiem",
+    text: "Widzisz, gdzie remont zjada marżę, zanim będzie za późno. Prognoza zysku zmienia się z każdym kosztem.",
+    replaces: [
+      { name: "Excel", logo: "excel" },
+      { name: "WhatsApp", logo: "whatsapp" },
+      { name: "Dysk Google", logo: "google-drive" },
+    ],
+    rows: [
+      {
+        icon: glyph(
+          "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0",
+          "M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0",
+          "M13.41 10.59l2.59 -2.59",
+          "M7 12a5 5 0 0 1 5 -5",
+        ),
+        text: "Znasz zysk, zanim sprzedasz",
+      },
+      {
+        icon: glyph(
+          "M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2",
+          "M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2",
+          "M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5",
+          "M12 17v1m0 -8v1",
+        ),
+        text: "Przekroczony budżet widzisz od razu",
+      },
+      {
+        icon: glyph(
+          "M10 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0",
+          "M10 20h-6",
+          "M14 20h6",
+          "M12 15l-2 -2h-3a1 1 0 0 1 -1 -1v-8a1 1 0 0 1 1 -1h10a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-3l-2 2",
+        ),
+        text: "Wiesz, kiedy odzyskasz kapitał",
+      },
+      {
+        icon: glyph(
+          "M14 3v4a1 1 0 0 0 1 1h4",
+          "M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z",
+          "M9 7l1 0",
+          "M9 13l6 0",
+          "M13 17l2 0",
+        ),
+        text: "Faktury z KSeF przypisujesz jednym kliknięciem",
+      },
+    ],
+    img: "flipy",
+  },
+  {
+    title: "Wiesz, ile zarabiają",
+    grey: "Twoje pieniądze",
+    text: "Wszystkie flipy, które finansujesz, masz w jednym miejscu. Zysk, wypłaty i postęp remontu sprawdzasz bez dzwonienia do flippera.",
+    replaces: [
+      { name: "Excel", logo: "excel" },
+      { name: "Gmail", logo: "gmail" },
+      { name: "WhatsApp", logo: "whatsapp" },
+    ],
+    rows: [
+      { icon: glyph("M4 19l16 0", "M4 15l4 -6l4 2l4 -5l4 4"), text: "Zysk z każdej inwestycji" },
+      {
+        icon: glyph(
+          "M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4",
+          "M14 18a4 4 0 1 0 8 0a4 4 0 1 0 -8 0",
+          "M15 3v4",
+          "M7 3v4",
+          "M3 11h16",
+          "M18 16.496v1.504l1 1",
+        ),
+        text: "Terminy wypłat w kalendarzu",
+      },
+      {
+        icon: glyph(
+          "M15 8h.01",
+          "M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12z",
+          "M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5",
+          "M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3",
+        ),
+        text: "Postęp remontu na zdjęciach",
+      },
+      {
+        icon: <IconEye width="20" height="20" strokeWidth="1.6" aria-hidden="true" />,
+        text: "Flipy od wielu flipperów w jednym miejscu",
+      },
+    ],
+    img: "inwestor",
+  },
+  {
+    title: "Więcej transakcji",
+    grey: "z tym samym zespołem",
+    text: "Żaden klient i żaden termin aktu nie umyka. Prowizje liczą się same, a Ty widzisz, kto sprzedaje najwięcej.",
+    replaces: [
+      { name: "Excel", logo: "excel" },
+      { name: "Kalendarz Google", logo: "google-calendar" },
+      { name: "WhatsApp", logo: "whatsapp" },
+    ],
+    rows: [
+      {
+        icon: <IconUsers width="20" height="20" aria-hidden="true" />,
+        text: "Każdy klient ze statusem",
+      },
+      {
+        icon: glyph(
+          "M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z",
+          "M16 3v4",
+          "M8 3v4",
+          "M4 11h16",
+          "M8 15h2v2h-2z",
+        ),
+        text: "Prezentacje w jednym kalendarzu",
+      },
+      {
+        icon: glyph(
+          "M3 17c3.333 -3.333 5 -6 5 -8c0 -3 -1 -3 -2 -3s-2.032 1.085 -2 3c.034 2.048 1.658 4.877 2.5 6c1.5 2 2.5 2.5 3.5 1l2 -3c.333 2.667 1.333 4 3 4c.53 0 2.639 -2 3 -2c.517 0 1.517 .667 3 2",
+        ),
+        text: "Zadatki i akty bez przegapionych terminów",
+      },
+      {
+        icon: glyph(
+          "M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0",
+          "M12 7a5 5 0 1 0 5 5",
+          "M13 3.055a9 9 0 1 0 7.941 7.945",
+          "M15 6v3h3l3 -3h-3v-3l-3 3",
+          "M15 9l-3 3",
+        ),
+        text: "Ranking, który motywuje sprzedawców",
+      },
+    ],
+    img: "agencja",
+  },
 ];
 
 // How long an audience stays before the next one takes its place, in ms: the length of the bar
@@ -123,307 +296,53 @@ export function Roles() {
           onFocus={() => setHeld(true)}
           onBlur={release}
         >
-          <div className="rpn" data-on={flag(role === 0)} aria-hidden={role !== 0}>
+          {PANELS.map((panel, i) => (
             <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "flex-start",
-                gap: "18px",
-              }}
+              key={panel.img}
+              className="rpn"
+              data-on={flag(role === i)}
+              aria-hidden={role !== i}
             >
-              <h3 className="rpt">
-                Wszystkie flipy <span className="g">w&nbsp;jednym przeglądzie</span>
-              </h3>
-              <p className="rpp">Kapitał, budżety i&nbsp;terminy masz na jednym ekranie.</p>
-              <div className="rep">
-                <span className="eb">Zastępuje</span>
-                <span className="mp">Excel</span>
-                <span className="mp">WhatsApp</span>
-                <span className="mp">Segregatory</span>
-              </div>
-              <Link
-                className="btn btn-sm"
-                to="/waitlista"
-                style={{ minHeight: "40px", padding: "0 16px" }}
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "flex-start",
+                  gap: "18px",
+                }}
               >
-                Zacznij
-              </Link>
-            </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-              <img className="robj" src="/img/products/flipy.webp" alt="" />
-              <div className="rr">
-                <span className="ico i-b">
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
-                    <path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
-                    <path d="M13.41 10.59l2.59 -2.59" />
-                    <path d="M7 12a5 5 0 0 1 5 -5" />
-                  </svg>
-                </span>
-                Przegląd pokazuje kapitał, zysk i prognozę
+                <h3 className="rpt">
+                  {nb(panel.title)} <span className="g">{nb(panel.grey)}</span>
+                </h3>
+                <p className="rpp">{nb(panel.text)}</p>
+                <div className="rep">
+                  <span className="eb">Zastępuje</span>
+                  {panel.replaces.map((app) => (
+                    <span key={app.name} className="mp">
+                      <img src={`/img/logos/${app.logo}.svg`} alt="" width={14} height={14} />
+                      {app.name}
+                    </span>
+                  ))}
+                </div>
+                <Link
+                  className="btn btn-sm"
+                  to="/waitlista"
+                  style={{ minHeight: "40px", padding: "0 16px" }}
+                >
+                  Zacznij
+                </Link>
               </div>
-              <div className="rr">
-                <span className="ico i-v">
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M10 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
-                    <path d="M10 20h-6" />
-                    <path d="M14 20h6" />
-                    <path d="M12 15l-2 -2h-3a1 1 0 0 1 -1 -1v-8a1 1 0 0 1 1 -1h10a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-3l-2 2" />
-                  </svg>
-                </span>
-                Oś czasu planuje sprzedaże i wolny kapitał
-              </div>
-              <div className="rr">
-                <span className="ico i-g">
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2" />
-                    <path d="M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2" />
-                    <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
-                    <path d="M12 17v1m0 -8v1" />
-                  </svg>
-                </span>
-                Budżet pilnuje kosztów każdego remontu
-              </div>
-              <div className="rr">
-                <span className="ico i-k">
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3" />
-                    <path d="M11 11a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
-                    <path d="M12 12l0 2.5" />
-                  </svg>
-                </span>
-                Role decydują, kto co widzi
+              <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                <img className="robj" src={`/img/products/${panel.img}.webp`} alt="" />
+                {panel.rows.map((row) => (
+                  <div key={row.text} className="rr">
+                    <span className="ico i-b">{row.icon}</span>
+                    {row.text}
+                  </div>
+                ))}
               </div>
             </div>
-          </div>
-          <div className="rpn" data-on={flag(role === 1)} aria-hidden={role !== 1}>
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "flex-start",
-                gap: "18px",
-              }}
-            >
-              <h3 className="rpt">
-                Każda złotówka, <span className="g">czarno na białym</span>
-              </h3>
-              <p className="rpp">
-                Estats Inwestor pokazuje Twoje inwestycje, zysk i kapitał we wszystkich
-                przestrzeniach, w których finansujesz flipy.
-              </p>
-              <div className="rep">
-                <span className="eb">Zastępuje</span>
-                <span className="mp">Excel</span>
-                <span className="mp">Raporty w mailach</span>
-                <span className="mp">Telefony z pytaniami</span>
-              </div>
-              <Link
-                className="btn btn-sm"
-                to="/waitlista"
-                style={{ minHeight: "40px", padding: "0 16px" }}
-              >
-                Zacznij
-              </Link>
-            </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-              <img className="robj" src="/img/products/inwestor.webp" alt="" />
-              <div className="rr">
-                <span className="ico i-k">
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M4 19l16 0" />
-                    <path d="M4 15l4 -6l4 2l4 -5l4 4" />
-                  </svg>
-                </span>
-                Przegląd: zysk zrealizowany i kapitał, który pracuje
-              </div>
-              <div className="rr">
-                <span className="ico i-b">
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
-                    <path d="M14 18a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
-                    <path d="M15 3v4" />
-                    <path d="M7 3v4" />
-                    <path d="M3 11h16" />
-                    <path d="M18 16.496v1.504l1 1" />
-                  </svg>
-                </span>
-                Kalendarz: wpłaty i wypłaty z terminami
-              </div>
-              <div className="rr">
-                <span className="ico i-v">
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M9 3h3l2 2h5a2 2 0 0 1 2 2v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2" />
-                    <path d="M17 16v2a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2h2" />
-                  </svg>
-                </span>
-                Własny Dysk i Zadania
-              </div>
-              <div className="rr">
-                <span className="ico i-g">
-                  <IconEye width="20" height="20" strokeWidth="1.6" aria-hidden="true" />
-                </span>
-                Tylko Twoje liczby. Nigdy cudze
-              </div>
-            </div>
-          </div>
-          <div className="rpn" data-on={flag(role === 2)} aria-hidden={role !== 2}>
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "flex-start",
-                gap: "18px",
-              }}
-            >
-              <h3 className="rpt">
-                Sprzedawaj szybciej, <span className="g">całym zespołem</span>
-              </h3>
-              <p className="rpp">
-                Biuro i&nbsp;każdy sprzedawca mają klientów, prezentacje, rezerwacje i&nbsp;prowizje
-                w&nbsp;jednym miejscu.
-              </p>
-              <div className="rep">
-                <span className="eb">Zastępuje</span>
-                <span className="mp">CRM w Excelu</span>
-                <span className="mp">Kalendarze</span>
-                <span className="mp">Tabele prowizji</span>
-              </div>
-              <Link
-                className="btn btn-sm"
-                to="/waitlista"
-                style={{ minHeight: "40px", padding: "0 16px" }}
-              >
-                Zacznij
-              </Link>
-            </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-              <img className="robj" src="/img/products/agencja.webp" alt="" />
-              <div className="rr">
-                <span className="ico i-o">
-                  <IconUsers width="20" height="20" aria-hidden="true" />
-                </span>
-                Klienci ze statusem i kalendarzem prezentacji
-              </div>
-              <div className="rr">
-                <span className="ico i-v">
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M3 17c3.333 -3.333 5 -6 5 -8c0 -3 -1 -3 -2 -3s-2.032 1.085 -2 3c.034 2.048 1.658 4.877 2.5 6c1.5 2 2.5 2.5 3.5 1l2 -3c.333 2.667 1.333 4 3 4c.53 0 2.639 -2 3 -2c.517 0 1.517 .667 3 2" />
-                  </svg>
-                </span>
-                Rezerwacje, zadatki i terminy aktów
-              </div>
-              <div className="rr">
-                <span className="ico i-g">
-                  <IconPercentage width="20" height="20" aria-hidden="true" />
-                </span>
-                Prowizje policzone dla każdego sprzedawcy
-              </div>
-              <div className="rr">
-                <span className="ico i-b">
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
-                    <path d="M12 7a5 5 0 1 0 5 5" />
-                    <path d="M13 3.055a9 9 0 1 0 7.941 7.945" />
-                    <path d="M15 6v3h3l3 -3h-3v-3l-3 3" />
-                    <path d="M15 9l-3 3" />
-                  </svg>
-                </span>
-                Cele, wyniki i ranking sprzedawców
-              </div>
-            </div>
-          </div>
+          ))}
           <div className="rpn" data-on={flag(role === 3)} aria-hidden={role !== 3}>
             <div
               style={{
