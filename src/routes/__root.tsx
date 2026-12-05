@@ -98,9 +98,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:image:alt", content: OG_IMAGE_ALT },
     ],
     links: [
+      // The icon is a black circle with the white E, edge to edge: round in a browser tab and filling
+      // the circle Google crops a result's icon to. The SVG serves browsers that read it, the PNGs the
+      // rest (Google wants a multiple of 48px), favicon.ico any client asking for it by name. The
+      // touch icon and the manifest's maskable icons are the same E on a full square.
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "icon", type: "image/png", sizes: "16x16", href: "/favicon-16x16.png" },
       { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32x32.png" },
       { rel: "icon", type: "image/png", sizes: "48x48", href: "/favicon-48x48.png" },
+      { rel: "icon", type: "image/png", sizes: "96x96", href: "/favicon-96x96.png" },
       { rel: "icon", type: "image/png", sizes: "192x192", href: "/favicon-192x192.png" },
       { rel: "icon", type: "image/png", sizes: "512x512", href: "/favicon-512x512.png" },
       { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
