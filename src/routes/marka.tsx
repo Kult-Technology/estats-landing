@@ -1,10 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import type { MouseEvent } from "react";
+import type { ComponentType, MouseEvent, ReactNode, SVGProps } from "react";
 
 import {
-  IconCoinsGrowth,
-  IconDoor,
-  IconDownload,
   IconLock,
   IconProductAgency,
   IconProductFlips,
@@ -26,27 +23,32 @@ export const Route = createFileRoute("/marka")({
       path: "/marka",
       title: "Estats | Materiały marki i zasady użycia",
       description:
-        "Logo, kolory, typografia i materiały do pobrania - zasady i przykłady użycia marki Estats zebrane w jednym miejscu.",
+        "Logo, ikona, kolory i typografia Estats. Zasady użycia logo, widoki aplikacji i zestaw marki do pobrania.",
       crumb: "Marka",
       stylesheet: pageCss,
     }),
   component: BrandPage,
 });
 
-// Copies a colour's value; the button shows it is done for a moment
+// The page follows ClickUp's brand page (clickup.com/brand, measured again 2026-12-05) section by section:
+// the mark over two glows, Logo (full lockup, symbol, the products' signs, in context), Colours (two
+// gradients and the products' colours), Typography, Logo guidance (clear space, things to avoid),
+// Co-branding, Product screens and Application examples. Every box copies what it shows.
+
+// What a copy button says while it waits and once the value is on the clipboard
 const copyTimers = new WeakMap<HTMLElement, ReturnType<typeof setTimeout>>();
 
-function copyValue(e: MouseEvent<HTMLButtonElement>) {
-  const el = e.currentTarget;
-  const done = () => {
-    el.setAttribute("data-ok", "1");
-    clearTimeout(copyTimers.get(el));
-    copyTimers.set(
-      el,
-      setTimeout(() => el.removeAttribute("data-ok"), 1400),
-    );
-  };
-  const text = el.getAttribute("data-copy") ?? "";
+function flash(el: HTMLElement) {
+  el.setAttribute("data-ok", "1");
+  clearTimeout(copyTimers.get(el));
+  copyTimers.set(
+    el,
+    setTimeout(() => el.removeAttribute("data-ok"), 1400),
+  );
+}
+
+function writeClipboard(el: HTMLElement, text: string) {
+  const done = () => flash(el);
   try {
     if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(done, done);
     else done();
@@ -55,366 +57,441 @@ function copyValue(e: MouseEvent<HTMLButtonElement>) {
   }
 }
 
+// A box's SVG: a file's markup (data-src) or the sign drawn in the box itself (svg[data-sign])
+function copySvg(e: MouseEvent<HTMLButtonElement>) {
+  const el = e.currentTarget;
+  const src = el.getAttribute("data-src");
+  if (src) {
+    fetch(src)
+      .then((r) => r.text())
+      .then(
+        (text) => writeClipboard(el, text),
+        () => flash(el),
+      );
+    return;
+  }
+  const sign = el.closest(".bx")?.querySelector("svg[data-sign]");
+  if (sign) writeClipboard(el, sign.outerHTML);
+}
+
+// A colour's value: a gradient's CSS or a HEX
+function copyValue(e: MouseEvent<HTMLButtonElement>) {
+  writeClipboard(e.currentTarget, e.currentTarget.getAttribute("data-copy") ?? "");
+}
+
+function CopyLabel({ idle }: { idle: string }) {
+  return (
+    <>
+      <span className="cp">{idle}</span>
+      <span className="ok">Skopiowano</span>
+    </>
+  );
+}
+
+function CopyGlyph() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+    </svg>
+  );
+}
+
+// A logo box: white with a line, black, or the brand's gradient; the copy button shows on hover
+function LogoBox({
+  tone = "light",
+  src,
+  children,
+}: {
+  tone?: "light" | "dark";
+  src?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className={`bx bx-${tone}`}>
+      {children}
+      <button
+        type="button"
+        className="bxc"
+        data-src={src}
+        onClick={copySvg}
+        aria-label="Kopiuj SVG"
+        title="Kopiuj SVG"
+      >
+        <CopyGlyph />
+        <span className="ok">Skopiowano</span>
+      </button>
+    </div>
+  );
+}
+
+type Product = {
+  name: string;
+  color: string;
+  Icon: ComponentType<SVGProps<SVGSVGElement>>;
+};
+
+// The three products' signs, as the app's rail and the site's tiles draw them
+const PRODUCTS: Product[] = [
+  { name: "Flipy", color: "#1090E0", Icon: IconProductFlips },
+  { name: "Inwestor", color: "#202020", Icon: IconProductInvestor },
+  { name: "Agencja", color: "#E16B16", Icon: IconProductAgency },
+];
+
+// A product's sign: its colour tile with the white icon, drawn as one SVG so the box can copy it
+function ProductSign({ product, size = 44 }: { product: Product; size?: number }) {
+  const { Icon } = product;
+  return (
+    <svg
+      data-sign=""
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 48 48"
+      aria-hidden="true"
+    >
+      <rect width="48" height="48" rx="13" fill={product.color} />
+      <Icon x="10" y="10" width="28" height="28" color="#fff" />
+    </svg>
+  );
+}
+
+const GRADIENTS = [
+  {
+    name: "Niebieski",
+    css: "linear-gradient(90deg, #0A3FB0 0%, #0070F3 100%)",
+    stops: [
+      { hex: "#0A3FB0", rgb: "10 63 176" },
+      { hex: "#0070F3", rgb: "0 112 243" },
+    ],
+  },
+  {
+    name: "Atrament",
+    css: "linear-gradient(90deg, #202020 0%, #8F8F8F 100%)",
+    stops: [
+      { hex: "#202020", rgb: "32 32 32" },
+      { hex: "#8F8F8F", rgb: "143 143 143" },
+    ],
+  },
+];
+
+const PRODUCT_COLORS = [
+  { name: "Flipy", hex: "#1090E0", rgb: "16 144 224" },
+  { name: "Inwestor", hex: "#202020", rgb: "32 32 32" },
+  { name: "Agencja", hex: "#E16B16", rgb: "225 107 22" },
+];
+
+function ColorCode({ hex, rgb, name }: { hex: string; rgb: string; name?: string }) {
+  return (
+    <div className="cc">
+      <i style={{ background: hex }} />
+      <p>
+        {name ? <b>{name}</b> : null}
+        <span>
+          <em>HEX</em> {hex}
+        </span>
+        <span>
+          <em>RGB</em> {rgb}
+        </span>
+      </p>
+    </div>
+  );
+}
+
+// The full logo or the symbol over its clear space, ClickUp's way: the sign in grey on dark, its
+// box, the space around it dashed and x marked in the corners. x is the gap between the E and the
+// edge of the symbol (91 of the logo file's units), so the space grows with the sign.
+const X = 91;
+// The sign's box in the logo file's units, and where its white file is laid so the sign fills it
+const LOGO = {
+  x: 220.6,
+  y: 994.3,
+  w: 1352.8,
+  h: 412.4,
+  src: "/img/brand/logo-white.svg",
+  img: [209, 986, 1376, 429],
+};
+const MARK = {
+  x: 220.6,
+  y: 994.3,
+  w: 393.2,
+  h: 412.4,
+  src: "/img/brand/mark-white.svg",
+  img: [220.6, 994.3, 393.2, 412.4],
+};
+
+function ClearSpace({ box }: { box: typeof LOGO }) {
+  const ox = box.x - X;
+  const oy = box.y - X;
+  const ow = box.w + 2 * X;
+  const oh = box.h + 2 * X;
+  const corners = [
+    [ox, oy],
+    [ox + ow - X, oy],
+    [ox, oy + oh - X],
+    [ox + ow - X, oy + oh - X],
+  ];
+  return (
+    <svg className="csp" viewBox={`${ox - 2} ${oy - 2} ${ow + 4} ${oh + 4}`} aria-hidden="true">
+      <image
+        href={box.src}
+        x={box.img[0]}
+        y={box.img[1]}
+        width={box.img[2]}
+        height={box.img[3]}
+        opacity=".72"
+      />
+      {corners.map(([cx, cy]) => (
+        <g key={`${cx}-${cy}`}>
+          <rect x={cx} y={cy} width={X} height={X} fill="#343434" />
+          <text x={cx + X / 2} y={cy + X / 2 + 18} textAnchor="middle">
+            x
+          </text>
+        </g>
+      ))}
+      <rect x={ox} y={oy} width={ow} height={oh} className="cso" />
+      <rect x={box.x} y={box.y} width={box.w} height={box.h} className="csi" />
+      <path
+        d={`M${ox} ${box.y}H${ox + ow}M${ox} ${box.y + box.h}H${ox + ow}M${box.x} ${oy}V${oy + oh}M${box.x + box.w} ${oy}V${oy + oh}`}
+        className="csi"
+      />
+    </svg>
+  );
+}
+
+const AVOID = [
+  { cls: "a-col", label: "Nie zmieniaj koloru" },
+  { cls: "a-out", label: "Nie obrysowuj" },
+  { cls: "a-str", label: "Nie rozciągaj" },
+  { cls: "a-rot", label: "Nie obracaj" },
+  { cls: "a-bg", label: "Nie używaj na kolorowym tle" },
+  { cls: "a-wm", label: "Nie używaj bez ikony" },
+];
+
+// The app itself, captured in design/app-views: the demo workspace (Kult Tech, the welcome pages' faces,
+// rooms made for these pictures) in a copy of the app of its own, the whole window at 1440 by 900 and
+// twice its size. The frame shows the 1440 copy (-s), a click opens the full one.
+const SCREENS = [
+  {
+    file: "flipy",
+    label: "Flipy",
+    alt: "Lista flipów ze statusem, etapami, budżetem remontu, zyskiem i zespołem",
+  },
+  {
+    file: "inwestycje",
+    label: "Inwestycje",
+    alt: "Lista inwestycji z liczbą flipów, postępem etapów, zyskiem, kapitałem i zespołem",
+  },
+  {
+    file: "powiadomienia",
+    label: "Powiadomienia",
+    alt: "Powiadomienia z komentarzami, wzmiankami i przypisanymi zadaniami według dni",
+  },
+  {
+    file: "aktualnosci",
+    label: "Aktualności",
+    alt: "Aktualności z wpisami ekipy i zdjęciami z remontów",
+  },
+  {
+    file: "kalendarz",
+    label: "Kalendarz",
+    alt: "Tydzień w kalendarzu agencji z prezentacjami, umowami i spotkaniami z klientami",
+  },
+  {
+    file: "moje-zadania",
+    label: "Moje zadania",
+    alt: "Moje zadania z agendą dnia, ostatnio otwartymi i zadaniami na dziś",
+  },
+];
+
 function BrandPage() {
   return (
     <div className="es bp">
       <SiteNav />
       <section className="bph">
+        <i className="bph-c" aria-hidden="true" />
+        <i className="bph-w" aria-hidden="true" />
         <div className="w">
-          <div className="bpart" aria-hidden="true">
-            <i className="g1" />
-            <i className="g2" />
-            <i className="g3" />
-            <b />
-          </div>
+          <span className="bph-m">
+            <img src="/img/brand/mark.svg" alt="" width="148" height="155" />
+          </span>
           <h1>Marka Estats</h1>
-          <p>Zasady, zasoby i przykłady.</p>{" "}
+          <p>Zasady, zasoby i przykłady.</p>
           <a className="btn" href="/img/brand/estats-brand-kit.zip" download="estats-brand-kit.zip">
-            <IconDownload width="18" height="18" aria-hidden="true" />
             Pobierz zestaw marki
-          </a>{" "}
-          <nav className="bpj" aria-label="Na tej stronie">
-            <a href="#logo">Logo</a>
-            <a href="#kolory">Kolory</a>
-            <a href="#typografia">Typografia</a>
-            <a href="#zasady">Zasady</a>
-          </nav>
+          </a>
         </div>
       </section>
-      <section className="bps" id="logo" style={{ scrollMarginTop: "80px" }}>
+
+      <section className="bps">
         <div className="w">
           <div className="bpt">
             <h2 className="h2">Logo</h2>
             <p className="sub">Twarz naszej marki.</p>
           </div>
-          <h3 className="bpk" style={{ marginTop: "0" }}>
-            Pełny znak
-          </h3>
-          <div className="bpg bpg2">
-            <div className="bpc">
-              <span className="bpl">Na jasne tła</span>
-              <img
-                loading="lazy"
-                decoding="async"
-                className="lg"
-                src="/img/brand/logo.svg"
-                alt="Logo Estats w atramencie"
-              />
-              <a className="bpd" href="/img/brand/logo.svg" download="estats-logo.svg">
-                <IconDownload width="14" height="14" aria-hidden="true" />
-                SVG
-              </a>
-            </div>
-            <div className="bpc dk">
-              <span className="bpl">Na ciemne tła</span>
-              <img
-                loading="lazy"
-                decoding="async"
-                className="lg"
-                src="/img/brand/logo-white.svg"
-                alt="Białe logo Estats"
-              />
-              <a className="bpd" href="/img/brand/logo-white.svg" download="estats-logo-white.svg">
-                <IconDownload width="14" height="14" aria-hidden="true" />
-                SVG
-              </a>
+          <div className="bpb">
+            <h3 className="bpk">Pełne logo</h3>
+            <div className="bpr">
+              <LogoBox src="/img/brand/logo.svg">
+                <img className="lg" src="/img/brand/logo.svg" alt="Logo Estats" />
+              </LogoBox>
+              <LogoBox tone="dark" src="/img/brand/logo-white.svg">
+                <img className="lg" src="/img/brand/logo-white.svg" alt="Białe logo Estats" />
+              </LogoBox>
             </div>
           </div>
-          <h3 className="bpk">Sygnet</h3>
-          <div className="bpg bpg3">
-            <div className="bpc sm">
-              <img
-                loading="lazy"
-                decoding="async"
-                className="mk"
-                src="/img/brand/mark.svg"
-                alt="Sygnet Estats w atramencie"
-              />
-              <a className="bpd" href="/img/brand/mark.svg" download="estats-mark.svg">
-                <IconDownload width="14" height="14" aria-hidden="true" />
-                SVG
-              </a>
-            </div>
-            <div className="bpc sm dk">
-              <img
-                loading="lazy"
-                decoding="async"
-                className="mk"
-                src="/img/brand/mark-white.svg"
-                alt="Biały sygnet Estats"
-              />
-              <a className="bpd" href="/img/brand/mark-white.svg" download="estats-mark-white.svg">
-                <IconDownload width="14" height="14" aria-hidden="true" />
-                SVG
-              </a>
-            </div>
-            <div className="bpc sm">
-              <span className="bpl">Ikona aplikacji</span>
-              <img
-                loading="lazy"
-                decoding="async"
-                className="ai"
-                src="/img/brand/app-icon.png"
-                alt="Ikona aplikacji Estats"
-              />
-              <a className="bpd" href="/img/brand/app-icon.png" download="estats-app-icon.png">
-                <IconDownload width="14" height="14" aria-hidden="true" />
-                PNG
-              </a>
+          <div className="bpb">
+            <h3 className="bpk">Ikona</h3>
+            <div className="bpr">
+              <LogoBox src="/img/brand/mark.svg">
+                <img className="mk" src="/img/brand/mark.svg" alt="Ikona Estats" />
+              </LogoBox>
+              <LogoBox tone="dark" src="/img/brand/mark-white.svg">
+                <img className="mk" src="/img/brand/mark-white.svg" alt="Biała ikona Estats" />
+              </LogoBox>
             </div>
           </div>
-          <h3 className="bpk">Ikony produktów</h3>
-          <div className="bpg bpg3">
-            <div className="bpc sm">
-              <span className="bpl">Flipy</span>
-              <span className="bppi">
-                <span className="bppg">
-                  <svg
-                    width="36"
-                    height="36"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M10.7 3.5a2 2 0 0 1 2.6 0l7.6 6.6c.8.7.3 2-.75 2H19.5v6.4a2.5 2.5 0 0 1-2.5 2.5H7a2.5 2.5 0 0 1-2.5-2.5v-6.4h-.65c-1.05 0-1.55-1.3-.75-2z" />
-                    <path
-                      d="M12 10.7c.35 1.8 1.4 2.85 3.2 3.2-1.8.35-2.85 1.4-3.2 3.2-.35-1.8-1.4-2.85-3.2-3.2 1.8-.35 2.85-1.4 3.2-3.2z"
-                      fill="currentColor"
-                      stroke="none"
-                    />
-                  </svg>
-                </span>
-                <span className="bppg">
-                  <IconProductFlips width="36" height="36" aria-hidden="true" />
-                </span>
-                <span className="bppt t-f">
-                  <IconProductFlips width="28" height="28" aria-hidden="true" />
-                </span>
-              </span>
-              <a className="bpd" href="/img/brand/estats-flipy.svg" download="estats-flipy.svg">
-                <IconDownload width="14" height="14" aria-hidden="true" />
-                SVG
-              </a>
+          <div className="bpb">
+            <div className="bpkt">
+              <h3 className="bpk">Produkty</h3>
+              <p>Tożsamości aplikacji Flipy, Inwestor i Agencja.</p>
             </div>
-            <div className="bpc sm">
-              <span className="bpl">Inwestor</span>
-              <span className="bppi">
-                <span className="bppg">
-                  <IconCoinsGrowth width="36" height="36" aria-hidden="true" />
-                </span>
-                <span className="bppg">
-                  <IconProductInvestor width="36" height="36" aria-hidden="true" />
-                </span>
-                <span className="bppt t-i">
-                  <IconProductInvestor width="28" height="28" aria-hidden="true" />
-                </span>
-              </span>
-              <a
-                className="bpd"
-                href="/img/brand/estats-inwestor.svg"
-                download="estats-inwestor.svg"
-              >
-                <IconDownload width="14" height="14" aria-hidden="true" />
-                SVG
-              </a>
-            </div>
-            <div className="bpc sm">
-              <span className="bpl">Agencja</span>
-              <span className="bppi">
-                <span className="bppg">
-                  <IconDoor width="36" height="36" aria-hidden="true" />
-                </span>
-                <span className="bppg">
-                  <IconProductAgency width="36" height="36" aria-hidden="true" />
-                </span>
-                <span className="bppt t-a">
-                  <IconProductAgency width="28" height="28" aria-hidden="true" />
-                </span>
-              </span>
-              <a className="bpd" href="/img/brand/estats-agencja.svg" download="estats-agencja.svg">
-                <IconDownload width="14" height="14" aria-hidden="true" />
-                SVG
-              </a>
-            </div>
-          </div>
-          <h3 className="bpk">W kontekście</h3>
-          <div className="bpg bpg3">
-            <div className="bpc sm" style={{ alignItems: "stretch" }}>
-              <span className="bpl">W produkcie</span>
-              <div className="bprail">
-                <span className="lg">
-                  <img loading="lazy" decoding="async" src="/img/brand/mark.svg" alt="" />
-                </span>
-                <span className="on">
-                  <IconProductFlips width="20" height="20" aria-hidden="true" />
-                </span>
-                <span>
-                  <IconDoor width="20" height="20" aria-hidden="true" />
-                </span>
-                <span>
-                  <IconCoinsGrowth width="20" height="20" aria-hidden="true" />
-                </span>
+            {(["light", "dark"] as const).map((tone) => (
+              <div className="bpr bpr3" key={tone}>
+                {PRODUCTS.map((product) => (
+                  <LogoBox tone={tone} key={product.name}>
+                    <span className="pl">
+                      <ProductSign product={product} />
+                      <b>{product.name}</b>
+                    </span>
+                  </LogoBox>
+                ))}
               </div>
+            ))}
+          </div>
+          <div className="bpb">
+            <div className="bpkt">
+              <h3 className="bpk">W kontekście</h3>
+              <p>Logo na stronie, w aplikacji i w przeglądarce.</p>
             </div>
-            <div className="bpc sm">
-              <span className="bpl">Na karcie</span>
-              <span className="bpchip">
-                <img loading="lazy" decoding="async" src="/img/brand/logo.svg" alt="" />
-              </span>
-            </div>
-            <div className="bpc sm bl">
-              <span className="bpl">Na niebieskim tle</span>
-              <img
-                loading="lazy"
-                decoding="async"
-                className="lg"
-                src="/img/brand/logo-white.svg"
-                alt=""
-              />
+            <div className="bpr bpr-wrap">
+              <div className="ctx ctx-grad">
+                <img
+                  src="/img/brand/logo-white.svg"
+                  alt="Białe logo Estats na niebieskim gradiencie"
+                />
+              </div>
+              <div className="ctx ctx-img">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="/img/brand/context-login.webp"
+                  alt="Ikona Estats nad formularzem logowania do aplikacji"
+                />
+              </div>
+              <div className="ctx ctx-tab" aria-label="Karta estats.pl w przeglądarce" role="img">
+                <div className="tb">
+                  <span className="tt">
+                    <img src="/favicon-32x32.png" alt="" width="16" height="16" />
+                    Estats | Aplikacja do flipów
+                    <IconX width="12" height="12" aria-hidden="true" />
+                  </span>
+                </div>
+                <div className="ta">
+                  <span className="ur">
+                    <IconLock width="12" height="12" aria-hidden="true" />
+                    estats.pl
+                  </span>
+                </div>
+                <div className="tp">
+                  <i />
+                  <i />
+                  <i />
+                </div>
+              </div>
+              <div className="ctx ctx-glow">
+                <img
+                  src="/img/brand/mark-white.svg"
+                  alt="Biała ikona Estats w niebieskiej poświacie"
+                />
+              </div>
             </div>
           </div>
         </div>
       </section>
-      <section className="bps" id="kolory" style={{ scrollMarginTop: "80px" }}>
+
+      <section className="bps">
         <div className="w">
           <div className="bpt">
             <h2 className="h2">Kolory</h2>
-            <p className="sub">Atrament, biel i jeden niebieski akcent.</p>
+            <p className="sub">Gradienty, które nadają marce charakter.</p>
           </div>
-          <div className="bpg bpg4">
-            <button
-              type="button"
-              className="bpsw c-ink"
-              data-copy="#202020"
-              onClick={copyValue}
-              aria-label="Kopiuj #202020"
-            >
-              <em>
-                <span className="cp">Kopiuj</span>
-                <span className="ok">Skopiowano</span>
-              </em>
-              <b>Atrament</b>
-              <span>#202020</span>
-              <span>RGB 32, 32, 32</span>
-            </button>
-            <button
-              type="button"
-              className="bpsw c-blue"
-              data-copy="#0070F3"
-              onClick={copyValue}
-              aria-label="Kopiuj #0070F3"
-            >
-              <em>
-                <span className="cp">Kopiuj</span>
-                <span className="ok">Skopiowano</span>
-              </em>
-              <b>Niebieski Estats</b>
-              <span>#0070F3</span>
-              <span>RGB 0, 112, 243</span>
-            </button>
-            <button
-              type="button"
-              className="bpsw c-white"
-              data-copy="#FFFFFF"
-              onClick={copyValue}
-              aria-label="Kopiuj #FFFFFF"
-            >
-              <em>
-                <span className="cp">Kopiuj</span>
-                <span className="ok">Skopiowano</span>
-              </em>
-              <b>Biel</b>
-              <span>#FFFFFF</span>
-              <span>RGB 255, 255, 255</span>
-            </button>
-            <button
-              type="button"
-              className="bpsw c-bg"
-              data-copy="#FAFAFA"
-              onClick={copyValue}
-              aria-label="Kopiuj #FAFAFA"
-            >
-              <em>
-                <span className="cp">Kopiuj</span>
-                <span className="ok">Skopiowano</span>
-              </em>
-              <b>Tło</b>
-              <span>#FAFAFA</span>
-              <span>RGB 250, 250, 250</span>
-            </button>
+          <div className="bpb">
+            <h3 className="bpk">Gradienty</h3>
+            <div className="bpr">
+              {GRADIENTS.map((g) => (
+                <div className="sw" key={g.name}>
+                  <button
+                    type="button"
+                    className="swb"
+                    style={{ background: g.css }}
+                    data-copy={`background: ${g.css};`}
+                    onClick={copyValue}
+                    aria-label={`Kopiuj CSS gradientu ${g.name}`}
+                  >
+                    <span className="swh">
+                      <CopyGlyph />
+                      <CopyLabel idle="Kopiuj CSS" />
+                    </span>
+                  </button>
+                  <div className="swd">
+                    {g.stops.map((s) => (
+                      <ColorCode key={s.hex} hex={s.hex} rgb={s.rgb} />
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-          <h3 className="bpk">Gradient marki</h3>
-          <div className="bpg">
-            <button
-              type="button"
-              className="bpsw c-grad sm"
-              data-copy="linear-gradient(135deg, #0A3FB0 0%, #0058D6 48%, #0070F3 78%, #4DA3FF 100%)"
-              onClick={copyValue}
-              aria-label="Kopiuj CSS gradientu"
-            >
-              <em>
-                <span className="cp">Kopiuj CSS</span>
-                <span className="ok">Skopiowano</span>
-              </em>
-              <b>Niebieski gradient</b>
-              <span>#0A3FB0 → #0058D6 → #0070F3 → #4DA3FF</span>
-            </button>
-          </div>
-          <h3 className="bpk">Kolory produktów</h3>
-          <div className="bpg bpg3">
-            <button
-              type="button"
-              className="bpsw c-flipy sm"
-              data-copy="#1090E0"
-              onClick={copyValue}
-              aria-label="Kopiuj #1090E0"
-            >
-              <em>
-                <span className="cp">Kopiuj</span>
-                <span className="ok">Skopiowano</span>
-              </em>
-              <b>Flipy</b>
-              <span>#1090E0</span>
-              <span>RGB 16, 144, 224</span>
-            </button>
-            <button
-              type="button"
-              className="bpsw c-ink sm"
-              data-copy="#202020"
-              onClick={copyValue}
-              aria-label="Kopiuj #202020"
-            >
-              <em>
-                <span className="cp">Kopiuj</span>
-                <span className="ok">Skopiowano</span>
-              </em>
-              <b>Inwestor</b>
-              <span>#202020</span>
-              <span>RGB 32, 32, 32</span>
-            </button>
-            <button
-              type="button"
-              className="bpsw c-agencja sm"
-              data-copy="#E16B16"
-              onClick={copyValue}
-              aria-label="Kopiuj #E16B16"
-            >
-              <em>
-                <span className="cp">Kopiuj</span>
-                <span className="ok">Skopiowano</span>
-              </em>
-              <b>Agencja</b>
-              <span>#E16B16</span>
-              <span>RGB 225, 107, 22</span>
-            </button>
+          <div className="bpb">
+            <h3 className="bpk">Kolory produktów</h3>
+            <div className="bpr bpr3">
+              {PRODUCT_COLORS.map((c) => (
+                <div className="sw" key={c.name}>
+                  <button
+                    type="button"
+                    className="swb"
+                    style={{ background: c.hex }}
+                    data-copy={c.hex}
+                    onClick={copyValue}
+                    aria-label={`Kopiuj ${c.hex}`}
+                  >
+                    <span className="swh">
+                      <CopyGlyph />
+                      <CopyLabel idle="Kopiuj HEX" />
+                    </span>
+                  </button>
+                  <div className="swd">
+                    <ColorCode name={c.name} hex={c.hex} rgb={c.rgb} />
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
-      <section className="bps" id="typografia" style={{ scrollMarginTop: "80px" }}>
+
+      <section className="bps">
         <div className="w">
           <div className="bpt">
             <h2 className="h2">Typografia</h2>
@@ -424,275 +501,193 @@ function BrandPage() {
             <div className="bpf">
               <h3>Plus Jakarta Sans</h3>
               <p>Do nagłówków.</p>
-              <span className="f-pj">Cały biznes nieruchomości</span>
+              <span className="fd">
+                <span className="f-pj">Więcej zysku z każdej nieruchomości</span>
+              </span>
             </div>
             <div className="bpf">
               <h3>Inter</h3>
               <p>Do tekstu.</p>
-              <span className="f-in">Flipy, sprzedaż i finanse</span>
+              <span className="fd">
+                <span className="f-in">Flipperzy, inwestorzy i biura</span>
+              </span>
             </div>
             <div className="bpf">
               <h3>Sometype Mono</h3>
-              <p>Do etykiet i podpisów.</p>
-              <span className="f-mo">Od zakupu po rozliczenie</span>
+              <p>Do podpisów i ilustracji.</p>
+              <span className="fd">
+                <span className="f-mo">Prognoza zysku</span>
+              </span>
             </div>
           </div>
           <p className="bpnote">W aplikacji Estats używa czcionki systemowej urządzenia.</p>
         </div>
       </section>
-      <section className="bps" id="zasady" style={{ scrollMarginTop: "80px" }}>
+
+      <section className="bps">
         <div className="w">
           <div className="bpt">
             <h2 className="h2">Zasady użycia logo</h2>
-            <p className="sub">Trzymaj się ich, gdy używasz znaku Estats.</p>
+            <p className="sub">Trzymaj się ich, gdy używasz marki Estats.</p>
           </div>
-          <h3 className="bpk" style={{ marginTop: "0" }}>
-            Wolna przestrzeń
-          </h3>
-          <div className="bpg bpg2">
-            <div className="bpc">
-              <div className="bpsp">
-                <i className="x1">x</i>
-                <i className="x2">x</i>
-                <img loading="lazy" decoding="async" src="/img/brand/logo.svg" alt="" />
+          <div className="bpb">
+            <h3 className="bpk">Wolna przestrzeń</h3>
+            <div className="bpr">
+              <div className="cs">
+                <ClearSpace box={LOGO} />
+              </div>
+              <div className="cs">
+                <ClearSpace box={MARK} />
               </div>
             </div>
-            <div className="bpc">
-              <div className="bpsp m">
-                <i className="x1">x</i>
-                <i className="x2">x</i>
-                <img loading="lazy" decoding="async" src="/img/brand/mark.svg" alt="" />
-              </div>
-            </div>
+            <p className="bpnote">
+              Wokół loga zostaw co najmniej x wolnego miejsca. x to odstęp litery E od krawędzi
+              ikony.
+            </p>
           </div>
-          <h3 className="bpk">Czego unikać</h3>
-          <div className="bpg bpg3">
-            <div className="bpdn">
-              <div className="bpc n-col">
-                <span className="bpx">
-                  <IconX width="14" height="14" strokeWidth="2.6" aria-hidden="true" />
-                </span>
-                <img loading="lazy" decoding="async" src="/img/brand/logo.svg" alt="" />
-              </div>
-              <p>Nie zmieniaj koloru</p>
-            </div>
-            <div className="bpdn">
-              <div className="bpc n-out">
-                <span className="bpx">
-                  <IconX width="14" height="14" strokeWidth="2.6" aria-hidden="true" />
-                </span>
-                <img loading="lazy" decoding="async" src="/img/brand/logo.svg" alt="" />
-              </div>
-              <p>Nie obrysowuj znaku</p>
-            </div>
-            <div className="bpdn">
-              <div className="bpc n-str">
-                <span className="bpx">
-                  <IconX width="14" height="14" strokeWidth="2.6" aria-hidden="true" />
-                </span>
-                <img loading="lazy" decoding="async" src="/img/brand/logo.svg" alt="" />
-              </div>
-              <p>Nie rozciągaj</p>
-            </div>
-            <div className="bpdn">
-              <div className="bpc n-rot">
-                <span className="bpx">
-                  <IconX width="14" height="14" strokeWidth="2.6" aria-hidden="true" />
-                </span>
-                <img loading="lazy" decoding="async" src="/img/brand/logo.svg" alt="" />
-              </div>
-              <p>Nie obracaj</p>
-            </div>
-            <div className="bpdn">
-              <div className="bpc n-bg">
-                <span className="bpx">
-                  <IconX width="14" height="14" strokeWidth="2.6" aria-hidden="true" />
-                </span>
-                <img loading="lazy" decoding="async" src="/img/brand/logo.svg" alt="" />
-              </div>
-              <p>Nie stawiaj na kolorowym tle</p>
-            </div>
-            <div className="bpdn">
-              <div className="bpc n-wm">
-                <span className="bpx">
-                  <IconX width="14" height="14" strokeWidth="2.6" aria-hidden="true" />
-                </span>
-                <img loading="lazy" decoding="async" src="/img/brand/logo.svg" alt="" />
-              </div>
-              <p>Nie używaj napisu bez sygnetu</p>
+          <div className="bpb">
+            <h3 className="bpk">Czego unikać</h3>
+            <div className="av">
+              {AVOID.map((a) => (
+                <div className="avi" key={a.cls}>
+                  <div className={`avb ${a.cls}`}>
+                    <img src="/img/brand/logo.svg" alt="" />
+                    <i />
+                  </div>
+                  <p>{a.label}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
+
       <section className="bps">
         <div className="w">
           <div className="bpt">
             <h2 className="h2">Estats obok innych marek</h2>
-            <p className="sub">Zestawienie logo Estats z logo partnera wymaga naszej zgody.</p>
+            <p className="sub">Przy wybranych partnerstwach możemy zgodzić się na wspólne logo.</p>
           </div>
-          <div className="bpco">
-            <img loading="lazy" decoding="async" src="/img/brand/logo.svg" alt="Estats" />
-            <i />
-            <span>Logo partnera</span>
+          <div className="bpb">
+            <h3 className="bpk">Logo Estats i logo partnera</h3>
+            <div className="bpr">
+              <div className="co">
+                <img src="/img/brand/logo.svg" alt="Estats" />
+                <CoCross />
+                <span className="cop">Logo partnera</span>
+              </div>
+              <div className="co co-g">
+                <span className="cog">
+                  <img src="/img/brand/logo.svg" alt="" />
+                </span>
+                <span className="cox">x</span>
+                <CoCross />
+                <span className="cox">x</span>
+                <span className="cop">Logo partnera</span>
+              </div>
+            </div>
+            <p className="bpnote">
+              Napisz do nas przed publikacją:{" "}
+              <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+            </p>
           </div>
-          <p className="bpnote">
-            Napisz do nas przed publikacją: <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
-          </p>
         </div>
       </section>
+
       <section className="bps">
         <div className="w">
           <div className="bpt">
-            <h2 className="h2">Widoki produktów</h2>
-            <p className="sub">Ekrany aplikacji w trybie jasnym i ciemnym.</p>
+            <h2 className="h2">Widoki produktu</h2>
+            <p className="sub">Tak wygląda praca w Estats.</p>
           </div>
-          <div className="bpg bpg2">
-            <figure className="bpsh sh-b">
-              <span className="bpl">Przegląd: kapitał i zysk</span>
-              <img
-                loading="lazy"
-                decoding="async"
-                src="/img/screens/overview.webp"
-                alt="Karty z kapitałem we flipach i prognozą zysku"
-              />
-            </figure>
-            <figure className="bpsh sh-p">
-              <span className="bpl">Lista flipów</span>
-              <img
-                loading="lazy"
-                decoding="async"
-                src="/img/screens/flips-list.webp"
-                alt="Lista flipów z postępem etapów i terminami"
-              />
-            </figure>
-            <figure className="bpsh sh-p">
-              <span className="bpl">Etapy remontu</span>
-              <img
-                loading="lazy"
-                decoding="async"
-                src="/img/screens/stages.webp"
-                alt="Harmonogram etapów remontu z postępem"
-              />
-            </figure>
-            <figure className="bpsh sh-b">
-              <span className="bpl">Koszty i faktury</span>
-              <img
-                loading="lazy"
-                decoding="async"
-                src="/img/screens/costs.webp"
-                alt="Koszty w kategoriach budżetu z fakturami"
-              />
-            </figure>
-            <figure className="bpsh sh-b">
-              <span className="bpl">Finansowanie</span>
-              <img
-                loading="lazy"
-                decoding="async"
-                src="/img/screens/financing.webp"
-                alt="Źródła finansowania flipa: środki własne, inwestor, pożyczka"
-              />
-            </figure>
-            <figure className="bpsh sh-p">
-              <span className="bpl">Portfel inwestora</span>
-              <img
-                loading="lazy"
-                decoding="async"
-                src="/img/screens/investor-portfolio.webp"
-                alt="Zysk zrealizowany inwestora i wykres"
-              />
-            </figure>
-            <figure className="bpsh sh-p">
-              <span className="bpl">Dokumenty</span>
-              <img
-                loading="lazy"
-                decoding="async"
-                src="/img/screens/documents.webp"
-                alt="Foldery i pliki flipa"
-              />
-            </figure>
-            <figure className="bpsh sh-k">
-              <span className="bpl">Tryb ciemny</span>
-              <img
-                loading="lazy"
-                decoding="async"
-                src="/img/screens/flips-list-dark.webp"
-                alt="Lista flipów w trybie ciemnym"
-              />
-            </figure>
+          <div className="scg">
+            {SCREENS.map((s) => (
+              <a
+                className="sci"
+                key={s.file}
+                href={`/img/screens/${s.file}.webp`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span className="scf">
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src={`/img/screens/${s.file}-s.webp`}
+                    srcSet={`/img/screens/${s.file}-s.webp 1440w, /img/screens/${s.file}.webp 2880w`}
+                    sizes="(max-width: 900px) 86vw, 460px"
+                    alt={s.alt}
+                    width="1440"
+                    height="900"
+                  />
+                </span>
+                <span className="scl">{s.label}</span>
+              </a>
+            ))}
           </div>
         </div>
       </section>
+
       <section className="bps">
         <div className="w">
           <div className="bpt">
             <h2 className="h2">Przykłady zastosowań</h2>
             <p className="sub">Marka w użyciu.</p>
           </div>
-          <div className="bpg bpex">
+          <div className="ex">
             <img
+              className="ex-a"
               loading="lazy"
               decoding="async"
-              src="/img/brand/update-banner.webp"
-              alt="Baner aktualizacji Estats: niebieskie tło, biały nagłówek, znak i ekran produktu"
+              src="/img/brand/share-card.webp"
+              alt="Karta udostępniania Estats: logo, hasło Cały biznes nieruchomości w jednym miejscu i części aplikacji"
             />
-          </div>
-          <div className="bpg bpg2" style={{ marginTop: "16px" }}>
-            <div className="bpc bpxo">
-              <span className="bpl">Karta udostępniania</span>
-              <img
-                loading="lazy"
-                decoding="async"
-                className="bpog"
-                src="/img/brand/share-card.webp"
-                alt="Karta udostępniania Estats: logo, hasło i ekrany produktu"
-              />
-            </div>
-            <div className="bpc bpxo bpml">
-              <span className="bpl">E-mail</span>
-              <div className="bpmc">
-                <img loading="lazy" decoding="async" src="/img/brand/app-icon.png" alt="" />
-                <b>Mateusz Kowalczyk zaprasza Cię do przestrzeni Kult Tech</b>
-                <i />
-                <i className="s" />
-                <span className="bpmb">Przyjmij zaproszenie</span>
-              </div>
-            </div>
-          </div>
-          <div className="bpg bpg3" style={{ marginTop: "16px" }}>
-            <div className="bpc sm">
-              <span className="bpl">Karta przeglądarki</span>
-              <div className="bptab">
-                <div className="bptb">
-                  <span className="bptt">
-                    <img loading="lazy" decoding="async" src="/img/brand/app-icon.png" alt="" />
-                    Estats
-                    <IconX width="12" height="12" aria-hidden="true" />
-                  </span>
-                </div>
-                <div className="bpta">
-                  <span className="bpur">
-                    <IconLock width="12" height="12" aria-hidden="true" />
-                    estats.pl
-                  </span>
-                </div>
-              </div>
-            </div>
-            <div className="bpc sm">
-              <span className="bpl">Ekran ładowania</span>
-              <span className="bpld">
-                <img loading="lazy" decoding="async" src="/img/brand/mark.svg" alt="" />
-              </span>
-            </div>
-            <div className="bpc sm">
-              <span className="bpl">Awatar</span>
-              <span className="bpav">
-                <img loading="lazy" decoding="async" src="/img/brand/mark-white.svg" alt="" />
-              </span>
-            </div>
+            <img
+              className="ex-b"
+              loading="lazy"
+              decoding="async"
+              src="/img/brand/example-instagram.webp"
+              alt="Zdjęcie profilowe Estats na Instagramie: białe E na czarnym tle"
+            />
+            <img
+              className="ex-c"
+              loading="lazy"
+              decoding="async"
+              src="/email/waitlist-hero.jpg"
+              alt="Grafika z e-maila powitalnego: prognoza zysku flipa i faktura z KSeF"
+            />
+            <img
+              className="ex-d"
+              loading="lazy"
+              decoding="async"
+              src="/img/brand/example-facebook.webp"
+              alt="Zdjęcie w tle na Facebooku: hasło marki nad oknem aplikacji"
+            />
+            <img
+              className="ex-e"
+              loading="lazy"
+              decoding="async"
+              src="/email/waitlist-roadmap.jpg"
+              alt="Grafika z e-maila powitalnego: ikona Estats w niebieskiej kuli wśród pytań do asystenta"
+            />
           </div>
         </div>
       </section>
       <SiteFooter />
     </div>
+  );
+}
+
+// ClickUp's co-branding cross, 13px
+function CoCross() {
+  return (
+    <svg className="coc" width="13" height="13" viewBox="0 0 13 13" aria-hidden="true">
+      <path
+        d="M1.5 1.5l10 10M11.5 1.5l-10 10"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    </svg>
   );
 }

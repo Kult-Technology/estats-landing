@@ -33,10 +33,11 @@ import { stylesheetReady } from "../lib/stylesheet";
 import pageCss from "../styles/pages/home.css?url";
 
 // The home page is the one Google ranks for the product's searches ("aplikacja do flipów"), so the
-// phrase leads its title, its description and the line under the heading
+// phrase leads its title and the line under the heading starts with "aplikacja do flipów". The
+// description names the three groups and repeats the hero's promise.
 const TITLE = "Estats | Aplikacja do flipów nieruchomości • Flipperzy i inwestorzy";
 const DESCRIPTION =
-  "Estats to aplikacja do flipów nieruchomości. Od zakupu i remontu po sprzedaż i podział zysku w jednym miejscu. Dla flipperów, inwestorów i biur nieruchomości.";
+  "Estats to aplikacja dla flipperów, inwestorów i biur nieruchomości. Znasz zysk z każdej transakcji i zamykasz ich więcej w tym samym czasie.";
 
 export const Route = createFileRoute("/")({
   // The page waits for its stylesheet before it is drawn (lib/stylesheet.ts)
