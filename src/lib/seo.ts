@@ -7,6 +7,9 @@ import { FACEBOOK_URL, INSTAGRAM_URL } from "./site";
 
 export const SITE_URL = "https://estats.pl";
 export const SITE_NAME = "Estats";
+// The site's other names for Google's site name, most wanted first: the Instagram name (estats_app),
+// then the domain, which Google wants in lower case and last
+export const SITE_ALTERNATE_NAMES = ["Estats App", "estats.pl"];
 
 // Social share image: the brand's share card (public/og-image.jpg) laid out on ClickUp's - the logo
 // and the headline on the left, the app drawn in perspective on the right. Twice 1200x630, as
@@ -25,8 +28,8 @@ export const ROBOTS_INDEX =
 export const ROBOTS_NOINDEX = "noindex, follow";
 
 // Titles follow ClickUp's, the name first and its short description after it: "Estats | Regulamin",
-// "Estats Flipy | Aplikacja do flipów nieruchomości". On a product page the part after the bar is the phrase
-// people search for ("aplikacja do flipów", "aplikacja dla biur nieruchomości"). No trademark sign. A feature page (/funkcjonalnosci/*) words
+// "Estats Flipy | Aplikacja dla flipperów nieruchomości". On a product page the part after the bar is the phrase
+// people search for ("aplikacja dla flipperów nieruchomości", "aplikacja dla biur nieruchomości"). No trademark sign. A feature page (/funkcjonalnosci/*) words
 // its title and description as the ClickUp feature page it is built on does: "Inbox in ClickUp" is
 // "Etapy w Estats", and the description speaks to the reader in the imperative.
 type PageHead = {

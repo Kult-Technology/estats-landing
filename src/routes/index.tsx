@@ -20,6 +20,7 @@ import { useReveal } from "../hooks/use-reveal";
 import {
   OG_IMAGE,
   ORGANIZATION_ID,
+  SITE_ALTERNATE_NAMES,
   SITE_NAME,
   SITE_URL,
   WEBSITE_ID,
@@ -62,7 +63,10 @@ export const Route = createFileRoute("/")({
               "@type": "WebSite",
               "@id": WEBSITE_ID,
               url: `${SITE_URL}/`,
+              // The name Google shows above a result (developers.google.com/search/docs/appearance/site-names).
+              // Where it doubts "Estats" it weighs the alternates in order, the domain in lower case last.
               name: SITE_NAME,
+              alternateName: SITE_ALTERNATE_NAMES,
               description: DESCRIPTION,
               inLanguage: "pl-PL",
               publisher: { "@id": ORGANIZATION_ID },
