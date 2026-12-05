@@ -4,6 +4,7 @@ import type { ReactNode, RefObject } from "react";
 import { nb } from "../../lib/text";
 import { AppGlyph } from "../app-glyphs";
 import { IconProductAgency, IconProductFlips, IconProductInvestor } from "../icons";
+import { HoverRing } from "../hover-ring";
 import { HeroScene } from "./hero-scene";
 
 // On a phone the window gives way to ClickUp's grid of what is inside (measured on clickup.com 2026-12-02,
@@ -87,6 +88,7 @@ export function Hero({ stageRef }: { stageRef: RefObject<HTMLDivElement | null> 
         <div className="hcta">
           <span className="hbt">
             <Link className="btn" to="/waitlista">
+              <HoverRing />
               Zacznij. Za DARMO!
             </Link>
             <span className="hnote">Zaproszenie przyjdzie e-mailem.</span>

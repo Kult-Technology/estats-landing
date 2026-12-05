@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { IconCheck, IconCheckbox, IconCircleMinus, IconUsers, IconX } from "../../components/icons";
+import { HoverRing } from "../../components/hover-ring";
 import { SiteFooter } from "../../components/site-footer";
 import { SiteNav } from "../../components/site-nav";
 import { pageHead } from "../../lib/seo";
@@ -40,6 +41,7 @@ function VsCalendarPage() {
               </p>
               <div className="vshb">
                 <Link className="btn" to="/waitlista">
+                  <HoverRing />
                   Zacznij. ZA DARMO
                 </Link>
                 <a className="vsb2" href="#porownanie">

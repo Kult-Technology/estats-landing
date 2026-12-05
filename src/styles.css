@@ -52,6 +52,20 @@ a{color:#005ecc;text-decoration:none}
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:12px;background:#202020;color:#fff;font-weight:650;font-size:18px;line-height:24px;letter-spacing:-.36px;border:0;cursor:pointer;white-space:nowrap;transition:background-color .2s}
 @media (hover:hover){.btn:hover{color:#fff;background:rgba(32,32,32,.8)}.btn:active{transform:scale(.97)}}
+/* The sign-up button's hover ring, built as ClickUp's (its home hero, measured 2026-12-05; markup in
+   components/hover-ring.tsx) and turned in the brand's blue. On hover the layer behind the button grows
+   5px past its edge and fades in: a conic gradient turning once every 1.5s, a soft line in the page's
+   colour, then the button's own fill. The gradient is /marka's "Niebieski" (#0A3FB0 to #0070F3) with two
+   light-blue glints so the turn shows: the two blues alone read as a still line. It turns only while
+   hovered, shows only where a pointer hovers, and stands still for reduced motion. A button sets its own
+   radius, fill and line (--hring-r, --hring-fill, --hring-line); the defaults suit the dark .btn on white. */
+:where(a,button):has(>.hring){position:relative;isolation:isolate}
+.hring{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:calc(var(--hring-r,12px) + 5px);opacity:0;pointer-events:none;transition:opacity .2s cubic-bezier(.25,.46,.45,.94),inset .2s cubic-bezier(.25,.46,.45,.94)}
+.hring::before{content:"";position:absolute;left:50%;top:50%;width:200%;aspect-ratio:1;background:conic-gradient(#0a3fb0,#0070f3 18%,#8cc4ff 25%,#0070f3 32%,#0a3fb0 50%,#0070f3 68%,#8cc4ff 75%,#0070f3 82%,#0a3fb0);transform:translate(-50%,-50%);animation:hring-turn 1.5s linear infinite paused}
+.hring::after{content:"";position:absolute;inset:4px;border-radius:calc(var(--hring-r,12px) + 1px);background:var(--hring-fill,#202020);box-shadow:0 0 1px 2px var(--hring-line,#fff)}
+@keyframes hring-turn{to{transform:translate(-50%,-50%) rotate(1turn)}}
+@media (hover:hover){:hover>.hring{inset:-5px;opacity:1}:hover>.hring::before{animation-play-state:running}}
+@media (prefers-reduced-motion:reduce){.hring::before{animation:none}}
 .btn-sm{min-height:32px;padding:0 12px;border-radius:8px;font-size:14px;line-height:16px;font-weight:600;letter-spacing:-.01em}
 .btn-md{min-height:44px;padding:0 18px;border-radius:10px;font-size:16px;line-height:22px;font-weight:600;letter-spacing:-.02em}
 .btn-w{background:#fff;color:#202020}

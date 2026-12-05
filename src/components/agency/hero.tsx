@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import type { CSSProperties } from "react";
 
 import { IconArrowSmall, IconCheck, IconProductAgency } from "../icons";
+import { HoverRing } from "../hover-ring";
 import { StateMark } from "./shared";
 
 const GAINS = [
@@ -112,6 +113,7 @@ export function Hero() {
         </ul>
         <div className="ag-act">
           <Link className="ag-btn" to="/waitlista">
+            <HoverRing />
             Zacznij. ZA DARMO
             <IconArrowSmall width="14" height="14" aria-hidden="true" />
           </Link>

@@ -61,7 +61,9 @@
 .ag-link{display:inline-flex;align-items:center;gap:6px;color:#7acaff;white-space:nowrap}
 @media (hover:hover){.ag-link:hover{color:#7acaff;text-decoration:underline;text-underline-offset:4px}}
 .ag-btn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 22px;border-radius:10px;background:#e16b16;font-size:14px;line-height:16.8px;font-weight:650;letter-spacing:-.36px;color:#fff;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 2px 8px rgba(225,107,22,.2);transition:background-color .2s ease,box-shadow .25s ease}
+.ag-btn{--hring-r:10px;--hring-fill:#e16b16;--hring-line:#000}
 .ag-btn svg{transition:transform .22s var(--estd)}
+@media (hover:hover){.ag-btn:has(>.hring):hover{box-shadow:none}}
 @media (hover:hover){.ag-btn:hover{background:#cf5f0f;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.34),0 5px 18px rgba(225,107,22,.45)}.ag-btn:hover svg{transform:translateX(3px)}.ag-btn:active{transform:scale(.97)}}
 .ag-cta{display:flex;justify-content:center;padding-top:48px}
 /* the band a section's cards stand in: dashed across the whole window above and below */

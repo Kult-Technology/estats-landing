@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 
 import { useReveal } from "../../hooks/use-reveal";
 import { flag } from "../../lib/ui";
+import { HoverRing } from "../hover-ring";
 import { SiteFooter } from "../site-footer";
 import { SiteNav } from "../site-nav";
 import { PLATFORM, tie } from "./data";
@@ -37,6 +38,8 @@ const Arrow = () => (
 export function Start({ tone }: { tone?: "g" | "w" }) {
   return (
     <Link className={`btn${tone ? ` btn-${tone}` : ""}`} to="/waitlista">
+      {/* The blue hover ring, on the dark button only */}
+      {tone ? null : <HoverRing />}
       Zacznij. ZA DARMO
       <Arrow />
     </Link>

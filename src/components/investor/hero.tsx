@@ -10,6 +10,7 @@ import {
   IconPercentage,
   IconProductInvestor,
 } from "../icons";
+import { HoverRing } from "../hover-ring";
 import { Radar } from "./radar";
 
 const GAINS = ["Znasz swój zysk", "Znasz datę wypłaty", "Nie czekasz na raport"];
@@ -57,6 +58,7 @@ export function Hero() {
         </ul>
         <div className="iw-btns">
           <Link className="iw-btn" to="/waitlista">
+            <HoverRing />
             Zacznij. ZA DARMO
             <IconArrowSmall width="14" height="14" aria-hidden="true" />
           </Link>

@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 
 import { useAutoAdvance } from "../../hooks/use-auto-advance";
 import { flag, inView } from "../../lib/ui";
+import { HoverRing } from "../hover-ring";
 import { AppWindow, GCheck, GHome, KsefMark, type TabId } from "./shared";
 import { CostsView, FinancingView, InvoicesView, StagesView, SummaryView } from "./views";
 
@@ -58,6 +59,7 @@ export function Hero() {
           Zarządzanie flipami nieruchomości od&nbsp;zakupu po&nbsp;sprzedaż.
         </p>
         <Link className="fy-btn" data-k="white" to="/waitlista">
+          <HoverRing />
           Zacznij. ZA DARMO
         </Link>
       </div>

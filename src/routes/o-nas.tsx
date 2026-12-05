@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 
 import { IconArrowRight, IconArrowUpRight, IconShieldCheck } from "../components/icons";
+import { HoverRing } from "../components/hover-ring";
 import { SiteFooter } from "../components/site-footer";
 import { SiteNav } from "../components/site-nav";
 import { useAutoAdvance } from "../hooks/use-auto-advance";
@@ -99,6 +100,7 @@ function AboutPage() {
               </p>
               <div className="abhb">
                 <Link className="btn" to="/waitlista">
+                  <HoverRing />
                   Zacznij. ZA DARMO
                 </Link>
               </div>
