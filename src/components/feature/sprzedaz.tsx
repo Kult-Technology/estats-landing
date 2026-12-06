@@ -14,6 +14,8 @@ import {
 } from "./kit";
 import { FAQ } from "./faq";
 import { zl } from "./data";
+import { Pop, Spin, Swap, Typed } from "./live";
+import { useFlags, useInStory, useTyped, type Step } from "./story";
 import { App, Box, Chip, Face, Fit, Ic, Pill, Tr, type Tone, type Who } from "./ui";
 
 // /funkcjonalnosci/sprzedaz, built on clickup.com/features/project-time-tracking: hero, three rows, the dark card,
@@ -38,19 +40,33 @@ const AREA = 52;
 
 const COLS = "minmax(0,1fr) 104px 116px 82px 112px 96px 54px";
 
-function ScenarioRows({ cols, seller }: { cols: string; seller?: boolean }) {
+function ScenarioRows({
+  cols,
+  seller,
+  prices,
+}: {
+  cols: string;
+  seller?: boolean;
+  // the prices a hero's story has typed in, scenario by scenario
+  prices?: number[];
+}) {
   return (
     <>
-      {SCENARIOS.map((s, i) => {
+      {SCENARIOS.map((x, i) => {
+        const s = prices ? { ...x, price: prices[i] } : x;
         const profit = s.price - COST;
         const diff = ((s.price / 631000 - 1) * 100).toFixed(1).replace(".", ",").replace("-", "−");
         return (
           <Tr key={s.name} cols={cols} on={i === 1} last={seller && i === 2}>
             <b>{s.name}</b>
-            <span className="ft-num ft-c ft-r">
-              <Ic n="banknote" s={14} className="ft-faint" />
-              {zl(s.price)}
-            </span>
+            {prices && !seller ? (
+              <PriceCell i={i} price={s.price} />
+            ) : (
+              <span className="ft-num ft-c ft-r">
+                <Ic n="banknote" s={14} className="ft-faint" />
+                {zl(s.price)}
+              </span>
+            )}
             {seller ? (
               <>
                 <span className="ft-num ft-c ft-r">{zl(Math.round(s.price / AREA))}</span>
@@ -63,10 +79,26 @@ function ScenarioRows({ cols, seller }: { cols: string; seller?: boolean }) {
             ) : (
               <>
                 <span className="ft-num ft-c ft-r ft-mut">{zl(COST)}</span>
-                <span className="ft-num ft-c ft-r">{zl(profit)}</span>
-                <span className="ft-num ft-c ft-r ft-mut">{zl(profit * 0.4)}</span>
-                <span className="ft-num ft-c ft-r ft-green">{zl(profit * 0.6)}</span>
-                <span className="ft-num ft-c ft-r">{roi(profit)}</span>
+                <span className="ft-num ft-c ft-r">
+                  <Swap v={profit} pop>
+                    {zl(profit)}
+                  </Swap>
+                </span>
+                <span className="ft-num ft-c ft-r ft-mut">
+                  <Swap v={profit} pop>
+                    {zl(profit * 0.4)}
+                  </Swap>
+                </span>
+                <span className="ft-num ft-c ft-r ft-green">
+                  <Swap v={profit} pop>
+                    {zl(profit * 0.6)}
+                  </Swap>
+                </span>
+                <span className="ft-num ft-c ft-r">
+                  <Swap v={profit} pop>
+                    {roi(profit)}
+                  </Swap>
+                </span>
               </>
             )}
           </Tr>
@@ -94,8 +126,66 @@ function Group({ name, count, tone }: { name: string; count?: number; tone?: Ton
   );
 }
 
-// The Sprzedaż section of the flip before its sale: the three prices and who gets how much at the realistic one
+// The hero's story, the app's own steps (features/sales ScenariosGrid, checked 2026-12-06): a scenario's price
+// is a figure with a pencil, a click hangs a small field off it, Enter saves, a spinner turns while it does
+// and then the profit, the shares, the ROI and - for the realistic price - the payouts follow. Anna puts
+// in the price a buyer offered after a viewing and a lower one for the pessimistic case; then she sets both
+// back to their valuation, as scenarios are tried and taken back, and the story starts again. (The pointer
+// keeps to the window's left 470px, which every screen that shows the window beside the words shows.)
+const edit = (i: number, to: string, flag: string, on: boolean): Step[] => [
+  { ms: 1200, at: `price-${i}`, set: [`edit-${i}`] },
+  { ms: 1000, type: [`p${i}`, to] },
+  { ms: 600, unset: [`edit-${i}`], set: [`saving-${i}`], clear: [`p${i}`] },
+  {
+    ms: 1200,
+    unset: [`saving-${i}`],
+    ...(on ? { set: [flag] } : { unset: [`saving-${i}`, flag] }),
+  },
+];
+const STORY: Step[] = [
+  ...edit(1, "640 000", "r640", true),
+  ...edit(0, "598 000", "p598", true),
+  ...edit(1, "631 000", "r640", false),
+  ...edit(0, "605 000", "p598", false),
+];
+
+// A scenario's price: the figure and its pencil, and the small field a click opens on it
+function PriceCell({ i, price }: { i: number; price: number }) {
+  const flags = useFlags();
+  const typed = useTyped(`p${i}`);
+  const open = flags(`edit-${i}`);
+  return (
+    <span
+      className="ft-num ft-c ft-r"
+      data-pt={`price-${i}`}
+      style={{ position: "relative", overflow: "visible" }}
+    >
+      {flags(`saving-${i}`) ? <Spin s={14} /> : <Ic n="banknote" s={14} className="ft-faint" />}
+      <Swap v={price}>{zl(price)}</Swap>
+      <Ic n="pencil" s={12} className="ft-faint" />
+      <Pop open={open} w={176} right={-6}>
+        <span className="ft-in ft-ledit" style={{ minHeight: 32, justifyContent: "space-between" }}>
+          <span className="ft-num">
+            {typed ? (
+              <Typed text={typed} />
+            ) : (
+              <span style={{ background: "rgba(0,112,243,.18)", borderRadius: 2 }}>
+                {zl(price).replace(/\u00a0zł$/, "")}
+              </span>
+            )}
+          </span>
+          <span className="ft-faint">zł</span>
+        </span>
+      </Pop>
+    </span>
+  );
+}
+
 function SalesWindow() {
+  const story = useInStory();
+  const flags = useFlags();
+  const prices = [flags("p598") ? 598000 : 605000, flags("r640") ? 640000 : 631000, 655000];
+  const profit = prices[1] - COST;
   const cols = "minmax(0,1fr) 140px 112px 132px 104px";
   return (
     <App tab="sales">
@@ -118,7 +208,7 @@ function SalesWindow() {
         <span className="ft-c ft-r">Zostaje Tobie</span>
         <span className="ft-c ft-r">ROI</span>
       </Tr>
-      <ScenarioRows cols={COLS} />
+      <ScenarioRows cols={COLS} prices={story ? prices : undefined} />
       <Group name="Kto ile dostanie" count={2} />
       <Tr cols={cols} k="h">
         <span>Komu</span>
@@ -135,8 +225,16 @@ function SalesWindow() {
           </span>
           <span className="ft-mut">{p.terms}</span>
           <span className="ft-num ft-c ft-r">{zl(p.capital)}</span>
-          <span className="ft-num ft-c ft-r ft-green">{zl(78000 * p.share)}</span>
-          <b className="ft-num ft-c ft-r">{zl(p.capital + 78000 * p.share)}</b>
+          <span className="ft-num ft-c ft-r ft-green">
+            <Swap v={profit} pop>
+              {zl(profit * p.share)}
+            </Swap>
+          </span>
+          <b className="ft-num ft-c ft-r">
+            <Swap v={profit} pop>
+              {zl(p.capital + profit * p.share)}
+            </Swap>
+          </b>
         </Tr>
       ))}
     </App>
@@ -352,6 +450,7 @@ export function SalesPage() {
         height={540}
         title="Sprzedaż flipa od wyceny do aktu."
         sub="Wpisujesz trzy scenariusze ceny i od razu widzisz zysk oraz ROI każdego z nich. Zapisujesz rezerwację, zadatek i akt. Estats wylicza wypłaty."
+        story={STORY}
       >
         <SalesWindow />
       </Hero>

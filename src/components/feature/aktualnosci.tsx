@@ -19,6 +19,8 @@ import {
 } from "./kit";
 import { App, Chip, Face, Fit, Ic, Pill, Thumb, type IcName, type Who } from "./ui";
 import { PEOPLE } from "./data";
+import { Grow, Opt, Pop, Spin, Swap, Typed, View } from "./live";
+import { useFlags, useInStory, useTyped, type Step } from "./story";
 
 // /funkcjonalnosci/aktualnosci, built on clickup.com/features/forms: the hero, a head over three rows, the dark
 // card, a head over two rows (ClickUp's AI rows, here what Estats does by itself), a grid of six, pills
@@ -121,7 +123,7 @@ function Photo({ n, w, h }: { n: 1 | 2 | 3 | 4 | 5; w: number; h: number }) {
   );
 }
 
-function PostCard({ p, place }: { p: Post; place?: boolean }) {
+function PostCard({ p, place, tag }: { p: Post; place?: boolean; tag?: boolean }) {
   return (
     <div className="ft-post">
       <p className="ft-c">
@@ -143,7 +145,15 @@ function PostCard({ p, place }: { p: Post; place?: boolean }) {
           <Ic n="ellipsis" s={16} className="ft-faint" />
         </span>
       </p>
-      <p className="ft-post-t">{p.text}</p>
+      <p className="ft-post-t">
+        {p.text}
+        {tag ? (
+          <>
+            {" "}
+            <span className="ft-lmention">@Piotr Z.</span>
+          </>
+        ) : null}
+      </p>
       {p.photos ? (
         <span className="ft-c" style={{ gap: 6 }}>
           {p.photos.map((n) => (
@@ -160,7 +170,10 @@ function PostCard({ p, place }: { p: Post; place?: boolean }) {
   );
 }
 
+// `typing`: the words appear as they are typed (a hero's story, live.tsx)
 function Composer({ text, typed }: { text: string; typed?: boolean }) {
+  const story = useInStory();
+  if (story) return <LiveComposer />;
   return (
     <div className="ft-post" data-k="c">
       <p className="ft-c">
@@ -180,8 +193,137 @@ function Composer({ text, typed }: { text: string; typed?: boolean }) {
   );
 }
 
+const STAGE_DOT: [string, string][] = [
+  ["Rozbiórka", "#16a34a"],
+  ["Instalacje", "#16a34a"],
+  ["Łazienka", "#0070f3"],
+  ["Podłogi", "#a1a1aa"],
+  ["Malowanie", "#a1a1aa"],
+];
+
+// The composer as the app has it (features/updates UpdateComposer): the placeholder of the kind, „@" opening
+// the people, the kind and the stage chips, the send button lit once there is text
+function LiveComposer() {
+  const flags = useFlags();
+  const text = useTyped("post");
+  const at = useTyped("at");
+  const general = flags("general");
+  const lit = Boolean(text);
+  return (
+    <div className="ft-post" data-k="c">
+      <p className="ft-c" data-pt="composer" style={{ position: "relative", flexWrap: "wrap" }}>
+        <Face who="anna" s={26} />
+        {text ? null : (
+          <span className="ft-faint">
+            {general ? "Napisz, co nowego przy flipie…" : "Napisz, co się dziś zrobiło…"}
+          </span>
+        )}
+        <span>
+          <Typed text={text} />
+          {flags("tag") ? (
+            <>
+              {" "}
+              <Swap v="t">
+                <span className="ft-lmention">@Piotr Z.</span>
+              </Swap>
+            </>
+          ) : null}
+          {at ? ` ${at}` : null}
+        </span>
+        <Pop open={flags("mention")} w={200} top="calc(100% + 2px)" left={34}>
+          {(["piotr", "karolina", "jan"] as Who[]).map((who) => (
+            <Opt key={who} pt={`m-${who}`}>
+              <Face who={who} />
+              {PEOPLE[who]}
+            </Opt>
+          ))}
+        </Pop>
+      </p>
+      <p className="ft-c" style={{ justifyContent: "space-between" }}>
+        <span className="ft-c" style={{ gap: 6 }}>
+          <Chip ic="mention" />
+          <Chip ic="image" />
+          <i style={{ width: 1, height: 18, background: "var(--bd)" }} />
+          <Chip ic={general ? "info" : "paint-roller"}>{general ? "Ogólne" : "Remont"}</Chip>
+          {general ? null : (
+            <span style={{ position: "relative" }}>
+              <Chip ic="flag" pt="stage">
+                {flags("bath") ? (
+                  <Swap v="b">
+                    <span className="ft-c" style={{ gap: 6, color: "#0a0a0a" }}>
+                      <i className="ft-ldot" style={{ background: "#0070f3" }} />
+                      Łazienka
+                    </span>
+                  </Swap>
+                ) : (
+                  "Etap"
+                )}
+              </Chip>
+              <Pop open={flags("stages")} w={180} up>
+                <Opt>Bez etapu</Opt>
+                {STAGE_DOT.map(([name, dot]) => (
+                  <Opt key={name} pt={`stage-${name}`}>
+                    <i className="ft-ldot" style={{ background: dot }} />
+                    {name}
+                  </Opt>
+                ))}
+              </Pop>
+            </span>
+          )}
+        </span>
+        <span
+          className="ft-chip"
+          data-pt="send"
+          style={
+            lit
+              ? { borderColor: "var(--blue)", background: "var(--blue)", color: "#fff" }
+              : { opacity: 0.45 }
+          }
+        >
+          {flags("sending") ? <Spin s={13} /> : <Ic n="send" s={14} />}
+        </span>
+      </p>
+    </div>
+  );
+}
+
+// The hero's story, the app's own steps (features/updates, checked 2026-12-06). Anna writes that the grout is
+// done; „@" opens the people and she tags Piotr; she picks the bathroom from „Etap" and sends, the send
+// button lit since there is text. The post comes at the top of the feed with a short tint and the box
+// clears. She looks at the general posts and back at all of them, where the story starts again. (The
+// pointer keeps to the window's left 470px, which every screen that shows the window beside the words
+// shows.)
+const STORY: Step[] = [
+  // the box is clicked past where the post will end
+  { ms: 1100, at: "composer", x: 330 },
+  { ms: 1700, type: ["post", "Fuga gotowa. Jutro silikon."] },
+  { ms: 700, type: ["at", "@"], set: ["mention"] },
+  { ms: 1100, at: "m-piotr", unset: ["mention"], set: ["tag"], clear: ["at"] },
+  { ms: 1100, at: "stage", set: ["stages"] },
+  { ms: 1000, at: "stage-Łazienka", unset: ["stages"], set: ["bath"] },
+  { ms: 900, at: "send", set: ["sending"] },
+  {
+    ms: 1300,
+    unset: ["tag", "bath", "sending"],
+    clear: ["post"],
+    set: ["posted", "tint"],
+  },
+  { ms: 1500, at: "view-Ogólne", set: ["general"], unset: ["tint"] },
+  { ms: 1400, at: "view-Wszystkie", unset: ["general", "posted"] },
+];
+
+const WRITTEN: Post = {
+  who: "anna",
+  date: "01.12.2026, 10:12",
+  kind: "Remont",
+  stage: "Łazienka",
+  text: "Fuga gotowa. Jutro silikon.",
+  place: "Mokotów 12/3",
+};
+
 // The views of the flip's Aktualności, each with its count
 function FeedViews({ on = "Wszystkie", sale }: { on?: string; sale?: boolean }) {
+  const posted = useFlags()("posted");
   const views: [string, IcName, number][] = sale
     ? [
         ["Wszystkie", "message", 12],
@@ -196,10 +338,12 @@ function FeedViews({ on = "Wszystkie", sale }: { on?: string; sale?: boolean }) 
   return (
     <span className="ft-views">
       {views.map(([name, icon, count]) => (
-        <span key={name} data-on={name === on ? "1" : undefined}>
+        <span key={name} data-on={name === on ? "1" : undefined} data-pt={`view-${name}`}>
           <Ic n={icon} s={14} />
           {name}
-          <span className="ft-faint">{count}</span>
+          <span className="ft-faint">
+            <Swap v={count + (posted && (name === "Wszystkie" || name === "Remont") ? 1 : 0)} />
+          </span>
         </span>
       ))}
     </span>
@@ -268,15 +412,36 @@ function Photos({ size = 62 }: { size?: number }) {
 
 // The flip's Aktualności: views, the composer, the posts and the rail of stages and photos
 function FeedWindow({ top = true }: { top?: boolean }) {
+  const flags = useFlags();
+  const general = flags("general");
   return (
     <App tab="updates" top={top}>
-      <FeedBar />
+      <FeedBar on={general ? "Ogólne" : "Wszystkie"} />
       <div className="ft-body">
         <div className="ft-main ft-feed">
           <Composer text="Napisz, co się dziś zrobiło…" />
-          {POSTS.slice(0, 2).map((p) => (
-            <PostCard key={p.date} p={p} />
-          ))}
+          {general ? (
+            <View k="general">
+              <PostCard p={POSTS[2]} />
+            </View>
+          ) : (
+            <>
+              {/* the new post shares the first post's place in the feed's grid, so while it is closed
+                  the feed's gaps stay as they are */}
+              <div style={{ display: "grid" }}>
+                <Grow on={flags("posted")}>
+                  <div
+                    style={{ paddingBottom: 10 }}
+                    className={flags("tint") ? "ft-ltint" : undefined}
+                  >
+                    <PostCard p={WRITTEN} tag />
+                  </div>
+                </Grow>
+                <PostCard p={POSTS[0]} />
+              </div>
+              <PostCard p={POSTS[1]} />
+            </>
+          )}
         </div>
         <div style={{ flex: "none", width: 236, borderLeft: "1px solid var(--bd2)" }}>
           <StageRail />
@@ -630,6 +795,7 @@ export function UpdatesPage() {
         height={560}
         title="Remont widać, nawet gdy Cię tam nie ma."
         sub="Krótką aktualność z remontu przypinasz do etapu. Zespół i inwestor widzą postęp bez dzwonienia do Ciebie."
+        story={STORY}
       >
         <FeedWindow />
       </Hero>

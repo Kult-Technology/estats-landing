@@ -18,6 +18,8 @@ import {
   Table,
 } from "./kit";
 import { zl } from "./data";
+import { Busy, Grow, Modal, Opt, Pop, Swap, Typed, View } from "./live";
+import { useFlags, useInStory, useTyped, type Step } from "./story";
 import { App, Chip, Face, Fit, Ic, Pill, Thumb, Tr, Views } from "./ui";
 
 // /funkcjonalnosci/ekipy, built on clickup.com/features/notepad: the hero, four labelled rows and one more, the
@@ -108,6 +110,105 @@ function Firm({ f, s = 20 }: { f: Firm; s?: number }) {
   );
 }
 
+// The hero's story, the app's own steps (features/contractors, checked 2026-12-06). Anna adds the plumbers
+// the team worked with from the list's „Dodaj ekipę": the create dialog opens on „Ekipa", she types the
+// firm's name, picks its trade from „Branża", types its phone and adds it, and the firm takes its place by
+// name while the count of crews follows. She looks at the Terminarz and back at the list, where the story
+// starts again. (The pointer keeps to the window's left 470px, which every screen that shows the window
+// beside the words shows.)
+const STORY: Step[] = [
+  { ms: 1300, at: "add-firm", set: ["new"] },
+  { ms: 1300, type: ["name", "Instal-Pro"] },
+  { ms: 1100, at: "trade", set: ["trades"] },
+  { ms: 1000, at: "trade-Hydraulika", unset: ["trades"], set: ["plumbing"] },
+  // the chip is clicked past where the number will end
+  { ms: 1000, at: "phone", x: 118, set: ["phone"] },
+  { ms: 1000, type: ["phone", "500 100 207"] },
+  { ms: 900, at: "add", set: ["saving"] },
+  {
+    ms: 1300,
+    unset: ["new", "saving", "plumbing", "phone"],
+    clear: ["name", "phone"],
+    set: ["added"],
+  },
+  { ms: 1600, at: "view-Terminarz", set: ["timeline"] },
+  { ms: 1400, at: "view-Lista", unset: ["timeline", "added"] },
+];
+
+// The create dialog on its „Ekipa" tab (features/contractors ContractorFields)
+function NewFirm() {
+  const flags = useFlags();
+  const name = useTyped("name");
+  const phone = useTyped("phone");
+  return (
+    <Modal open={flags("new")} w={440} left={40}>
+      <p className="ft-atabs" style={{ padding: "0 0 10px" }}>
+        <span>Zadanie</span>
+        <span>Koszt</span>
+        <span data-on="1">Ekipa</span>
+      </p>
+      <p style={{ fontSize: 16, lineHeight: "22px", fontWeight: 600, marginTop: 6 }}>
+        <Typed text={name} />
+        {name ? null : <span className="ft-faint">Nazwa ekipy, np. Bud-Rem Instalacje</span>}
+      </p>
+      <p className="ft-faint" style={{ marginTop: 2 }}>
+        Notatka - nieobowiązkowa
+      </p>
+      <div className="ft-c" style={{ flexWrap: "wrap", gap: 6, marginTop: 14 }}>
+        <span style={{ position: "relative" }}>
+          <Chip ic="wrench" pt="trade">
+            <Swap v={flags("plumbing") ? "Hydraulika" : "Branża"} room={["Branża", "Hydraulika"]} />
+          </Chip>
+          <Pop open={flags("trades")} w={180} up>
+            {TRADES.slice(0, 5).map((t) => (
+              <Opt key={t} pt={`trade-${t}`}>
+                <Ic n="wrench" s={14} className="ft-mut" />
+                {t}
+              </Opt>
+            ))}
+          </Pop>
+        </span>
+        <Chip ic="phone" pt="phone">
+          {/* room for the placeholder, the widest the field gets, so the chips after it stay put */}
+          <span className="ft-lroom">
+            <span aria-hidden="true">+48 600 000 000</span>
+            {phone ? (
+              <span style={{ color: "#0a0a0a" }}>
+                <Typed text={phone} />
+              </span>
+            ) : flags("phone") ? (
+              <span className="ft-faint">+48 600 000 000</span>
+            ) : (
+              <span>Telefon</span>
+            )}
+          </span>
+        </Chip>
+        <Chip ic="user">Osoba kontaktowa</Chip>
+      </div>
+      <p className="ft-faint" style={{ marginTop: 12, fontSize: 12 }}>
+        Branżę spoza listy wpiszesz w polu Branża.
+      </p>
+      <p className="ft-c" style={{ justifyContent: "flex-end", marginTop: 14 }}>
+        <span className="ft-btn-a" data-pt="add" style={name ? undefined : { opacity: 0.4 }}>
+          <Busy on={flags("saving")}>
+            Dodaj ekipę
+            <Ic n="chevron-down" s={13} />
+          </Busy>
+        </span>
+      </p>
+    </Modal>
+  );
+}
+
+const ADDED: Firm = {
+  name: "Instal-Pro",
+  ini: "IP",
+  trades: ["Hydraulika"],
+  flips: 1,
+  phone: "500 100 207",
+  paid: 0,
+};
+
 function CrewViews({ on }: { on: "Lista" | "Terminarz" }) {
   return (
     <Views
@@ -122,13 +223,16 @@ function CrewViews({ on }: { on: "Lista" | "Terminarz" }) {
 
 // The rail of Ekipy: every firm, then the trades used most
 function Rail({ on = "Wszystkie ekipy" }: { on?: string }) {
+  const flags = useFlags();
   return (
     <div className="ft-side">
       <p className="ft-side-t">Branże ekip</p>
       <p className="ft-mi" data-on={on === "Wszystkie ekipy" ? "1" : undefined}>
         <Ic n="hammer" s={15} />
         Wszystkie ekipy
-        <span className="ft-faint">6</span>
+        <span className="ft-faint">
+          <Swap v={flags("added") ? 7 : 6} />
+        </span>
       </p>
       {TRADES.map((t) => (
         <p key={t} className="ft-mi" data-on={on === t ? "1" : undefined}>
@@ -148,10 +252,31 @@ function Rail({ on = "Wszystkie ekipy" }: { on?: string }) {
   );
 }
 
+function CrewRow({ f, cols, on }: { f: Firm; cols: string; on?: boolean }) {
+  return (
+    <Tr cols={cols} on={on}>
+      <span data-pt={`firm-${f.name}`}>
+        <Firm f={f} />
+      </span>
+      <span className="ft-c">
+        <Pill>{f.trades[0]}</Pill>
+        {f.trades.length > 1 ? <span className="ft-faint">+1</span> : null}
+      </span>
+      <span className="ft-num">{f.flips}</span>
+      <span className="ft-num ft-mut">{f.phone}</span>
+      <span className="ft-num ft-mut">{f.nip ?? "-"}</span>
+      <span className="ft-num ft-c ft-r">{zl(f.paid)}</span>
+    </Tr>
+  );
+}
+
 // Ekipy › Lista: the firms with their trades, flips, phone, NIP and what they were paid
 function CrewsWindow({ top = true }: { top?: boolean }) {
   // The firm's column keeps its width; the window's right edge cuts the columns past it
   const cols = "168px 104px 44px 100px 112px 96px";
+  const story = useInStory();
+  const flags = useFlags();
+  const timeline = flags("timeline");
   return (
     <App top={top}>
       <div className="ft-body">
@@ -159,38 +284,58 @@ function CrewsWindow({ top = true }: { top?: boolean }) {
         <div className="ft-main">
           <div className="ft-bar" style={{ paddingTop: 14, paddingBottom: 12 }}>
             <b className="ft-ph">Ekipy</b>
-            <CrewViews on="Lista" />
+            <CrewViews on={timeline ? "Terminarz" : "Lista"} />
             <span className="ft-bar-r">
-              <Chip ic="filter" />
-              <Chip ic="search" />
-              <Chip ic="plus" k="p">
-                Dodaj ekipę
-              </Chip>
+              {timeline ? (
+                <Chip ic="filter">Wolna w terminie</Chip>
+              ) : (
+                <>
+                  <Chip ic="filter" />
+                  <Chip ic="search" />
+                  <Chip ic="plus" k="p">
+                    Dodaj ekipę
+                  </Chip>
+                </>
+              )}
             </span>
           </div>
-          <Tr cols={cols} k="h">
-            <span>Ekipa</span>
-            <span>Branża</span>
-            <span>Flipy</span>
-            <span>Kontakt</span>
-            <span>NIP</span>
-            <span className="ft-c ft-r">Wydano razem</span>
-          </Tr>
-          {FIRMS.map((f, i) => (
-            <Tr key={f.name} cols={cols} on={i === 0}>
-              <Firm f={f} />
-              <span className="ft-c">
-                <Pill>{f.trades[0]}</Pill>
-                {f.trades.length > 1 ? <span className="ft-faint">+1</span> : null}
-              </span>
-              <span className="ft-num">{f.flips}</span>
-              <span className="ft-num ft-mut">{f.phone}</span>
-              <span className="ft-num ft-mut">{f.nip ?? "-"}</span>
-              <span className="ft-num ft-c ft-r">{zl(f.paid)}</span>
-            </Tr>
-          ))}
+          {timeline ? (
+            <View k="timeline">
+              <Timeline width={1000} name={150} />
+            </View>
+          ) : (
+            <View k="list">
+              <Tr cols={cols} k="h">
+                <span>Ekipa</span>
+                <span>Branża</span>
+                <span>Flipy</span>
+                <span>Kontakt</span>
+                <span>NIP</span>
+                <span className="ft-c ft-r">Wydano razem</span>
+              </Tr>
+              {FIRMS.map((f, i) => (
+                <div key={f.name}>
+                  <CrewRow f={f} cols={cols} on={i === 0} />
+                  {f.name === "Hydro-Instal" ? (
+                    <Grow on={flags("added")}>
+                      <CrewRow f={ADDED} cols={cols} />
+                    </Grow>
+                  ) : null}
+                </div>
+              ))}
+              {story ? (
+                <Tr cols="1fr">
+                  <span className="ft-c ft-faint" data-pt="add-firm">
+                    <Ic n="plus" s={14} />
+                    Dodaj ekipę
+                  </span>
+                </Tr>
+              ) : null}
+            </View>
+          )}
         </div>
       </div>
+      {story ? <NewFirm /> : null}
     </App>
   );
 }
@@ -639,6 +784,7 @@ export function CrewsPage() {
         title="Sprawdzone ekipy i ich terminy pod ręką."
         sub="Zapisujesz firmy, z którymi pracujesz. Każdą dodajesz do etapu remontu na cały etap albo na wybrane dni."
         more="Terminarz pokazuje, która ekipa jest wolna. Firma nie potrzebuje konta w Estats."
+        story={STORY}
       >
         <CrewsWindow />
       </Hero>

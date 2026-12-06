@@ -17,6 +17,8 @@ import {
   Wide,
 } from "./kit";
 import { zl } from "./data";
+import { Busy, Grow, Modal, Swap, Typed } from "./live";
+import { useFlags, useInStory, useTyped, type Step } from "./story";
 import {
   App,
   Box,
@@ -115,55 +117,231 @@ function Party({ s, size = 24 }: { s: Source; size?: number }) {
   );
 }
 
-function SourceRow({ s }: { s: Source }) {
+function SourceRow({ s, pt, tint }: { s: Source; pt?: string; tint?: boolean }) {
   return (
-    <Tr cols={COLS}>
-      <span className="ft-c" style={{ padding: "9px 0" }}>
-        <Party s={s} />
-        <span style={{ display: "grid", gap: 3, minWidth: 0 }}>
-          <b>{s.name}</b>
-          <span className="ft-mut" style={{ fontSize: 12 }}>
-            {s.clause}
+    <div className={tint ? "ft-ltint" : undefined}>
+      <Tr cols={COLS}>
+        <span className="ft-c" style={{ padding: "9px 0" }} data-pt={pt}>
+          <Party s={s} />
+          <span style={{ display: "grid", gap: 3, minWidth: 0 }}>
+            <b>{s.name}</b>
+            <span className="ft-mut" style={{ fontSize: 12 }}>
+              {s.clause}
+            </span>
           </span>
         </span>
-      </span>
-      <span className="ft-num">{zl(s.amount)}</span>
-      <span style={{ display: "grid", gap: 5 }}>
-        <span style={{ display: "flex" }}>
-          <Prog v={(s.paid / s.amount) * 100} />
-        </span>
-        <span className="ft-num ft-mut" style={{ fontSize: 12 }}>
-          {plain(s.paid)} z {zl(s.amount)}
-        </span>
-      </span>
-      <span style={{ display: "grid", gap: 2 }}>
-        <span className="ft-num">{s.share ?? ""}</span>
-        {s.shareNote ? (
-          <span className="ft-mut" style={{ fontSize: 12 }}>
-            {s.shareNote}
+        <span className="ft-num">{zl(s.amount)}</span>
+        <span style={{ display: "grid", gap: 5 }}>
+          <span style={{ display: "flex" }}>
+            <Prog v={(s.paid / s.amount) * 100} />
           </span>
-        ) : null}
-      </span>
-      <span style={{ display: "grid", gap: 2 }}>
-        <span className="ft-num">{s.rate ?? ""}</span>
-        {s.rate ? (
-          <span className="ft-mut" style={{ fontSize: 12 }}>
-            w skali roku
+          <span className="ft-num ft-mut" style={{ fontSize: 12 }}>
+            <Swap v={s.paid} pop>
+              {plain(s.paid)}
+            </Swap>{" "}
+            z {zl(s.amount)}
           </span>
-        ) : null}
-      </span>
-      <span className="ft-mut ft-num">{s.due ?? ""}</span>
-      <span>
-        <Pill t={s.status[1]} ic={s.status[1] === "success" ? "check" : undefined}>
-          {s.status[0]}
+        </span>
+        <span style={{ display: "grid", gap: 2 }}>
+          <span className="ft-num">{s.share ?? ""}</span>
+          {s.shareNote ? (
+            <span className="ft-mut" style={{ fontSize: 12 }}>
+              {s.shareNote}
+            </span>
+          ) : null}
+        </span>
+        <span style={{ display: "grid", gap: 2 }}>
+          <span className="ft-num">{s.rate ?? ""}</span>
+          {s.rate ? (
+            <span className="ft-mut" style={{ fontSize: 12 }}>
+              w skali roku
+            </span>
+          ) : null}
+        </span>
+        <span className="ft-mut ft-num">{s.due ?? ""}</span>
+        <span>
+          <Pill t={s.status[1]} ic={s.status[1] === "success" ? "check" : undefined}>
+            <Swap v={s.status[0]} />
+          </Pill>
+        </span>
+      </Tr>
+    </div>
+  );
+}
+
+// The hero's story, the app's own steps (features/financing SourceView and InstalmentDialog, checked
+// 2026-12-06). Anna opens Adam N.'s source and adds his last instalment with „Dodaj wpłatę": she types the
+// amount, marks it „Wpłacone" and adds it, and the source's payments, sum and status follow. She closes the
+// view on a list that has caught up, opens the flip's own money to look at it and closes it again, where
+// the story starts over. (The views open in the window's left 470px, which every screen that shows the window
+// beside the words shows, and the payment's dialog stands over the payments, so the source's sum and status
+// stay in view.)
+const STORY: Step[] = [
+  { ms: 1400, at: "src-adam", set: ["view-adam"] },
+  { ms: 1300, at: "add-pay", set: ["pay"] },
+  { ms: 1100, type: ["amount", "50 000,00"] },
+  { ms: 1100, at: "paid-chip", set: ["paid-chip"] },
+  { ms: 900, at: "pay-add", set: ["saving"] },
+  { ms: 1300, unset: ["pay", "saving", "paid-chip"], clear: ["amount"], set: ["paid"] },
+  { ms: 1300, at: "close-adam", unset: ["view-adam"], set: ["tint"] },
+  // pressed right of the name, so the view opens with the pointer on its empty middle
+  { ms: 1500, at: "src-own", x: 120, set: ["view-own"], unset: ["tint", "paid"] },
+  { ms: 1400, at: "close-own", unset: ["view-own"] },
+];
+
+const PAYMENTS: [string, number, string][] = [
+  ["Wpłata 1", 100000, "01.10.2026"],
+  ["Wpłata 2", 50000, "15.10.2026"],
+];
+
+// A source opened from its row (SourceView): its kind, its terms, its payments and „Dodaj wpłatę"
+function SourceView({ s, k }: { s: Source; k: "adam" | "own" }) {
+  const flags = useFlags();
+  const paid = k === "adam" && flags("paid");
+  const rows: [string, ReactNode][] = [
+    ["Kwota", zl(s.amount)],
+    [
+      "Wpłacone",
+      <Swap key="p" v={s.paid} pop>
+        {zl(s.paid)}
+      </Swap>,
+    ],
+    [s.rate ? "Oprocentowanie" : "Udział w zysku", s.rate ?? s.share ?? ""],
+    ["Termin zwrotu", s.due ?? ""],
+  ];
+  // a term the source has not (own money is never paid back) is left out
+  return (
+    // Own money's view stands over Adam N.'s row, which goes back to how the story found it under the view
+    <Modal open={flags(`view-${k}`)} w={448} left={22} top={k === "own" ? 104 : 34}>
+      <p className="ft-c" style={{ justifyContent: "space-between" }}>
+        <span className="ft-c ft-mut" style={{ gap: 6 }}>
+          Żoliborz 2/5 <span className="ft-faint">/</span>{" "}
+          <b style={{ color: "#0a0a0a" }}>{s.name}</b>
+        </span>
+        <span data-pt={`close-${k}`} style={{ display: "inline-flex" }}>
+          <Ic n="x" s={16} className="ft-mut" />
+        </span>
+      </p>
+      <p style={{ marginTop: 12 }}>
+        <Pill t="brand" ic={KIND_ICON[s.kind]}>
+          {s.kind}
         </Pill>
+      </p>
+      <p className="ft-c" style={{ marginTop: 8, gap: 10 }}>
+        <Party s={s} size={28} />
+        <b style={{ fontSize: 18, lineHeight: "24px" }}>{s.name}</b>
+        <span style={{ marginLeft: "auto" }}>
+          <Pill t={s.status[1]} ic={s.status[1] === "success" ? "check" : undefined}>
+            <Swap v={s.status[0]} />
+          </Pill>
+        </span>
+      </p>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gap: "8px 18px",
+          marginTop: 14,
+          paddingBottom: 12,
+          borderBottom: "1px solid var(--bd2)",
+        }}
+      >
+        {rows
+          .filter(([, value]) => value !== "")
+          .map(([key, value]) => (
+            <p key={key} style={{ display: "grid", gap: 1 }}>
+              <span className="ft-mut" style={{ fontSize: 12 }}>
+                {key}
+              </span>
+              <span className="ft-num">{value}</span>
+            </p>
+          ))}
+      </div>
+      {k === "adam" ? (
+        <>
+          <span className="ft-lmh" style={{ padding: "12px 0 4px" }}>
+            Wpłaty
+          </span>
+          {PAYMENTS.map(([name, amount, date]) => (
+            <Instalment key={name} name={name} amount={amount} date={date} />
+          ))}
+          <Grow on={paid}>
+            <div className="ft-ltint">
+              <Instalment name="Wpłata 3" amount={50000} date="22.10.2026" />
+            </div>
+          </Grow>
+          <p className="ft-c ft-faint" style={{ gap: 6, padding: "8px 0 0" }} data-pt="add-pay">
+            <Ic n="plus" s={14} />
+            Dodaj wpłatę
+          </p>
+        </>
+      ) : (
+        <>
+          <span className="ft-lmh" style={{ padding: "12px 0 4px" }}>
+            Wpłaty
+          </span>
+          <Instalment name="Wpłata 1" amount={s.paid} date="02.09.2026" />
+        </>
+      )}
+    </Modal>
+  );
+}
+
+function Instalment({ name, amount, date }: { name: string; amount: number; date: string }) {
+  return (
+    <p className="ft-c" style={{ gap: 12, minHeight: 34, borderBottom: "1px solid var(--bd2)" }}>
+      <span style={{ flex: 1 }}>{name}</span>
+      <span className="ft-num">{zl(amount)}</span>
+      <span className="ft-num ft-mut" style={{ width: 84 }}>
+        {date}
       </span>
-    </Tr>
+      <Box on />
+    </p>
+  );
+}
+
+// „Nowa wpłata" (InstalmentDialog): the amount, its day, whether it is in, and „Dodaj wpłatę"
+function NewInstalment() {
+  const flags = useFlags();
+  const amount = useTyped("amount");
+  return (
+    <Modal open={flags("pay")} w={330} left={80} top={262}>
+      <b style={{ fontSize: 15 }}>Nowa wpłata</b>
+      <p
+        className="ft-num"
+        style={{ marginTop: 12, fontSize: 22, lineHeight: "28px", fontWeight: 600 }}
+      >
+        <Typed text={amount} />
+        {amount ? null : <span className="ft-faint">0,00</span>}
+        <span className="ft-faint"> zł</span>
+      </p>
+      <div className="ft-c" style={{ gap: 6, marginTop: 12 }}>
+        <Chip ic="calendar">22 paź</Chip>
+        <Chip ic="check-circle" pt="paid-chip">
+          <Swap v={flags("paid-chip") ? "Wpłacone" : "Jeszcze nie"} />
+        </Chip>
+      </div>
+      <p className="ft-c" style={{ justifyContent: "flex-end", gap: 8, marginTop: 16 }}>
+        <span className="ft-btn-a" data-k="s">
+          Anuluj
+        </span>
+        <span className="ft-btn-a" data-pt="pay-add" style={amount ? undefined : { opacity: 0.4 }}>
+          <Busy on={flags("saving")}>Dodaj wpłatę</Busy>
+        </span>
+      </p>
+    </Modal>
   );
 }
 
 // The Finansowanie section of the flip: every source of its money, grouped by kind
 function FinancingWindow() {
+  const story = useInStory();
+  const flags = useFlags();
+  const sources = SOURCES.map((s) =>
+    s.who === "adam" && flags("paid")
+      ? { ...s, paid: s.amount, status: ["Wpłacone", "success"] as Source["status"] }
+      : s,
+  );
   return (
     <App tab="financing" flip="Żoliborz 2/5">
       <div className="ft-bar">
@@ -185,7 +363,7 @@ function FinancingWindow() {
         <span>Termin zwrotu</span>
         <span>Status</span>
       </Tr>
-      {SOURCES.map((s) => (
+      {sources.map((s) => (
         <div key={s.name}>
           <Tr cols="1fr" k="g">
             <span className="ft-c">
@@ -196,9 +374,20 @@ function FinancingWindow() {
               <span className="ft-faint">1</span>
             </span>
           </Tr>
-          <SourceRow s={s} />
+          <SourceRow
+            s={s}
+            pt={s.who === "adam" ? "src-adam" : s.kind === "Środki własne" ? "src-own" : undefined}
+            tint={s.who === "adam" && flags("tint")}
+          />
         </div>
       ))}
+      {story ? (
+        <>
+          <SourceView s={sources[1]} k="adam" />
+          <SourceView s={sources[0]} k="own" />
+          <NewInstalment />
+        </>
+      ) : null}
     </App>
   );
 }
@@ -580,6 +769,7 @@ export function FinancingPage() {
         height={560}
         title="Kapitał, inwestorzy i podział zysku flipa."
         sub="Zapisujesz własne środki, inwestorów i pożyczki. Estats liczy odsetki oraz udziały w zysku. Każdy inwestor widzi tylko swoje pieniądze."
+        story={STORY}
       >
         <FinancingWindow />
       </Hero>

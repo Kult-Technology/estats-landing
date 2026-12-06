@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 
 import { FAQ } from "./faq";
 import { Faq, Hero, Page, Row, Rows } from "./kit";
+import { Grow, Scroll, Spin, Swap, Typed } from "./live";
+import { useFlags, useInStory, useTyped, type Step } from "./story";
 import { StageTemplatePicture } from "./pictures";
 import { App, Box, Chip, Face, Faces, Ic, Pill, Prog, Tr, Views, type Who } from "./ui";
 
@@ -114,44 +116,198 @@ function Bar({ s }: { s: Stage }) {
     <span className="ft-c">
       <Prog v={pct(s)} t={pct(s) === 100 ? "success" : undefined} />
       <span className="ft-num ft-mut" style={{ flex: "none", width: 40, textAlign: "right" }}>
-        {pct(s)}%
+        <Swap v={pct(s)} pop>
+          {pct(s)}%
+        </Swap>
       </span>
     </span>
   );
 }
 
-function StageRow({ s }: { s: Stage }) {
+function StageRow({ s, tint, open }: { s: Stage; tint?: boolean; open?: boolean }) {
   return (
-    <Tr cols={COLS}>
-      <span className="ft-c">
-        <Ic n="caret" s={12} className="ft-faint" />
-        <Mark s={s} />
-        <b>{s.name}</b>
-        <Pill ic="check-square">
-          {s.done}/{s.all}
-        </Pill>
-      </span>
-      <Dates s={s} />
-      <Bar s={s} />
-      <Faces list={s.crew} />
-      <span className="ft-mut">{s.posts}</span>
-    </Tr>
+    <div className={tint ? "ft-ltint" : undefined}>
+      <Tr cols={COLS}>
+        <span className="ft-c">
+          <span
+            data-pt={`caret-${s.n}`}
+            style={{
+              display: "inline-flex",
+              transform: open ? "rotate(90deg)" : undefined,
+              transition: "transform .2s",
+            }}
+          >
+            <Ic n="caret" s={12} className="ft-faint" />
+          </span>
+          <Mark s={s} />
+          <b>{s.name}</b>
+          <Pill ic="check-square">
+            <span>
+              <Swap v={s.done} />/<Swap v={s.all} />
+            </span>
+          </Pill>
+        </span>
+        <Dates s={s} />
+        <Bar s={s} />
+        <Faces list={s.crew} />
+        <span className="ft-mut">{s.posts}</span>
+      </Tr>
+    </div>
   );
 }
 
-function Sub({ on, children }: { on?: boolean; children: ReactNode }) {
+function Sub({
+  on,
+  fresh,
+  pt,
+  children,
+}: {
+  on?: boolean;
+  fresh?: boolean;
+  pt?: string;
+  children: ReactNode;
+}) {
   return (
     <Tr cols="1fr" k="s">
       <span className="ft-c">
-        <Box on={on} />
+        <Box on={on} fresh={fresh} pt={pt} />
         <span className={on ? "ft-strike" : undefined}>{children}</span>
       </span>
     </Tr>
   );
 }
 
+// The row at the foot of a stage's podetapy (features/stages Points): „Dodaj podetap", and once it has the
+// focus a line for a note and the Enter key, which turns into a spinner while the podetap saves
+function AddSub({ focus, saving }: { focus: boolean; saving: boolean }) {
+  const text = useTyped("sub");
+  return (
+    <Tr cols="1fr" k="s">
+      <span style={{ display: "grid", gap: 2, padding: focus ? "6px 0" : 0 }}>
+        <span className="ft-c" data-pt="add-sub">
+          <Ic n="plus" s={14} className="ft-faint" />
+          {/* one piece, so the caret does not push the placeholder by the row's gap */}
+          <span>
+            <Typed text={text} />
+            {text ? null : <span className="ft-faint">Dodaj podetap</span>}
+          </span>
+          {focus ? (
+            <span className="ft-lkey" data-pt="enter" style={{ marginLeft: "auto" }}>
+              {saving ? <Spin s={10} /> : "Enter"}
+            </span>
+          ) : null}
+        </span>
+        {focus ? (
+          <span className="ft-faint" style={{ paddingLeft: 22, fontSize: 12 }}>
+            Opis - nieobowiązkowy
+          </span>
+        ) : null}
+      </span>
+    </Tr>
+  );
+}
+
+// The hero's story, the app's own steps (features/stages, checked 2026-12-06). The list goes down to the
+// bathroom's podetapy. Anna ticks its floor tiles and its fittings, and the stage's share and bar follow at
+// once. She types a new podetap into „Dodaj podetap" and presses Enter: it saves, comes in under the others
+// and the stage takes a short tint, and she ticks it. The list goes down to Podłogi, she opens it and ticks
+// the oak panels, and folds it as the list goes back to the top, where the story starts again. (The header's
+// count is the server's and changes only on the next read, so it stands still here. The pointer keeps to the
+// window's left 470px, which every screen that shows the window beside the words shows, and above the
+// window's fading foot.)
+const STORY: Step[] = [
+  { ms: 900, scroll: 68 },
+  { ms: 1300, at: "box-floor", set: ["floor"] },
+  { ms: 1200, at: "box-fix", set: ["fix"] },
+  // the field is clicked past where the podetap's name will end
+  { ms: 1200, at: "add-sub", x: 150, set: ["focus"] },
+  { ms: 1300, type: ["sub", "Silikon i fugi"] },
+  { ms: 700, set: ["saving"] },
+  { ms: 1100, unset: ["saving"], clear: ["sub"], set: ["silikon", "tint"] },
+  { ms: 1200, at: "box-silikon", set: ["silikon-done"], unset: ["focus", "tint"] },
+  // the list goes down in two moves, Podłogi opening between them, so it never ends above the window's foot
+  { ms: 800, scroll: 120 },
+  { ms: 1200, at: "caret-4", set: ["podl"] },
+  { ms: 800, scroll: 230 },
+  { ms: 1300, at: "box-panele", set: ["panele"] },
+  {
+    ms: 1500,
+    at: "caret-4",
+    scroll: 0,
+    unset: ["podl", "floor", "fix", "silikon", "silikon-done", "panele"],
+  },
+];
+
+// Podłogi's podetapy, open in the story
+const FLOORS: [string, boolean][] = [
+  ["Demontaż starych paneli", true],
+  ["Wylewka samopoziomująca", true],
+  ["Panele dębowe", false],
+  ["Listwy przypodłogowe", false],
+];
+
 // The Etapy section of the flip in its Lista view, the stage in progress open on its podetapy
 function StagesWindow() {
+  const story = useInStory();
+  const flags = useFlags();
+  const bath = Number(flags("floor")) + Number(flags("fix")) + Number(flags("silikon-done"));
+  const stages = STAGES.map((s) =>
+    s.n === 3
+      ? { ...s, done: s.done + bath, all: s.all + Number(flags("silikon")) }
+      : s.n === 4
+        ? { ...s, done: s.done + Number(flags("panele")) }
+        : s,
+  );
+  const rows = (
+    <>
+      {stages.slice(0, 2).map((s) => (
+        <StageRow key={s.n} s={s} />
+      ))}
+      <StageRow s={stages[2]} tint={flags("tint")} />
+      <Sub on>Hydroizolacja</Sub>
+      <Sub on>Płytki na ścianach</Sub>
+      <Sub on={flags("floor")} fresh pt="box-floor">
+        Płytki na podłodze
+      </Sub>
+      <Sub on={flags("fix")} fresh pt="box-fix">
+        Biały montaż
+      </Sub>
+      {story ? (
+        <>
+          <Grow on={flags("silikon")}>
+            <Sub on={flags("silikon-done")} fresh pt="box-silikon">
+              Silikon i fugi
+            </Sub>
+          </Grow>
+          <AddSub focus={flags("focus")} saving={flags("saving")} />
+        </>
+      ) : null}
+      <StageRow s={stages[3]} open={flags("podl")} />
+      {story ? (
+        <Grow on={flags("podl")}>
+          {FLOORS.map(([name, on], i) => (
+            <Sub
+              key={name}
+              on={on || (i === 2 && flags("panele"))}
+              fresh={i === 2}
+              pt={i === 2 ? "box-panele" : undefined}
+            >
+              {name}
+            </Sub>
+          ))}
+        </Grow>
+      ) : null}
+      {stages.slice(4).map((s) => (
+        <StageRow key={s.n} s={s} />
+      ))}
+      <Tr cols="1fr" last>
+        <span className="ft-c ft-faint">
+          <Ic n="plus" s={14} />
+          Dodaj etap
+        </span>
+      </Tr>
+    </>
+  );
   return (
     <App tab="stages">
       <div className="ft-bar">
@@ -177,22 +333,7 @@ function StagesWindow() {
         <span>Zespół</span>
         <span>Aktualności</span>
       </Tr>
-      {STAGES.slice(0, 3).map((s) => (
-        <StageRow key={s.n} s={s} />
-      ))}
-      <Sub on>Hydroizolacja</Sub>
-      <Sub on>Płytki na ścianach</Sub>
-      <Sub>Płytki na podłodze</Sub>
-      <Sub>Biały montaż</Sub>
-      {STAGES.slice(3).map((s) => (
-        <StageRow key={s.n} s={s} />
-      ))}
-      <Tr cols="1fr" last>
-        <span className="ft-c ft-faint">
-          <Ic n="plus" s={14} />
-          Dodaj etap
-        </span>
-      </Tr>
+      {story ? <Scroll>{rows}</Scroll> : rows}
     </App>
   );
 }
@@ -302,6 +443,7 @@ export function StagesPage() {
     <Page>
       <Hero
         height={578}
+        story={STORY}
         title="Remont flipa etap po etapie."
         sub="Dzielisz remont na etapy z terminami i zespołem. Postęp liczy się sam z odhaczonych podetapów. Opóźnienie widzisz od razu przy etapie."
       >

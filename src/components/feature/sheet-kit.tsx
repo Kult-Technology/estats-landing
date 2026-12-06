@@ -4,6 +4,8 @@ import type { CSSProperties, ReactNode } from "react";
 import type { Question } from "./faq";
 import { PLATFORM, tie } from "./data";
 import { FaqList, Start, Strip } from "./kit";
+import { Live } from "./live";
+import type { Step } from "./story";
 import { Fit, Ic, type IcName } from "./ui";
 
 // The parts of ClickUp's Sheets page (clickup.com/features/sheets, measured 2026-11-29). It is a template
@@ -49,6 +51,7 @@ export function HeroCentre({
   title,
   sub,
   height = 425,
+  story,
   children,
 }: {
   label: string;
@@ -56,6 +59,8 @@ export function HeroCentre({
   title: ReactNode;
   sub: ReactNode;
   height?: number;
+  // The beats the window plays, as ClickUp's Sheets hero does (live.tsx)
+  story?: Step[];
   children: ReactNode;
 }) {
   return (
@@ -72,7 +77,7 @@ export function HeroCentre({
         </div>
         <div className="ft-xhero-m">
           <Fit w={1024} h={height}>
-            {children}
+            {story ? <Live script={story}>{children}</Live> : children}
           </Fit>
         </div>
       </div>

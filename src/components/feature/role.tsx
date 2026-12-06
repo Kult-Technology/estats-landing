@@ -3,6 +3,8 @@ import type { CSSProperties, ReactNode } from "react";
 import { FAQ } from "./faq";
 import { Banner, Bento, Faq, Head, Hero, Page, Sec, SideNav, Tabs } from "./kit";
 import { zl } from "./data";
+import { Opt, Pop, Swap, Tip, View } from "./live";
+import { useFlags, useInStory, type Step } from "./story";
 import {
   App,
   Box,
@@ -143,15 +145,32 @@ const SPACE_GROUPS: Group[] = [
   },
 ];
 
-function CellView({ c }: { c: Cell }) {
+// What a hero's story does to a cell: the switch saving or held off, a tooltip on it, a level's menu
+type Live = { busy?: boolean; held?: boolean; tip?: ReactNode; menu?: ReactNode };
+
+function CellView({ c, pt, live }: { c: Cell; pt?: string; live?: Live }) {
   if (!c) return <span className="ft-faint">-</span>;
   return (
-    <span className="ft-c" style={{ gap: 8 }}>
-      <Sw on={c.on} />
+    <span
+      className="ft-c"
+      style={{
+        gap: 8,
+        ...(live?.tip || live?.menu ? { overflow: "visible", position: "relative" } : {}),
+      }}
+    >
+      <span style={{ position: "relative", display: "inline-flex" }}>
+        <Sw on={c.on} pt={pt} busy={live?.busy} held={live?.held} />
+        {live?.tip ? (
+          <Tip open end>
+            {live.tip}
+          </Tip>
+        ) : null}
+      </span>
       {c.level ? (
-        <span className="ft-lvl">
-          {c.level}
+        <span className="ft-lvl" data-pt={`lvl-${pt}`} style={{ position: "relative" }}>
+          <Swap v={c.level} />
           <Ic n="chevron-down" s={12} />
+          {live?.menu}
         </span>
       ) : null}
       {c.manage !== undefined ? (
@@ -171,10 +190,13 @@ function Matrix({
   groups,
   w = 118,
   first = "minmax(0,1fr)",
+  live,
 }: {
   roles: string[];
   groups: Group[];
   w?: number;
+  // what a hero's story does to a permission's cell for a role
+  live?: (perm: string, role: string) => Live | undefined;
   // The width of the permissions column: fixed where the roles run off the window's edge
   first?: string;
 }) {
@@ -200,7 +222,12 @@ function Matrix({
                 {p.name}
               </span>
               {p.cells.map((c, i) => (
-                <CellView key={roles[i]} c={c} />
+                <CellView
+                  key={roles[i]}
+                  c={c}
+                  pt={`${p.name}-${roles[i]}`}
+                  live={live?.(p.name, roles[i])}
+                />
               ))}
             </Tr>
           ))}
@@ -249,7 +276,12 @@ function Settings({
               Role i uprawnienia
             </p>
             {PAGES.map(([name, icon]) => (
-              <p key={name} className="ft-mi" data-on={name === page ? "1" : undefined}>
+              <p
+                key={name}
+                className="ft-mi"
+                data-on={name === page ? "1" : undefined}
+                data-pt={`page-${name}`}
+              >
                 <Ic n={icon} s={15} />
                 {name}
               </p>
@@ -276,11 +308,99 @@ function MatrixBar({ title }: { title: string }) {
   );
 }
 
+// The hero's story, the app's own rules (features/access RoleMatrix, checked 2026-12-06): a switch saves
+// with a spinner in its track before it turns, there is no save button, and Zysk is held off - half
+// strength, with its reason on hover - until the role may see Ceny. Anna points at the Koordynator's Zysk
+// and reads why it is held, lets the role see prices and then the profit. She opens the Agencja page and
+// gives the Sprzedawca the calendar's assigned events only, and comes back to Flipy, where the story
+// starts again. (The Koordynator's column stands at the window's right; the pointer works on its switches,
+// which a 1280px screen shows.)
+const STORY: Step[] = [
+  { ms: 1600, at: "Zysk-Koordynator", hover: true, set: ["tip"] },
+  { ms: 1100, at: "Ceny-Koordynator", leave: ["tip"], set: ["busy-ceny"] },
+  { ms: 700, unset: ["busy-ceny"], set: ["ceny"] },
+  { ms: 1100, at: "Zysk-Koordynator", set: ["busy-zysk"] },
+  { ms: 800, unset: ["busy-zysk"], set: ["zysk"] },
+  { ms: 1400, at: "page-Agencja", set: ["agency"], unset: ["ceny", "zysk"] },
+  { ms: 1200, at: "lvl-Kalendarz-Sprzedawca", set: ["lvl"] },
+  { ms: 1100, at: "lvl-assigned", unset: ["lvl"], set: ["assigned"] },
+  { ms: 1400, at: "page-Flipy", unset: ["agency", "assigned"] },
+];
+
 function FlipsMatrix({ top = true, rail = true }: { top?: boolean; rail?: boolean }) {
+  const story = useInStory();
+  const flags = useFlags();
+  const agency = flags("agency");
+  const groups = FLIP_GROUPS.map((g) => ({
+    ...g,
+    perms: g.perms.map((p) =>
+      (p.name === "Ceny" && flags("ceny")) || (p.name === "Zysk" && flags("zysk"))
+        ? { ...p, cells: p.cells.map((c, i) => (i === 1 && c ? { ...c, on: true } : c)) }
+        : p,
+    ),
+  }));
+  const flipsLive = (perm: string, role: string): Live | undefined => {
+    if (!story || role !== "Koordynator") return undefined;
+    if (perm === "Ceny") return { busy: flags("busy-ceny") };
+    if (perm === "Zysk")
+      return {
+        busy: flags("busy-zysk"),
+        held: !flags("ceny"),
+        tip: flags("tip") ? "Zysk liczy się z cen - najpierw pozwól roli widzieć Ceny." : undefined,
+      };
+    return undefined;
+  };
+  const agencyGroups = AGENCY_GROUPS.map((g) => ({
+    ...g,
+    perms: g.perms.map((p) =>
+      p.name === "Kalendarz" && flags("assigned")
+        ? {
+            ...p,
+            cells: p.cells.map((c, i) =>
+              i === 0 && c ? { ...c, level: "Przypisane wydarzenia" } : c,
+            ),
+          }
+        : p,
+    ),
+  }));
+  const agencyLive = (perm: string, role: string): Live | undefined =>
+    perm === "Kalendarz" && role === "Sprzedawca"
+      ? {
+          menu: (
+            <Pop open={flags("lvl")} w={210} right={0}>
+              <Opt on={!flags("assigned")}>Wszystkie wydarzenia</Opt>
+              <Opt pt="lvl-assigned">Przypisane wydarzenia</Opt>
+            </Pop>
+          ),
+        }
+      : undefined;
   return (
-    <Settings page="Flipy" top={top} rail={rail}>
-      <MatrixBar title="Flipy" />
-      <Matrix roles={ROLES} groups={FLIP_GROUPS} first="146px" />
+    <Settings page={agency ? "Agencja" : "Flipy"} top={top} rail={rail}>
+      {story ? (
+        <View k={agency ? "agency" : "flips"}>
+          {agency ? (
+            <>
+              <MatrixBar title="Agencja" />
+              <Matrix
+                roles={["Sprzedawca", "Koordynator"]}
+                groups={agencyGroups}
+                w={190}
+                live={agencyLive}
+              />
+            </>
+          ) : (
+            <>
+              <MatrixBar title="Flipy" />
+              <Matrix roles={ROLES} groups={groups} first="146px" live={flipsLive} />
+            </>
+          )}
+        </View>
+      ) : (
+        <>
+          <MatrixBar title="Flipy" />
+          <Matrix roles={ROLES} groups={groups} first="146px" />
+        </>
+      )}
     </Settings>
   );
 }
@@ -712,6 +832,7 @@ export function RolesPage() {
         height={560}
         title="Ty decydujesz, kto co widzi."
         sub="Każda osoba w przestrzeni ma jedną rolę. Od roli zależy, co widzi i czym zarządza. Ceny i zysk pokazujesz tylko tym, którzy ich potrzebują."
+        story={STORY}
       >
         <FlipsMatrix />
       </Hero>

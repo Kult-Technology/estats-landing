@@ -1,5 +1,7 @@
 import { PEOPLE } from "./data";
 import { FAQ } from "./faq";
+import { Grow, Opt, Pop, Spin, Swap, View } from "./live";
+import { useFlags, useInStory, type Step } from "./story";
 import {
   Banner,
   Closing,
@@ -126,26 +128,149 @@ const DOCS: Doc[] = [
 
 const COLS = "minmax(0,1fr) 120px 110px 70px 124px";
 
-function DocRow({ d, on }: { d: Doc; on?: boolean }) {
+// The hero's story, the app's own steps (features/docs and features/files, checked 2026-12-06). Anna adds
+// the bathroom's acceptance report with „Dodaj plik": the upload runs in its toast at the foot of the
+// window, „Przesyłanie" and a share of the bytes, and the file comes into the list with a short tint. She
+// gives Karolina full editing in the folder she shares and closes the card. She looks at Żoliborz 2/5's
+// documents in Miejsca and comes back to Mokotów 12/3, then opens the sharing of „Umowy" again from the
+// folder's kebab (the row's menu, files/FileBrowser/menus.ts), where the story starts over.
+const STORY: Step[] = [
+  { ms: 1200, at: "add-file", set: ["up", "up-1"] },
+  { ms: 700, unset: ["up-1"], set: ["up-2"] },
+  { ms: 700, unset: ["up-2"], set: ["up-3"] },
+  { ms: 1300, unset: ["up", "up-3"], set: ["added", "tint"] },
+  { ms: 1300, at: "lvl-karolina", set: ["lvl"], unset: ["tint"] },
+  { ms: 1200, at: "lvl-full", unset: ["lvl"], set: ["full"] },
+  { ms: 1200, at: "share-x", set: ["shut"] },
+  { ms: 1500, at: "place-Żoliborz 2/5", set: ["zol"], unset: ["added", "full"] },
+  { ms: 1400, at: "place-Mokotów 12/3", unset: ["zol"] },
+  { ms: 1200, at: "kebab-Umowy", set: ["row-menu"] },
+  { ms: 1200, at: "row-share", unset: ["row-menu", "shut"] },
+];
+
+const ADDED: Doc = {
+  k: "pdf",
+  name: "Protokół odbioru łazienki.pdf",
+  by: "piotr",
+  date: "22 paź",
+  ch: "piotr",
+  size: "860 KB",
+};
+
+// Żoliborz 2/5's documents, for the look Anna takes in the story
+const ZOLIBORZ: Doc[] = [
+  { k: "folder", name: "Umowy", by: "ja", date: "3 paź", ch: "anna", inside: "2 pliki" },
+  {
+    k: "folder",
+    name: "Zdjęcia przed remontem",
+    by: "jan",
+    date: "1 paź",
+    ch: "jan",
+    inside: "18 plików",
+  },
+  {
+    k: "pdf",
+    name: "Akt notarialny zakupu.pdf",
+    by: "ja",
+    date: "1 paź",
+    ch: "anna",
+    size: "2,1 MB",
+  },
+  { k: "excel", name: "Kosztorys.xlsx", by: "piotr", date: "6 paź", ch: "piotr", size: "64 KB" },
+  { k: "pdf", name: "Umowa pożyczki.pdf", by: "ja", date: "2 paź", ch: "anna", size: "980 KB" },
+];
+
+// The upload's toast (features/files TransferToast): a spinner, the file, the share sent and „Anuluj"
+function Upload() {
+  const flags = useFlags();
+  if (!flags("up")) return null;
+  const pct = flags("up-1") ? "24%" : flags("up-2") ? "68%" : "100%";
+  return (
+    <div className="ft-ltoast">
+      <Spin s={14} />
+      <span>Przesyłanie „{ADDED.name}”</span>
+      <span className="ft-num ft-mut" style={{ width: 34, textAlign: "right" }}>
+        <Swap v={pct} />
+      </span>
+      <span className="ft-btn-a" data-k="s" style={{ height: 26 }}>
+        Anuluj
+      </span>
+    </div>
+  );
+}
+
+// The kebab's menu on a folder (features/files FileBrowser/menus.ts folderItems, without „Otwórz")
+function RowMenu() {
+  const items: [IcName, string][] = [
+    ["pencil", "Zmień nazwę"],
+    ["folder-move", "Przenieś"],
+    ["share", "Udostępnij"],
+    ["download", "Pobierz"],
+  ];
+  return (
+    <Pop open w={190} right={0} top="calc(100% + 6px)">
+      {items.map(([icon, label]) => (
+        <Opt key={label} pt={label === "Udostępnij" ? "row-share" : undefined}>
+          <Ic n={icon} s={15} className="ft-mut" />
+          {label}
+        </Opt>
+      ))}
+      <span className="ft-lsep" />
+      <Opt>
+        <span className="ft-c" style={{ gap: 8, color: "#dc2626" }}>
+          <Ic n="trash" s={15} />
+          Usuń
+        </span>
+      </Opt>
+    </Pop>
+  );
+}
+
+// `kebab`: the row's menu button, shown while the pointer is on the row, and its menu while `menu` is on
+function DocRow({
+  d,
+  on,
+  tint,
+  kebab,
+  menu,
+}: {
+  d: Doc;
+  on?: boolean;
+  tint?: boolean;
+  kebab?: boolean;
+  menu?: boolean;
+}) {
   const who = d.by === "ja" ? "anna" : d.by;
   return (
-    <Tr cols={COLS} on={on}>
-      <span className="ft-c">
-        <FileMark k={d.k} />
-        {d.name}
-        {d.mark ? <Ic n={d.mark} s={13} className="ft-faint" /> : null}
-      </span>
-      <span className="ft-c ft-mut">
-        <Face who={who} />
-        {d.by === "ja" ? "ja" : PEOPLE[who]}
-      </span>
-      <span className="ft-c ft-mut ft-num">
-        {d.date}
-        <Face who={d.ch} s={16} />
-      </span>
-      <span className="ft-mut ft-num">{d.size ?? ""}</span>
-      <span className="ft-mut">{d.inside ?? ""}</span>
-    </Tr>
+    <div className={tint ? "ft-ltint" : undefined}>
+      <Tr cols={COLS} on={on}>
+        <span className="ft-c" data-pt={`doc-${d.name}`}>
+          <FileMark k={d.k} />
+          {d.name}
+          {d.mark ? <Ic n={d.mark} s={13} className="ft-faint" /> : null}
+        </span>
+        <span className="ft-c ft-mut">
+          <Face who={who} />
+          {d.by === "ja" ? "ja" : PEOPLE[who]}
+        </span>
+        <span className="ft-c ft-mut ft-num">
+          {d.date}
+          <Face who={d.ch} s={16} />
+        </span>
+        <span className="ft-mut ft-num">{d.size ?? ""}</span>
+        {kebab ? (
+          <span className="ft-c" style={{ overflow: "visible", position: "relative" }}>
+            <span className="ft-mut">{d.inside ?? ""}</span>
+            <span className="ft-lkebab" data-pt={`kebab-${d.name}`}>
+              <Ic n="ellipsis" s={15} />
+            </span>
+            {menu ? <RowMenu /> : null}
+          </span>
+        ) : (
+          <span className="ft-mut">{d.inside ?? ""}</span>
+        )}
+      </Tr>
+    </div>
   );
 }
 
@@ -160,7 +285,13 @@ function Places({ on = "Mokotów 12/3" }: { on?: string }) {
         Kult Tech
       </p>
       {flips.map((flip) => (
-        <p key={flip} className="ft-mi" data-d="1" data-on={flip === on ? "1" : undefined}>
+        <p
+          key={flip}
+          className="ft-mi"
+          data-d="1"
+          data-on={flip === on ? "1" : undefined}
+          data-pt={`place-${flip}`}
+        >
           <Ic n="rail-flips" s={15} className="ft-mut" />
           {flip}
         </p>
@@ -175,6 +306,10 @@ function Places({ on = "Mokotów 12/3" }: { on?: string }) {
 
 // Dysk open on one flip's documents, in its Lista view
 function DiskWindow({ rows = DOCS.length, side = true }: { rows?: number; side?: boolean }) {
+  const story = useInStory();
+  const flags = useFlags();
+  const place = flags("zol") ? "Żoliborz 2/5" : "Mokotów 12/3";
+  const docs = flags("zol") ? ZOLIBORZ : DOCS.slice(0, rows);
   return (
     <App>
       <div className="ft-body">
@@ -204,7 +339,7 @@ function DiskWindow({ rows = DOCS.length, side = true }: { rows?: number; side?:
               <Ic n="eye-off" s={15} className="ft-mut" />
               Ukryte
             </p>
-            <Places />
+            <Places on={place} />
           </div>
         ) : null}
         <div className="ft-main">
@@ -222,7 +357,7 @@ function DiskWindow({ rows = DOCS.length, side = true }: { rows?: number; side?:
                 Szukaj w dokumentach…
               </span>
               <Chip ic="folder-plus">Nowy folder</Chip>
-              <Chip ic="plus" k="p">
+              <Chip ic="plus" k="p" pt="add-file">
                 Dodaj plik
               </Chip>
             </span>
@@ -232,7 +367,9 @@ function DiskWindow({ rows = DOCS.length, side = true }: { rows?: number; side?:
             <Ic n="chevron-right" s={12} className="ft-faint" />
             <span>Kult Tech</span>
             <Ic n="chevron-right" s={12} className="ft-faint" />
-            <b>Mokotów 12/3</b>
+            <b>
+              <Swap v={place} />
+            </b>
           </p>
           <Tr cols={COLS} k="h">
             <span>Nazwa</span>
@@ -241,21 +378,46 @@ function DiskWindow({ rows = DOCS.length, side = true }: { rows?: number; side?:
             <span>Rozmiar</span>
             <span>Zawartość</span>
           </Tr>
-          {DOCS.slice(0, rows).map((d) => (
-            <DocRow key={d.name} d={d} />
-          ))}
+          <View k={place}>
+            {docs.map((d, i) => (
+              <div key={d.name}>
+                <DocRow
+                  d={d}
+                  kebab={story && d.name === "Umowy" && !flags("zol")}
+                  menu={flags("row-menu")}
+                />
+                {i === 2 && !flags("zol") ? (
+                  <Grow on={flags("added")}>
+                    <DocRow d={ADDED} tint={flags("tint")} />
+                  </Grow>
+                ) : null}
+              </div>
+            ))}
+          </View>
         </div>
       </div>
+      {story ? <Upload /> : null}
     </App>
   );
 }
 
 // "Udostępnij folder": who has access, at what level, and the public link
 function ShareCard({ width = 340 }: { width?: number }) {
+  const story = useInStory();
+  const flags = useFlags();
+  const full = flags("full");
   return (
     <div className="ft-card ft-menu" style={{ width }}>
-      <p className="ft-sh" style={{ padding: "8px 8px 2px", fontSize: 14 }}>
+      <p
+        className="ft-sh ft-c"
+        style={{ padding: "8px 8px 2px", fontSize: 14, justifyContent: "space-between" }}
+      >
         Udostępnij folder
+        {story ? (
+          <span data-pt="share-x" style={{ display: "inline-flex" }}>
+            <Ic n="x" s={15} className="ft-mut" />
+          </span>
+        ) : null}
       </p>
       <p className="ft-mi ft-mut">
         Udostępniasz
@@ -271,7 +433,24 @@ function ShareCard({ width = 340 }: { width?: number }) {
       <p className="ft-mi">
         <Face who="karolina" />
         Karolina M.
-        <Pill>Edycja</Pill>
+        {/* the pill and its menu stand together at the row's end, so the pill stays put as the menu opens */}
+        <span style={{ position: "relative", display: "inline-flex", marginLeft: "auto" }}>
+          <Pill pt="lvl-karolina">
+            <Swap v={full ? "Pełna edycja" : "Edycja"} />
+          </Pill>
+          <Pop open={flags("lvl")} w={172} right={0} up>
+            <Opt pt="lvl-full">Pełna edycja</Opt>
+            <Opt on>
+              Edycja
+              <Ic n="check" s={14} className="ft-lchk" />
+            </Opt>
+            <Opt>Tylko podgląd</Opt>
+            <span className="ft-lsep" />
+            <Opt>
+              <span style={{ color: "#dc2626" }}>Usuń dostęp</span>
+            </Opt>
+          </Pop>
+        </span>
       </p>
       <p className="ft-mi">
         <Face who="marta" />
@@ -298,10 +477,21 @@ function HeroPicture() {
       <div className="ft-abs" style={{ left: 50, top: 44, width: 980 }}>
         <DiskWindow />
       </div>
-      <div className="ft-abs" style={{ left: 706, top: 316 }}>
-        <ShareCard width={330} />
-      </div>
+      <Card />
     </>
+  );
+}
+
+// The share card over the hero's window, which the story closes and opens again
+function Card() {
+  const flags = useFlags();
+  if (flags("shut")) return null;
+  return (
+    <div className="ft-abs" style={{ left: 706, top: 316 }}>
+      <View k="card">
+        <ShareCard width={330} />
+      </View>
+    </div>
   );
 }
 
@@ -536,6 +726,7 @@ export function DiskPage() {
         label="Dysk w Estats"
         title="Dokumenty każdego flipa w jednym Dysku."
         sub="Umowy, protokoły i rysunki trzymasz przy flipie, inwestycji i firmie. Plik otwierasz w przeglądarce i udostępniasz jednym kliknięciem."
+        story={STORY}
       >
         <HeroPicture />
       </HeroStack>

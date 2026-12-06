@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import {
   Banner,
   Closing,
@@ -14,11 +16,15 @@ import {
   Security,
 } from "./kit";
 import { FAQ } from "./faq";
+import { Busy, Grow, Modal, Opt, Pop, Swap, Typed, View } from "./live";
+import { PEOPLE } from "./data";
+import { useFlags, useInStory, useTyped, type Step } from "./story";
 import {
   App,
   Box,
   Chip,
   Face,
+  Faces,
   Fit,
   Ic,
   Person,
@@ -124,39 +130,222 @@ function Pri({ p }: { p?: Task["pri"] }) {
   );
 }
 
-function TaskRow({ task }: { task: Task }) {
+function TaskRow({
+  task,
+  pt,
+  who,
+  tint,
+}: {
+  task: Task;
+  pt?: string;
+  // the people the story has given the task, where they differ from its own
+  who?: ReactNode;
+  tint?: boolean;
+}) {
   return (
-    <Tr cols={COLS}>
-      <span className="ft-c">
-        <Box sq />
-        <span>{task.t}</span>
-        {task.sub ? (
-          <span className="ft-c ft-faint" style={{ gap: 3 }}>
-            <Ic n="subtask" s={13} />
-            {task.sub}
-          </span>
-        ) : null}
-        {task.msg ? (
-          <span className="ft-c ft-faint" style={{ gap: 3 }}>
-            <Ic n="message-thread" s={13} />
-            {task.msg}
-          </span>
-        ) : null}
+    <div className={tint ? "ft-ltint" : undefined}>
+      <Tr cols={COLS}>
+        <span className="ft-c">
+          <Box sq />
+          <span>{task.t}</span>
+          {task.sub ? (
+            <span className="ft-c ft-faint" style={{ gap: 3 }}>
+              <Ic n="subtask" s={13} />
+              {task.sub}
+            </span>
+          ) : null}
+          {task.msg ? (
+            <span className="ft-c ft-faint" style={{ gap: 3 }}>
+              <Ic n="message-thread" s={13} />
+              {task.msg}
+            </span>
+          ) : null}
+        </span>
+        <span data-pt={pt} style={{ position: "relative", overflow: "visible" }}>
+          {who ?? <Person who={task.who} />}
+        </span>
+        <span className={task.late ? "ft-red ft-num" : "ft-mut ft-num"}>{task.due}</span>
+        <span>
+          <Pri p={task.pri} />
+        </span>
+        <span>
+          <Pill t={ST[task.st]}>{task.st}</Pill>
+        </span>
+      </Tr>
+    </div>
+  );
+}
+
+// The hero's story, the app's own steps (features/tasks, checked 2026-12-06). Anna opens the people picker
+// on the fittings, ticks Piotr and unticks herself, and closes it; the row takes the change with a short
+// tint. She adds a task under the bathroom with the group's „Dodaj zadanie": the create dialog opens on the
+// stage, she types the name, gives it to Karolina from „Osoby" and adds it, and it wipes into the list. She
+// looks at the same tasks on the board and comes back to the list, where the story starts again. (The
+// pointer keeps to the window's left 470px, which every screen that shows the window beside the words
+// shows, and above the window's fading foot.)
+const STORY: Step[] = [
+  { ms: 1300, at: "who-2", set: ["pick"] },
+  { ms: 1000, at: "pick-piotr", set: ["piotr"] },
+  { ms: 1000, at: "pick-anna", set: ["anna-off"] },
+  // Esc closes the picker
+  { ms: 900, unset: ["pick"], set: ["tint-2"] },
+  { ms: 1300, at: "add-0", set: ["new"], unset: ["tint-2"] },
+  { ms: 1500, type: ["name", "Zamówić fugę i silikon"] },
+  { ms: 1100, at: "new-who", set: ["new-pick"] },
+  { ms: 1000, at: "new-karolina", unset: ["new-pick"], set: ["new-who"] },
+  { ms: 900, at: "new-add", set: ["saving"] },
+  { ms: 1400, unset: ["new", "saving", "new-who"], clear: ["name"], set: ["added"] },
+  { ms: 1900, at: "view-Tablica", set: ["board"] },
+  {
+    ms: 1300,
+    at: "view-Lista",
+    unset: ["board", "added", "piotr", "anna-off"],
+  },
+];
+
+// The task the story adds, with no date or priority since none was picked
+const ADDED: Task = {
+  t: "Zamówić fugę i silikon",
+  who: "karolina",
+  due: "",
+  st: "Do zrobienia",
+};
+
+// The people picker the Osoba cell opens: „Osoby", the current user first, a box to tick for each
+function Picker({ on }: { on: Who[] }) {
+  const people: Who[] = ["anna", "karolina", "piotr", "jan"];
+  return (
+    <Pop open w={236} right={0} up>
+      <span className="ft-lmh">Osoby</span>
+      {people.map((who) => (
+        <Opt key={who} pt={`pick-${who}`}>
+          <Box sq on={on.includes(who)} fresh />
+          <Face who={who} />
+          {who === "anna" ? "Ja" : PEOPLE[who]}
+        </Opt>
+      ))}
+      <span className="ft-lmh" style={{ borderTop: "1px solid var(--bd2)", marginTop: 4 }}>
+        Zespoły
       </span>
-      <Person who={task.who} />
-      <span className={task.late ? "ft-red ft-num" : "ft-mut ft-num"}>{task.due}</span>
-      <span>
-        <Pri p={task.pri} />
-      </span>
-      <span>
-        <Pill t={ST[task.st]}>{task.st}</Pill>
-      </span>
-    </Tr>
+      <Opt>
+        <i
+          style={{
+            width: 18,
+            height: 18,
+            borderRadius: "50%",
+            background: "#0070f3",
+            flex: "none",
+          }}
+        />
+        Zespół remontowy
+      </Opt>
+    </Pop>
+  );
+}
+
+// The create dialog „+ Dodaj zadanie" opens, set to the flip and the group's stage. It is wide enough that
+// the person's chip, once picked, leaves the chips after it on their line.
+function NewTask({ flags }: { flags: (f: string) => boolean }) {
+  const name = useTyped("name");
+  return (
+    <Modal open={flags("new")} w={480} left={40} top={70}>
+      <p className="ft-crumb" style={{ padding: 0, marginBottom: 12 }}>
+        <span>Mokotów 12/3</span>
+        <Ic n="chevron-right" s={12} className="ft-faint" />
+        <b>Łazienka</b>
+      </p>
+      <p style={{ fontSize: 17, lineHeight: "24px", fontWeight: 600 }}>
+        <Typed text={name} />
+        {name ? null : <span className="ft-faint">Co trzeba zrobić</span>}
+      </p>
+      <p className="ft-faint" style={{ marginTop: 2 }}>
+        Opis, ustalenia, link
+      </p>
+      <div className="ft-c" style={{ flexWrap: "wrap", gap: 6, marginTop: 14 }}>
+        <Chip ic="status-dashed">Do zrobienia</Chip>
+        <Chip ic="flag">Łazienka</Chip>
+        <span style={{ position: "relative" }}>
+          <Chip ic="users" pt="new-who">
+            {flags("new-who") ? (
+              <Swap v="k">
+                <span className="ft-c" style={{ gap: 6, color: "#0a0a0a" }}>
+                  <Face who="karolina" s={16} />
+                  Karolina M.
+                </span>
+              </Swap>
+            ) : (
+              "Osoby"
+            )}
+          </Chip>
+          <Pop open={flags("new-pick")} w={210}>
+            <span className="ft-lmh">Osoby</span>
+            {(["anna", "karolina", "piotr", "jan"] as Who[]).map((who) => (
+              <Opt key={who} pt={`new-${who}`}>
+                <Box sq />
+                <Face who={who} />
+                {who === "anna" ? "Ja" : PEOPLE[who]}
+              </Opt>
+            ))}
+          </Pop>
+        </span>
+        <Chip ic="calendar">Termin</Chip>
+        <Chip ic="flag">Priorytet</Chip>
+      </div>
+      <p className="ft-c" style={{ justifyContent: "flex-end", marginTop: 18 }}>
+        <span className="ft-btn-a" data-pt="new-add" style={name ? undefined : { opacity: 0.4 }}>
+          <Busy on={flags("saving")}>Dodaj zadanie</Busy>
+        </span>
+      </p>
+    </Modal>
+  );
+}
+
+// The same tasks on the Tablica view, a lane for each status
+function Board({ added }: { added: boolean }) {
+  const lanes: Task["st"][] = ["Do zrobienia", "W toku", "Czeka", "Zrobione"];
+  const all = [
+    ...GROUPS.flatMap((g) => g.tasks.map((task) => ({ ...task, stage: g.stage }))),
+    ...(added ? [{ ...ADDED, stage: "Łazienka" }] : []),
+  ];
+  return (
+    <div className="ft-c" style={{ alignItems: "flex-start", gap: 10, padding: "4px 18px" }}>
+      {lanes.map((lane) => (
+        <div key={lane} className="ft-lane" style={{ flex: "0 0 188px" }}>
+          <p>
+            <Ic n={ST_ICON[lane]} s={14} className="ft-mut" />
+            {lane}
+          </p>
+          {all
+            .filter((task) => task.st === lane)
+            .map((task) => (
+              <div
+                key={task.t}
+                className="ft-tc"
+                data-pt={task === all[all.length - 1] && added ? "card-new" : undefined}
+              >
+                <span>{task.t}</span>
+                <span className="ft-c" style={{ justifyContent: "space-between" }}>
+                  <Pill ic="flag">{task.stage}</Pill>
+                  <Face who={task.who} />
+                </span>
+              </div>
+            ))}
+        </div>
+      ))}
+    </div>
   );
 }
 
 // The Zadania section of the flip in its Lista view, grouped by stage
 function TasksWindow() {
+  const story = useInStory();
+  const flags = useFlags();
+  const added = flags("added");
+  const board = flags("board");
+  const fittings: Who[] = [
+    ...(flags("anna-off") ? [] : (["anna"] as Who[])),
+    ...(flags("piotr") ? (["piotr"] as Who[]) : []),
+  ];
   return (
     <App tab="tasks">
       <div className="ft-bar">
@@ -167,8 +356,12 @@ function TasksWindow() {
             ["calendar", "Kalendarz"],
             ["view-table", "Tabela"],
           ]}
-          on="Lista"
-          count="6 zadań"
+          on={board ? "Tablica" : "Lista"}
+          count={
+            <span>
+              <Swap v={added ? 7 : 6} room={[6, 7]} /> zadań
+            </span>
+          }
         />
         <span className="ft-bar-r">
           <Chip ic="layers">Etapy</Chip>
@@ -178,27 +371,75 @@ function TasksWindow() {
           </Chip>
         </span>
       </div>
-      <Tr cols={COLS} k="h">
-        <span>Zadanie</span>
-        <span>Osoba</span>
-        <span>Termin</span>
-        <span>Priorytet</span>
-        <span>Status</span>
-      </Tr>
-      {GROUPS.map((group) => (
-        <div key={group.stage}>
-          <Tr cols="1fr" k="g">
-            <span className="ft-c">
-              <Ic n="caret" s={12} className="ft-faint" />
-              <Pill ic="flag">{group.stage}</Pill>
-              <span className="ft-faint">{group.tasks.length}</span>
-            </span>
+      {board ? (
+        <View k="board">
+          <Board added={added} />
+        </View>
+      ) : (
+        <View k="list">
+          <Tr cols={COLS} k="h">
+            <span>Zadanie</span>
+            <span>Osoba</span>
+            <span>Termin</span>
+            <span>Priorytet</span>
+            <span>Status</span>
           </Tr>
-          {group.tasks.map((task) => (
-            <TaskRow key={task.t} task={task} />
+          {GROUPS.map((group, g) => (
+            <div key={group.stage}>
+              <Tr cols="1fr" k="g">
+                <span className="ft-c">
+                  <Ic n="caret" s={12} className="ft-faint" />
+                  <Pill ic="flag">{group.stage}</Pill>
+                  <span className="ft-faint">
+                    <Swap v={group.tasks.length + (g === 0 && added ? 1 : 0)} />
+                  </span>
+                </span>
+              </Tr>
+              {group.tasks.map((task, i) =>
+                g === 0 && i === 2 && story ? (
+                  <TaskRow
+                    key={task.t}
+                    task={task}
+                    pt="who-2"
+                    tint={flags("tint-2")}
+                    who={
+                      <>
+                        {fittings.length === 1 ? (
+                          <Swap v={fittings[0]}>
+                            <Person who={fittings[0]} />
+                          </Swap>
+                        ) : (
+                          <span className="ft-c">
+                            <Faces list={fittings} />
+                            <span className="ft-mut">{fittings.length} osoby</span>
+                          </span>
+                        )}
+                        {flags("pick") ? <Picker on={fittings} /> : null}
+                      </>
+                    }
+                  />
+                ) : (
+                  <TaskRow key={task.t} task={task} />
+                ),
+              )}
+              {g === 0 ? (
+                <Grow on={added}>
+                  <TaskRow task={ADDED} tint />
+                </Grow>
+              ) : null}
+              {story ? (
+                <Tr cols="1fr">
+                  <span className="ft-c ft-faint" data-pt={`add-${g}`}>
+                    <Ic n="plus" s={14} />
+                    Dodaj zadanie
+                  </span>
+                </Tr>
+              ) : null}
+            </div>
           ))}
-        </div>
-      ))}
+        </View>
+      )}
+      <NewTask flags={flags} />
     </App>
   );
 }
@@ -556,6 +797,7 @@ export function TasksPage() {
         height={542}
         title="Żadne zadanie już nie zginie."
         sub="Zapisujesz zadanie przy flipie i wskazujesz osobę oraz termin. Każdy widzi swoje zadania w jednym miejscu. Po terminie osoba dostaje powiadomienie."
+        story={STORY}
       >
         <TasksWindow />
       </Hero>

@@ -1,7 +1,23 @@
 import { FAQ } from "./faq";
 import { Banner, Bento, Faq, Head, Hero, Page, Sec, SideNav, Tabs } from "./kit";
 import { zl } from "./data";
-import { App, Box, Chip, Fit, Ic, Ksef, Pill, Prog, Tr, Views, type IcName, type Tone } from "./ui";
+import { Busy, Grow, Modal, Opt, Pop, Spin, Swap, Typed, View } from "./live";
+import { useFlags, useInStory, useTyped, type Step } from "./story";
+import {
+  App,
+  Box,
+  Chip,
+  FileMark,
+  Fit,
+  Ic,
+  Ksef,
+  Pill,
+  Prog,
+  Tr,
+  Views,
+  type IcName,
+  type Tone,
+} from "./ui";
 
 // /funkcjonalnosci/koszty-i-budzet, built on clickup.com/features/views: the hero, a picture with tabs, five cards
 // with a picture at the foot, four articles with a pinned list of them, the dark card. ClickUp's page also
@@ -162,20 +178,82 @@ function Invoice({ k }: { k: Cost["inv"] }) {
   return <Pill t="warning">brak</Pill>;
 }
 
-function CostRow({ c }: { c: Cost }) {
+function CostRow({
+  c,
+  pt,
+  tint,
+  menu,
+  saving,
+  dash,
+}: {
+  c: Cost;
+  pt?: string;
+  tint?: boolean;
+  // the invoice menu open on the cell, and the cell saving the pick (a hero's story)
+  menu?: boolean;
+  saving?: boolean;
+  // a cost without its invoice has a dash for its payment, as the app has it (the story's new cost)
+  dash?: boolean;
+}) {
   return (
-    <Tr cols={COLS}>
-      <span>{c.name}</span>
-      <Crew name={c.crew} />
-      <span className="ft-c">
-        <Invoice k={c.inv} />
-      </span>
-      <span className="ft-mut ft-num">{c.date}</span>
-      <span>
-        <Pill t={PAY[c.pay]}>{c.pay}</Pill>
-      </span>
-      <span className="ft-num ft-c ft-r">{zl(c.amount)}</span>
-    </Tr>
+    <div className={tint ? "ft-ltint" : undefined}>
+      <Tr cols={COLS}>
+        <span>{c.name}</span>
+        <Crew name={c.crew} />
+        <span
+          className="ft-c"
+          data-pt={pt}
+          style={menu ? { overflow: "visible", position: "relative" } : undefined}
+        >
+          {saving ? (
+            <Spin s={13} />
+          ) : (
+            <Swap v={c.inv}>
+              <Invoice k={c.inv} />
+            </Swap>
+          )}
+          {menu ? <InvoiceMenu /> : null}
+        </span>
+        <span className="ft-mut ft-num">{c.date}</span>
+        <span>
+          {dash && c.inv === "none" ? (
+            <span className="ft-faint">-</span>
+          ) : (
+            <Pill t={PAY[c.pay]}>{c.pay}</Pill>
+          )}
+        </span>
+        <span className="ft-num ft-c ft-r">{zl(c.amount)}</span>
+      </Tr>
+    </div>
+  );
+}
+
+// What „brak" opens (features/costs InvoiceCell): the files nobody has filed yet, KSeF's waiting invoices,
+// and a file of one's own
+function InvoiceMenu() {
+  return (
+    <Pop open w={262} right={-4} up>
+      <Opt pt="inv-file">
+        <FileMark k="pdf" s={16} />
+        F_88213_Castorama.pdf
+      </Opt>
+      <Opt>
+        <Ic n="image" s={15} className="ft-mut" />
+        paragon_16_10.jpg
+      </Opt>
+      <span className="ft-lsep" />
+      <Opt>
+        <Ksef />Z KSeF
+        <span className="ft-faint" style={{ marginLeft: "auto" }}>
+          3
+        </span>
+      </Opt>
+      <span className="ft-lsep" />
+      <Opt>
+        <Ic n="plus" s={14} className="ft-mut" />
+        Dodaj fakturę z pliku
+      </Opt>
+    </Pop>
   );
 }
 
@@ -203,7 +281,9 @@ function GroupHead({
         ) : (
           <Pill ic={BY[by].icon}>{name}</Pill>
         )}
-        <span className="ft-faint">{list.length}</span>
+        <span className="ft-faint">
+          <Swap v={list.length} />
+        </span>
       </span>
       <span className="ft-c ft-num">
         {over ? (
@@ -219,7 +299,10 @@ function GroupHead({
               </span>
             ) : null}
             <span>
-              {zl(spent)} <span className="ft-faint">/ {zl(plan)}</span>
+              <Swap v={spent} pop>
+                {zl(spent)}
+              </Swap>{" "}
+              <span className="ft-faint">/ {zl(plan)}</span>
             </span>
           </>
         ) : (
@@ -230,10 +313,54 @@ function GroupHead({
   );
 }
 
+// The hero's story, the app's own steps (features/costs, checked 2026-12-06). Anna adds the grout with the
+// bathroom's „Dodaj koszt": the „Nowy koszt" dialog opens on the category, she types the name and the amount
+// and saves, and the cost comes in with a short tint while the category's count, sum and bar follow. She
+// opens its „brak" and picks the invoice file waiting in the flip; the cell saves it. She groups the costs by
+// Płatność and back by Kategoria, where the story starts again. (The pointer keeps to the window's left
+// 470px, which every screen that shows the window beside the words shows, and above the window's fading
+// foot.)
+const STORY: Step[] = [
+  { ms: 1300, at: "add-Łazienka", set: ["new"] },
+  { ms: 1200, type: ["name", "Fuga i silikon"] },
+  // the amount grows leftwards from „zł", and the field is clicked just past it
+  { ms: 1000, at: "amount", x: 78, set: ["amount"] },
+  { ms: 800, type: ["amount", "640,00"] },
+  { ms: 900, at: "save", set: ["saving"] },
+  {
+    ms: 1300,
+    unset: ["new", "saving", "amount"],
+    clear: ["name", "amount"],
+    set: ["added", "tint"],
+  },
+  { ms: 1200, at: "inv-added", set: ["inv-menu"], unset: ["tint"] },
+  { ms: 1000, at: "inv-file", unset: ["inv-menu"], set: ["inv-saving"] },
+  { ms: 800, unset: ["inv-saving"], set: ["inv-file"] },
+  { ms: 1200, at: "group", set: ["group-menu"] },
+  { ms: 1400, at: "group-pay", unset: ["group-menu"], set: ["by-pay"] },
+  { ms: 1200, at: "group", set: ["group-menu"] },
+  { ms: 1400, at: "group-cat", unset: ["group-menu", "by-pay", "added", "inv-file"] },
+];
+
+const ADDED: Cost = {
+  name: "Fuga i silikon",
+  cat: "Łazienka",
+  inv: "none",
+  date: "16 paź",
+  month: "Październik",
+  pay: "Do zapłaty",
+  amount: 640,
+};
+
 function Ledger({ by, only }: { by: By; only?: number }) {
-  const groups = BY[by].order
-    .slice(0, only)
-    .map((name) => ({ name, list: COSTS.filter((c) => keyOf(c, by) === name) }));
+  const story = useInStory();
+  const flags = useFlags();
+  const added = flags("added");
+  const fresh: Cost = { ...ADDED, inv: flags("inv-file") ? "file" : "none" };
+  const groups = BY[by].order.slice(0, only).map((name) => ({
+    name,
+    list: [...COSTS, ...(added ? [fresh] : [])].filter((c) => keyOf(c, by) === name),
+  }));
   return (
     <>
       <Tr cols={COLS} k="h">
@@ -247,16 +374,111 @@ function Ledger({ by, only }: { by: By; only?: number }) {
       {groups.map((g) => (
         <div key={g.name}>
           <GroupHead by={by} name={g.name} list={g.list} />
-          {g.list.map((c) => (
-            <CostRow key={c.name} c={c} />
-          ))}
+          {g.list
+            .filter((c) => !(by === "cat" && c.name === ADDED.name))
+            .map((c) => (
+              <CostRow key={c.name} c={c} />
+            ))}
+          {story && by === "cat" && g.name === ADDED.cat ? (
+            <Grow on={added}>
+              <CostRow
+                c={fresh}
+                pt="inv-added"
+                tint={flags("tint")}
+                menu={flags("inv-menu")}
+                saving={flags("inv-saving")}
+                dash
+              />
+            </Grow>
+          ) : null}
+          {story && by === "cat" ? (
+            <Tr cols="1fr">
+              <span className="ft-c ft-faint" data-pt={`add-${g.name}`}>
+                <Ic n="plus" s={14} />
+                Dodaj koszt
+              </span>
+            </Tr>
+          ) : null}
         </div>
       ))}
     </>
   );
 }
 
+// The „Nowy koszt" dialog (features/costs CostEntryModal), opened on the bathroom's category
+function NewCost() {
+  const flags = useFlags();
+  const name = useTyped("name");
+  const amount = useTyped("amount");
+  return (
+    <Modal open={flags("new")} w={470} left={30} top={56}>
+      <div className="ft-c" style={{ alignItems: "flex-start", gap: 16 }}>
+        <span style={{ display: "grid", gap: 3, flex: 1, minWidth: 0 }}>
+          <span style={{ fontSize: 16, lineHeight: "22px", fontWeight: 600 }}>
+            <Typed text={name} />
+            {name ? null : <span className="ft-faint">Na co, np. Płytki łazienka</span>}
+          </span>
+          <span className="ft-faint">Notatka do kosztu</span>
+        </span>
+        <span
+          className="ft-num"
+          data-pt="amount"
+          style={{ fontSize: 22, lineHeight: "28px", fontWeight: 600, whiteSpace: "nowrap" }}
+        >
+          <Typed text={amount} />
+          {amount ? null : <span className="ft-faint">0,00</span>}
+          <span className="ft-faint"> zł</span>
+        </span>
+      </div>
+      <div className="ft-c" style={{ flexWrap: "wrap", gap: 6, marginTop: 16 }}>
+        <Chip>Koszt</Chip>
+        <Chip ic="layers">Łazienka</Chip>
+        <Chip ic="calendar">16 paź</Chip>
+        <Chip ic="wrench">Ekipa</Chip>
+        <Chip ic="file">Faktura</Chip>
+      </div>
+      <p className="ft-c" style={{ justifyContent: "space-between", marginTop: 18 }}>
+        <span className="ft-faint" style={{ fontSize: 12 }}>
+          {amount ? "" : "Wpisz kwotę, aby zapisać koszt."}
+        </span>
+        <span className="ft-c" style={{ gap: 8 }}>
+          <span className="ft-btn-a" data-k="s">
+            Anuluj
+          </span>
+          <span className="ft-btn-a" data-pt="save" style={amount ? undefined : { opacity: 0.4 }}>
+            <Busy on={flags("saving")}>Zapisz koszt</Busy>
+          </span>
+        </span>
+      </p>
+    </Modal>
+  );
+}
+
+// The grouping chip and its menu, the four lenses the app groups costs by
+function GroupChip({ by }: { by: By }) {
+  const flags = useFlags();
+  return (
+    <span style={{ position: "relative" }}>
+      <Chip ic={BY[by].icon} pt="group">
+        <Swap v={by}>{BY[by].label}</Swap>
+      </Chip>
+      <Pop open={flags("group-menu")} w={200} right={0}>
+        <span className="ft-lmh">Grupuj według</span>
+        {(Object.keys(BY) as By[]).map((k) => (
+          <Opt key={k} pt={`group-${k}`} on={k === by}>
+            <Ic n={BY[k].icon} s={15} className="ft-mut" />
+            {BY[k].label}
+            {k === by ? <Ic n="check" s={14} className="ft-lchk" /> : null}
+          </Opt>
+        ))}
+      </Pop>
+    </span>
+  );
+}
+
 function CostsBar({ by, view = "Lista" }: { by?: By; view?: string }) {
+  const story = useInStory();
+  const flags = useFlags();
   return (
     <div className="ft-bar">
       <Views
@@ -265,10 +487,20 @@ function CostsBar({ by, view = "Lista" }: { by?: By; view?: string }) {
           ["view-table", "Tabela"],
         ]}
         on={view}
-        count="8 kosztów"
+        count={
+          <span>
+            <Swap v={flags("added") ? 9 : 8} room={[8, 9]} /> kosztów
+          </span>
+        }
       />
       <span className="ft-bar-r">
-        {by ? <Chip ic={BY[by].icon}>{BY[by].label}</Chip> : <Chip ic="columns">Kolumny</Chip>}
+        {by && story ? (
+          <GroupChip by={by} />
+        ) : by ? (
+          <Chip ic={BY[by].icon}>{BY[by].label}</Chip>
+        ) : (
+          <Chip ic="columns">Kolumny</Chip>
+        )}
         <Chip>Zakup</Chip>
         <Chip ic="layers">Budżet · {zl(BUDGET)}</Chip>
         <Chip ic="plus" k="p">
@@ -281,10 +513,20 @@ function CostsBar({ by, view = "Lista" }: { by?: By; view?: string }) {
 
 // The Koszty section of the flip, grouped by one of its four lenses
 function CostsWindow({ by = "cat", top = true, only }: { by?: By; top?: boolean; only?: number }) {
+  const story = useInStory();
+  const flags = useFlags();
+  const lens: By = story && flags("by-pay") ? "pay" : by;
   return (
     <App tab="costs" top={top}>
-      <CostsBar by={by} />
-      <Ledger by={by} only={only} />
+      <CostsBar by={lens} />
+      {story ? (
+        <View k={lens}>
+          <Ledger by={lens} only={only} />
+        </View>
+      ) : (
+        <Ledger by={by} only={only} />
+      )}
+      {story ? <NewCost /> : null}
     </App>
   );
 }
@@ -552,6 +794,7 @@ export function CostsPage() {
         height={560}
         title="Budżet flipa pod kontrolą."
         sub="Planujesz budżet remontu w kategoriach i zapisujesz koszty z fakturami. Od razu widzisz wydatki, przekroczenia i prognozę zysku."
+        story={STORY}
       >
         <CostsWindow />
       </Hero>

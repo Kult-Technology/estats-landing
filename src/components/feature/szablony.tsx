@@ -13,6 +13,8 @@ import {
   Sec,
   Security,
 } from "./kit";
+import { Appear, Busy, Grow, Modal, Opt, Pop, Swap, View } from "./live";
+import { useFlags, useInStory, type Step } from "./story";
 import { Kind, StageTemplatePicture } from "./pictures";
 import {
   App,
@@ -142,8 +144,164 @@ const LIBRARY: { kind: KindKey; label: string; rows: Template[] }[] = [
 
 const COLS = "minmax(0,1fr) 40px 40px 52px 70px";
 
+// The hero's story, the app's own steps (features/templates, checked 2026-12-06). Anna opens „Centrum
+// szablonów" from the band, presses „Dodaj" on a kitchen plan and puts it in the workspace's templates: the
+// button turns, the row says „Dodane" and its button „Otwórz". She closes the centre and the plan stands
+// first among the stage templates, newest first, with a short tint, while the library's counts follow. She
+// looks at her own templates and back at all of them, where the story starts again. (The band's button stands
+// at the window's right; the pointer presses its left end, which a 1280px screen shows, and the centre opens
+// in the window's left part.)
+const STORY: Step[] = [
+  { ms: 1400, at: "centre", x: 16, set: ["centre"] },
+  { ms: 1200, at: "add-kitchen", set: ["add-menu"] },
+  { ms: 1100, at: "to-space", unset: ["add-menu"], set: ["adding"] },
+  { ms: 900, unset: ["adding"], set: ["in-space"] },
+  { ms: 1300, at: "centre-x", unset: ["centre"], set: ["added", "tint"] },
+  { ms: 1500, at: "shelf-mine", set: ["mine"], unset: ["tint"] },
+  { ms: 1400, at: "shelf-all", unset: ["mine", "added", "in-space"] },
+];
+
+// Estats' own templates in „Centrum szablonów"
+const CENTRE: ["flip" | "stages" | "budget", string, string][] = [
+  ["stages", "Remont kuchni", "Etapy · 4 etapy · 17 podetapów"],
+  ["flip", "Mieszkanie w kamienicy", "Flip · 11 etapów · 14 kategorii"],
+  ["flip", "Mieszkanie z licytacji", "Flip · 6 etapów · 9 kategorii"],
+  ["budget", "Budżet kawalerki", "Kategorie budżetu · 9 kategorii"],
+];
+
+// „Centrum szablonów" (TemplateCenter): the catalogue, „Dodaj" and where to add a template to
+function Centre() {
+  const flags = useFlags();
+  return (
+    <Modal open={flags("centre")} w={520} left={20} top={56}>
+      <p className="ft-c" style={{ justifyContent: "space-between" }}>
+        <b className="ft-c" style={{ gap: 8, fontSize: 15 }}>
+          <Ic n="template" s={16} />
+          Centrum szablonów
+        </b>
+        <span data-pt="centre-x" style={{ display: "inline-flex" }}>
+          <Ic n="x" s={16} className="ft-mut" />
+        </span>
+      </p>
+      <p className="ft-atabs" style={{ padding: "10px 0 6px" }}>
+        <span data-on="1">Wszystkie szablony</span>
+        <span>
+          Dodane
+          <span className="ft-faint">
+            <Swap v={flags("in-space") ? 6 : 5} />
+          </span>
+        </span>
+      </p>
+      <span className="ft-in" data-e="1" style={{ minHeight: 30, marginBottom: 6 }}>
+        <Ic n="search" s={14} />
+        Szukaj szablonu
+      </span>
+      {CENTRE.map(([kind, name, line], i) => (
+        <div
+          key={name}
+          className="ft-c"
+          style={{ gap: 10, padding: "8px 0", borderTop: "1px solid var(--bd2)" }}
+        >
+          <Kind k={kind} />
+          <span style={{ display: "grid", gap: 1, flex: 1 }}>
+            <b>{name}</b>
+            <span className="ft-mut" style={{ fontSize: 11.5, lineHeight: "15px" }}>
+              {line}
+            </span>
+          </span>
+          {i === 0 ? (
+            <span style={{ position: "relative" }}>
+              {flags("in-space") ? (
+                <span className="ft-c" style={{ gap: 8 }}>
+                  <Swap v="d">
+                    <Pill t="success">Dodane</Pill>
+                  </Swap>
+                  <span className="ft-btn-a" data-k="s" style={{ height: 26 }}>
+                    Otwórz
+                  </span>
+                </span>
+              ) : (
+                <span className="ft-btn-a" data-pt="add-kitchen" style={{ height: 26 }}>
+                  <Busy on={flags("adding")} s={12}>
+                    Dodaj
+                  </Busy>
+                </span>
+              )}
+              <Pop open={flags("add-menu")} w={236} right={0}>
+                <Opt pt="to-space" sub="Dla wszystkich w przestrzeni">
+                  <Ic n="everything" s={15} className="ft-mut" />
+                  Do szablonów przestrzeni
+                </Opt>
+                <Opt sub="Tylko dla Ciebie">
+                  <Ic n="lock" s={15} className="ft-mut" />
+                  Do Twoich szablonów
+                </Opt>
+              </Pop>
+            </span>
+          ) : (
+            <span className="ft-btn-a" style={{ height: 26 }}>
+              Dodaj
+            </span>
+          )}
+        </div>
+      ))}
+    </Modal>
+  );
+}
+
+const ADDED: Template = {
+  name: "Remont kuchni",
+  counts: [
+    ["flag", 4],
+    ["check-square", 17],
+  ],
+  by: "anna",
+  used: 0,
+  last: "-",
+};
+
+function TemplateRow({ row, tint }: { row: Template; tint?: boolean }) {
+  return (
+    <div className={tint ? "ft-ltint" : undefined}>
+      <Tr cols={COLS}>
+        <span className="ft-c" data-pt={`t-${row.name}`}>
+          <b>{row.name}</b>
+          {row.mark === "lock" ? <Ic n="lock" s={13} className="ft-faint" /> : null}
+          <Appear on={row.mark === "default"}>
+            <Pill>Domyślny</Pill>
+          </Appear>
+          {row.counts.map(([icon, n]) => (
+            <span key={icon} className="ft-c ft-faint ft-num" style={{ gap: 3 }}>
+              <Ic n={icon} s={12} />
+              {n}
+            </span>
+          ))}
+        </span>
+        <Face who={row.by} />
+        <span className="ft-mut ft-num">{row.used}×</span>
+        <span className="ft-mut ft-num">{row.last}</span>
+        <span className="ft-btn-a" data-k="s" style={{ height: 26 }}>
+          Użyj
+        </span>
+      </Tr>
+    </div>
+  );
+}
+
 // The Szablony page: the library's shelves on the left, the templates grouped by kind
 function TemplatesWindow({ side = true }: { side?: boolean }) {
+  const story = useInStory();
+  const flags = useFlags();
+  const added = flags("added");
+  const mine = flags("mine");
+  const count = (kind: KindKey) =>
+    (LIBRARY.find((g) => g.kind === kind)?.rows.length ?? 0) + (kind === "stages" && added ? 1 : 0);
+  // „Twoje szablony" keeps the templates only their author sees
+  const library = mine
+    ? LIBRARY.map((g) => ({ ...g, rows: g.rows.filter((row) => row.mark === "lock") })).filter(
+        (g) => g.rows.length,
+      )
+    : LIBRARY;
   return (
     <App>
       <div className="ft-body">
@@ -151,15 +309,19 @@ function TemplatesWindow({ side = true }: { side?: boolean }) {
           <div className="ft-side">
             <p className="ft-side-t">Biblioteka szablonów</p>
             <p className="ft-menu-h">Biblioteka</p>
-            <p className="ft-mi" data-on="1">
+            <p className="ft-mi" data-on={mine ? undefined : "1"} data-pt="shelf-all">
               Wszystkie szablony
-              <span className="ft-faint">7</span>
+              <span className="ft-faint">
+                <Swap v={added ? 8 : 7} />
+              </span>
             </p>
             <p className="ft-mi">
               Szablony przestrzeni
-              <span className="ft-faint">6</span>
+              <span className="ft-faint">
+                <Swap v={added ? 7 : 6} />
+              </span>
             </p>
-            <p className="ft-mi">
+            <p className="ft-mi" data-on={mine ? "1" : undefined} data-pt="shelf-mine">
               Twoje szablony
               <span className="ft-faint">1</span>
             </p>
@@ -169,7 +331,9 @@ function TemplatesWindow({ side = true }: { side?: boolean }) {
               <p key={group.kind} className="ft-mi">
                 <Kind k={group.kind} />
                 {group.label}
-                <span className="ft-faint">{group.rows.length}</span>
+                <span className="ft-faint">
+                  <Swap v={count(group.kind)} />
+                </span>
               </p>
             ))}
           </div>
@@ -180,7 +344,9 @@ function TemplatesWindow({ side = true }: { side?: boolean }) {
             <span className="ft-bar-r">
               <Chip ic="layers">Typ</Chip>
               <Chip ic="search" />
-              <Chip ic="template">Centrum szablonów</Chip>
+              <Chip ic="template" pt="centre">
+                Centrum szablonów
+              </Chip>
               <Chip ic="plus" k="p">
                 Nowy szablon
               </Chip>
@@ -193,41 +359,33 @@ function TemplatesWindow({ side = true }: { side?: boolean }) {
             <span>Ostatnio</span>
             <span />
           </Tr>
-          {LIBRARY.map((group) => (
-            <div key={group.kind}>
-              <Tr cols="1fr" k="g">
-                <span className="ft-c">
-                  <Ic n="caret" s={12} className="ft-faint" />
-                  <Kind k={group.kind} />
-                  {group.label}
-                  <span className="ft-faint">{group.rows.length}</span>
-                </span>
-              </Tr>
-              {group.rows.map((row) => (
-                <Tr key={row.name} cols={COLS}>
+          <View k={mine ? "mine" : "all"}>
+            {library.map((group) => (
+              <div key={group.kind}>
+                <Tr cols="1fr" k="g">
                   <span className="ft-c">
-                    <b>{row.name}</b>
-                    {row.mark === "lock" ? <Ic n="lock" s={13} className="ft-faint" /> : null}
-                    {row.mark === "default" ? <Pill>Domyślny</Pill> : null}
-                    {row.counts.map(([icon, n]) => (
-                      <span key={icon} className="ft-c ft-faint ft-num" style={{ gap: 3 }}>
-                        <Ic n={icon} s={12} />
-                        {n}
-                      </span>
-                    ))}
-                  </span>
-                  <Face who={row.by} />
-                  <span className="ft-mut ft-num">{row.used}×</span>
-                  <span className="ft-mut ft-num">{row.last}</span>
-                  <span className="ft-btn-a" data-k="s" style={{ height: 26 }}>
-                    Użyj
+                    <Ic n="caret" s={12} className="ft-faint" />
+                    <Kind k={group.kind} />
+                    {group.label}
+                    <span className="ft-faint">
+                      <Swap v={mine ? group.rows.length : count(group.kind)} />
+                    </span>
                   </span>
                 </Tr>
-              ))}
-            </div>
-          ))}
+                {group.kind === "stages" && story && !mine ? (
+                  <Grow on={added}>
+                    <TemplateRow row={ADDED} tint={flags("tint")} />
+                  </Grow>
+                ) : null}
+                {group.rows.map((row) => (
+                  <TemplateRow key={row.name} row={row} />
+                ))}
+              </div>
+            ))}
+          </View>
         </div>
       </div>
+      {story ? <Centre /> : null}
     </App>
   );
 }
@@ -439,6 +597,7 @@ export function TemplatesPage() {
         height={548}
         title="Kolejnego flipa zaczynasz od gotowego planu."
         sub="Etapy remontu i kategorie budżetu zapisujesz raz jako szablon. W kolejnym flipie wczytujesz je jednym kliknięciem."
+        story={STORY}
       >
         <TemplatesWindow />
       </Hero>

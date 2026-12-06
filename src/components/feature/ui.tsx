@@ -29,10 +29,12 @@ export function Ic({ n, s = 16, className }: { n: IcName; s?: number; className?
   );
 }
 
-export function Face({ who, s = 20 }: { who: Who; s?: number }) {
+// `fresh`: put there by a hero's story, so the face pops in (live.tsx)
+export function Face({ who, s = 20, fresh }: { who: Who; s?: number; fresh?: boolean }) {
   return (
     <img
       className="ft-face"
+      data-new={fresh ? "1" : undefined}
       src={`/img/avatars/${who}.jpg`}
       alt=""
       width={s}
@@ -43,11 +45,11 @@ export function Face({ who, s = 20 }: { who: Who; s?: number }) {
   );
 }
 
-export function Faces({ list, s = 20 }: { list: Who[]; s?: number }) {
+export function Faces({ list, s = 20, fresh }: { list: Who[]; s?: number; fresh?: Who }) {
   return (
     <span className="ft-faces">
       {list.map((who) => (
-        <Face key={who} who={who} s={s} />
+        <Face key={who} who={who} s={s} fresh={who === fresh} />
       ))}
     </span>
   );
@@ -67,14 +69,16 @@ export type Tone = "neutral" | "brand" | "warning" | "success" | "destructive" |
 export function Pill({
   t = "neutral",
   ic,
+  pt,
   children,
 }: {
   t?: Tone;
   ic?: IcName;
+  pt?: string;
   children: ReactNode;
 }) {
   return (
-    <span className="ft-pill" data-t={t}>
+    <span className="ft-pill" data-t={t} data-pt={pt}>
       {ic ? <Ic n={ic} s={12} /> : null}
       {children}
     </span>
@@ -89,9 +93,20 @@ export function Prog({ v, t }: { v: number; t?: "success" | "warning" }) {
   );
 }
 
-export function Chip({ ic, k, children }: { ic?: IcName; k?: "p" | "q"; children?: ReactNode }) {
+// `pt`: where a hero story's pointer may click (live.tsx); Box, Tr and Sw take one too
+export function Chip({
+  ic,
+  k,
+  pt,
+  children,
+}: {
+  ic?: IcName;
+  k?: "p" | "q";
+  pt?: string;
+  children?: ReactNode;
+}) {
   return (
-    <span className="ft-chip" data-k={k}>
+    <span className="ft-chip" data-k={k} data-pt={pt}>
       {ic ? <Ic n={ic} s={14} /> : null}
       {children}
     </span>
@@ -104,18 +119,21 @@ export function Tr({
   k,
   on,
   last,
+  pt,
   children,
 }: {
   cols: string;
   k?: "h" | "g" | "s";
   on?: boolean;
   last?: boolean;
+  pt?: string;
   children: ReactNode;
 }) {
   return (
     <div
       className="ft-tr"
       data-k={k}
+      data-pt={pt}
       data-on={on ? "1" : undefined}
       data-last={last ? "1" : undefined}
       style={{ "--cols": cols } as CSSProperties}
@@ -237,12 +255,12 @@ export function Views({
 }: {
   items: [IcName, string][];
   on: string;
-  count?: string;
+  count?: ReactNode;
 }) {
   return (
     <span className="ft-views">
       {items.map(([icon, label]) => (
-        <span key={label} data-on={label === on ? "1" : undefined}>
+        <span key={label} data-on={label === on ? "1" : undefined} data-pt={`view-${label}`}>
           <Ic n={icon} s={14} />
           {label}
         </span>
@@ -339,14 +357,50 @@ export function Thumb({ n = 1, s = 20 }: { n?: 1 | 2 | 3 | 4 | 5; s?: number }) 
   );
 }
 
-export function Sw({ on }: { on?: boolean }) {
-  return <i className="ft-sw" data-on={on ? "1" : undefined} />;
+// `busy`: saving, a spinner in its track; `held`: off and not to be turned on yet (a hero's story)
+export function Sw({
+  on,
+  pt,
+  busy,
+  held,
+}: {
+  on?: boolean;
+  pt?: string;
+  busy?: boolean;
+  held?: boolean;
+}) {
+  return (
+    <i
+      className="ft-sw"
+      data-on={on ? "1" : undefined}
+      data-pt={pt}
+      data-busy={busy ? "1" : undefined}
+      data-held={held ? "1" : undefined}
+    />
+  );
 }
 
-// A round tick box of a list: a podetap, a point, a payment
-export function Box({ on, sq }: { on?: boolean; sq?: boolean }) {
+// A round tick box of a list: a podetap, a point, a payment. `fresh`: ticked by a hero's story, so the tick
+// pops in (feature/live.tsx).
+export function Box({
+  on,
+  sq,
+  fresh,
+  pt,
+}: {
+  on?: boolean;
+  sq?: boolean;
+  fresh?: boolean;
+  pt?: string;
+}) {
   return (
-    <i className="ft-box" data-on={on ? "1" : undefined} data-sq={sq ? "1" : undefined}>
+    <i
+      className="ft-box"
+      data-pt={pt}
+      data-on={on ? "1" : undefined}
+      data-sq={sq ? "1" : undefined}
+      data-new={fresh ? "1" : undefined}
+    >
       {on ? <Ic n="check" s={10} /> : null}
     </i>
   );

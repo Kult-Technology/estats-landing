@@ -8,6 +8,8 @@ import { SiteFooter } from "../site-footer";
 import { SiteNav } from "../site-nav";
 import { PLATFORM, tie } from "./data";
 import type { Question } from "./faq";
+import { Live } from "./live";
+import type { Step as StoryStep } from "./story";
 import { Fit, Ic, type IcName } from "./ui";
 
 // The parts ClickUp builds its feature pages from (clickup.com/features/*, measured 2026-11-28), each
@@ -92,6 +94,7 @@ export function Hero({
   sub,
   more,
   height = 544,
+  story,
   children,
 }: {
   label?: string;
@@ -100,6 +103,8 @@ export function Hero({
   // A second paragraph, as Notepad's hero has
   more?: ReactNode;
   height?: number;
+  // The beats the window plays, as ClickUp's Views and Sheets heroes do (live.tsx)
+  story?: StoryStep[];
   children: ReactNode;
 }) {
   return (
@@ -117,7 +122,7 @@ export function Hero({
         <div className="ft-hero-m">
           <div className="ft-hero-win">
             <Fit w={813} h={height - 2}>
-              {children}
+              {story ? <Live script={story}>{children}</Live> : children}
             </Fit>
           </div>
         </div>
@@ -133,12 +138,14 @@ export function HeroStack({
   title,
   sub,
   height = 590,
+  story,
   children,
 }: {
   label?: string;
   title: ReactNode;
   sub: ReactNode;
   height?: number;
+  story?: StoryStep[];
   children: ReactNode;
 }) {
   return (
@@ -156,7 +163,7 @@ export function HeroStack({
           <i className="ft-shero-bg" />
           <i className="ft-grain" />
           <Fit w={1080} h={height}>
-            {children}
+            {story ? <Live script={story}>{children}</Live> : children}
           </Fit>
         </div>
       </div>

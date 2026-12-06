@@ -2,6 +2,9 @@ import type { CSSProperties, ReactNode } from "react";
 
 import { FAQ } from "./faq";
 import { Banner, Faq, Head, Hero, Page, Row, Rows, Sec } from "./kit";
+import { Busy, Grow, Modal, Opt, Pop, Swap, Typed, View } from "./live";
+import { useFlags, useInStory, useTyped, type Step } from "./story";
+import { PEOPLE } from "./data";
 import {
   App,
   Box,
@@ -30,7 +33,8 @@ import {
 
 type Team = {
   name: string;
-  icon: IcName;
+  // none: the team wears the first letter of its name, as a new team does until an icon is picked
+  icon?: IcName;
   color: string;
   people: Who[];
   about: string;
@@ -76,31 +80,232 @@ const TEAMS: Team[] = [
 // colours a team may pick (features/media/icons.ts)
 export function TeamMark({ t, s = 20 }: { t: Team; s?: number }) {
   return (
-    <i className="ft-tm" style={{ "--c": t.color, width: s, height: s } as CSSProperties}>
-      <Ic n={t.icon} s={Math.round(s * 0.56)} />
+    <i
+      className="ft-tm"
+      style={
+        { "--c": t.color, width: s, height: s, fontSize: Math.round(s * 0.45) } as CSSProperties
+      }
+    >
+      {t.icon ? <Ic n={t.icon} s={Math.round(s * 0.56)} /> : <b>{t.name[0]}</b>}
     </i>
   );
 }
 
 const osoby = (n: number) => (n === 1 ? "1 osoba" : `${n} osoby`);
 
+// The hero's story, the app's own steps (features/users, checked 2026-12-06). Anna clicks the Osoby of
+// Wykończenia: the people picker opens with „Ja" first and a box for each, and her tick puts Karolina in
+// the team at once; she closes it and the row takes a short tint. She opens „Nowy zespół" from „Dodaj
+// zespół", types the name - the team wears its first letter until an icon is picked - switches on its
+// members and creates it; it comes in last with a short tint. She looks at the workspace's people and back
+// at the teams, where the story starts again. (The pointer keeps to the window's left 470px, which every
+// screen that shows the window beside the words shows.)
+const STORY: Step[] = [
+  { ms: 1300, at: "people-Wykończenia", set: ["pick"] },
+  { ms: 1100, at: "pick-karolina", set: ["joined"] },
+  // Esc closes the picker
+  { ms: 900, unset: ["pick"], set: ["tint-w"] },
+  { ms: 1300, at: "add-team", set: ["new"], unset: ["tint-w"] },
+  // she types the name as the pointer goes on to the members, off the dialog's buttons
+  { ms: 1500, at: "m-jan", hover: true, type: ["name", "Instalacje"] },
+  { ms: 700, at: "m-jan", set: ["m-jan"] },
+  { ms: 900, at: "m-piotr", set: ["m-piotr"] },
+  { ms: 900, at: "create", set: ["saving"] },
+  {
+    ms: 1300,
+    unset: ["new", "saving", "m-jan", "m-piotr"],
+    clear: ["name"],
+    set: ["added", "tint"],
+  },
+  { ms: 1500, at: "shelf-people", set: ["people"], unset: ["tint"] },
+  { ms: 1400, at: "shelf-teams", unset: ["people", "joined", "added"] },
+];
+
+const ADDED: Team = {
+  name: "Instalacje",
+  color: "#16a34a",
+  people: ["piotr", "jan"],
+  about: "Elektryka i hydraulika",
+  shared: ["Żoliborz 2/5"],
+};
+
+function TeamRow({
+  t,
+  on,
+  fresh,
+  tint,
+  picker,
+}: {
+  t: Team;
+  on?: boolean;
+  fresh?: Who;
+  tint?: boolean;
+  picker?: ReactNode;
+}) {
+  const cols = "minmax(0,1.25fr) 84px minmax(0,1.3fr) minmax(0,1.05fr)";
+  return (
+    <div className={tint ? "ft-ltint" : undefined}>
+      <Tr cols={cols} on={on}>
+        <span className="ft-c">
+          <TeamMark t={t} />
+          <b>{t.name}</b>
+        </span>
+        <span
+          className="ft-c"
+          data-pt={`people-${t.name}`}
+          style={picker ? { overflow: "visible", position: "relative" } : undefined}
+        >
+          <Faces list={t.people} fresh={fresh} />
+          <span className="ft-faint">
+            <Swap v={t.people.length} />
+          </span>
+          {picker}
+        </span>
+        <span className="ft-mut">{t.about}</span>
+        <span className="ft-c">
+          <Pill t="brand">{t.shared[0]}</Pill>
+          {t.shared.length > 1 ? <span className="ft-faint">+{t.shared.length - 1}</span> : null}
+        </span>
+      </Tr>
+    </div>
+  );
+}
+
+// The Osoby cell's picker: a search, „Ja" first, a box to tick for each person
+function Picker({ team }: { team: Who[] }) {
+  const people: Who[] = ["anna", "karolina", "piotr", "jan"];
+  return (
+    <Pop open w={220} right={0} up>
+      <span className="ft-in" data-e="1" style={{ minHeight: 28, margin: "2px 2px 4px" }}>
+        <Ic n="search" s={13} />
+        Szukaj osoby
+      </span>
+      {people.map((who) => (
+        <Opt key={who} pt={`pick-${who}`}>
+          <Box sq on={team.includes(who)} fresh />
+          <Face who={who} />
+          {who === "anna" ? "Ja" : PEOPLE[who]}
+        </Opt>
+      ))}
+    </Pop>
+  );
+}
+
+// „Nowy zespół" (features/users TeamModal): icon and name, a note, the members, „Utwórz zespół"
+function NewTeam() {
+  const flags = useFlags();
+  const name = useTyped("name");
+  const members: [Who, string][] = [
+    ["jan", "Gość"],
+    ["piotr", "Flipper"],
+    ["karolina", "Koordynator"],
+  ];
+  return (
+    <Modal open={flags("new")} w={420} left={50} top={14}>
+      <b style={{ fontSize: 15 }}>Nowy zespół</b>
+      <p className="ft-mut" style={{ marginTop: 12, fontSize: 12 }}>
+        Ikona i nazwa
+      </p>
+      <p className="ft-c" style={{ gap: 8, marginTop: 4 }}>
+        <TeamMark t={name ? ADDED : { ...ADDED, name: "Z", color: "#a1a1aa" }} s={30} />
+        <span className="ft-in ft-ledit" style={{ flex: 1, minHeight: 32 }}>
+          <span>
+            <Typed text={name} />
+            {name ? null : <span className="ft-faint">Nazwa zespołu</span>}
+          </span>
+        </span>
+      </p>
+      <p className="ft-mut" style={{ marginTop: 12, fontSize: 12 }}>
+        Opis (opcjonalny)
+      </p>
+      <p className="ft-in" data-e="1" style={{ marginTop: 4, minHeight: 32 }}>
+        Do czego jest ten zespół
+      </p>
+      <p className="ft-mut" style={{ marginTop: 12, fontSize: 12 }}>
+        Członkowie
+      </p>
+      {members.map(([who, role]) => (
+        <p key={who} className="ft-c" style={{ gap: 8, minHeight: 32 }}>
+          <Face who={who} />
+          <span style={{ flex: 1 }}>{PEOPLE[who]}</span>
+          <span className="ft-mut" style={{ fontSize: 12 }}>
+            {role}
+          </span>
+          <Sw on={flags(`m-${who}`)} pt={`m-${who}`} />
+        </p>
+      ))}
+      <p className="ft-c" style={{ justifyContent: "flex-end", gap: 8, marginTop: 12 }}>
+        <span className="ft-btn-a" data-k="s">
+          Anuluj
+        </span>
+        <span className="ft-btn-a" data-pt="create" style={name ? undefined : { opacity: 0.4 }}>
+          <Busy on={flags("saving")}>Utwórz zespół</Busy>
+        </span>
+      </p>
+    </Modal>
+  );
+}
+
+// The workspace's people (Użytkownicy › Współpracownicy), for the look Anna takes in the story
+function People() {
+  const cols = "minmax(0,1fr) minmax(0,.8fr) minmax(0,1.7fr)";
+  const rows: [Who, string, string][] = [
+    ["anna", "Administrator", "Wykończenia, Administracja"],
+    ["karolina", "Koordynator", "Zespół remontowy"],
+    ["piotr", "Flipper", "Zespół remontowy, Wykończenia"],
+    ["pawel", "Sprzedawca", "Zespół sprzedaży"],
+    ["jan", "Gość", "Zespół remontowy, Administracja"],
+  ];
+  return (
+    <>
+      <Tr cols={cols} k="h">
+        <span>Osoba</span>
+        <span>Rola</span>
+        <span>Zespoły</span>
+      </Tr>
+      {rows.map(([who, role, teams]) => (
+        <Tr key={who} cols={cols}>
+          <span className="ft-c">
+            <Face who={who} />
+            <b>{PEOPLE[who]}</b>
+          </span>
+          <span>
+            <Pill>{role}</Pill>
+          </span>
+          <span className="ft-mut">{teams}</span>
+        </Tr>
+      ))}
+    </>
+  );
+}
+
 // Użytkownicy › Zespoły: the rail of the people page and the list of teams
 function TeamsWindow({ top = true }: { top?: boolean }) {
   const cols = "minmax(0,1.25fr) 84px minmax(0,1.3fr) minmax(0,1.05fr)";
+  const story = useInStory();
+  const flags = useFlags();
+  const joined = flags("joined");
+  const added = flags("added");
+  const people = flags("people");
+  const teams = TEAMS.map((t) =>
+    t.name === "Wykończenia" && joined ? { ...t, people: [...t.people, "karolina" as const] } : t,
+  );
   return (
     <App top={top}>
       <div className="ft-body">
         <div className="ft-side">
           <p className="ft-side-t">Użytkownicy</p>
-          <p className="ft-mi">
+          <p className="ft-mi" data-on={people ? "1" : undefined} data-pt="shelf-people">
             <Ic n="users" s={15} />
             Współpracownicy
             <span className="ft-faint">7</span>
           </p>
-          <p className="ft-mi" data-on="1">
+          <p className="ft-mi" data-on={people ? undefined : "1"} data-pt="shelf-teams">
             <Ic n="rail-teams" s={15} />
             Zespoły
-            <span className="ft-faint">4</span>
+            <span className="ft-faint">
+              <Swap v={added ? 5 : 4} room={[4, 5]} />
+            </span>
           </p>
           <p className="ft-mi">
             <Ic n="investor" s={15} />
@@ -123,47 +328,56 @@ function TeamsWindow({ top = true }: { top?: boolean }) {
           ))}
         </div>
         <div className="ft-main">
-          <div className="ft-bar" style={{ paddingTop: 14, paddingBottom: 12 }}>
-            <b className="ft-ph">Zespoły</b>
-            <span className="ft-bar-r">
-              <Chip ic="search" />
-              <Chip ic="filter">Członek</Chip>
-              <Chip ic="plus" k="p">
-                Nowy zespół
-              </Chip>
-            </span>
-          </div>
-          <Tr cols={cols} k="h">
-            <span>Zespół</span>
-            <span>Osoby</span>
-            <span>Opis</span>
-            <span>Dostęp</span>
-          </Tr>
-          {TEAMS.map((t, i) => (
-            <Tr key={t.name} cols={cols} on={i === 0}>
-              <span className="ft-c">
-                <TeamMark t={t} />
-                <b>{t.name}</b>
+          <View k={people ? "people" : "teams"}>
+            <div className="ft-bar" style={{ paddingTop: 14, paddingBottom: 12 }}>
+              <b className="ft-ph" data-pt="teams-title">
+                {people ? "Współpracownicy" : "Zespoły"}
+              </b>
+              <span className="ft-bar-r">
+                <Chip ic="search" />
+                <Chip ic="filter">{people ? "Rola" : "Członek"}</Chip>
+                <Chip ic="plus" k="p">
+                  {people ? "Zaproś" : "Nowy zespół"}
+                </Chip>
               </span>
-              <span className="ft-c">
-                <Faces list={t.people} />
-                <span className="ft-faint">{t.people.length}</span>
-              </span>
-              <span className="ft-mut">{t.about}</span>
-              <span className="ft-c">
-                <Pill t="brand">{t.shared[0]}</Pill>
-                {t.shared.length > 1 ? (
-                  <span className="ft-faint">+{t.shared.length - 1}</span>
-                ) : null}
-              </span>
-            </Tr>
-          ))}
-          <p className="ft-mi ft-faint" style={{ margin: "6px 10px" }}>
-            <Ic n="plus" s={14} />
-            Dodaj zespół
-          </p>
+            </div>
+            {people ? (
+              <People />
+            ) : (
+              <>
+                <Tr cols={cols} k="h">
+                  <span>Zespół</span>
+                  <span>Osoby</span>
+                  <span>Opis</span>
+                  <span>Dostęp</span>
+                </Tr>
+                {teams.map((t, i) => (
+                  <TeamRow
+                    key={t.name}
+                    t={t}
+                    on={i === 0}
+                    fresh={t.name === "Wykończenia" && joined ? "karolina" : undefined}
+                    tint={t.name === "Wykończenia" && flags("tint-w")}
+                    picker={
+                      t.name === "Wykończenia" && flags("pick") ? (
+                        <Picker team={t.people} />
+                      ) : undefined
+                    }
+                  />
+                ))}
+                <Grow on={added}>
+                  <TeamRow t={ADDED} tint={flags("tint")} />
+                </Grow>
+                <p className="ft-mi ft-faint" style={{ margin: "6px 10px" }}>
+                  <Ic n="plus" s={14} />
+                  <span data-pt="add-team">Dodaj zespół</span>
+                </p>
+              </>
+            )}
+          </View>
         </div>
       </div>
+      {story ? <NewTeam /> : null}
     </App>
   );
 }
@@ -424,6 +638,7 @@ export function TeamsPage() {
         height={460}
         title="Cały zespół we flipie jednym kliknięciem."
         sub="Zespół łączy ludzi, którzy pracują razem. Dodajesz go do flipa, zadania albo dokumentu zamiast wybierać ludzi po kolei."
+        story={STORY}
       >
         <TeamsWindow />
       </Hero>

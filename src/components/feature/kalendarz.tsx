@@ -2,6 +2,8 @@ import type { CSSProperties, ReactNode } from "react";
 
 import { FAQ } from "./faq";
 import { Banner, Bento, Compare, Faq, Head, Hero, Nine, Page, Picker, Sec } from "./kit";
+import { Busy, Opt, Pop, Swap, View } from "./live";
+import { useFlags, useInStory, type Step } from "./story";
 import { zl } from "./data";
 import {
   App,
@@ -61,6 +63,152 @@ const EVENTS: Ev[] = [
   { d: 4, from: 12, to: 14, kind: "Umowa przedwstępna", place: "Mokotów 12/3", who: ["jan"] },
 ];
 
+// The hero's story, the app's own steps (features/agency EventCalendar and EventCard, checked 2026-12-06).
+// Anna presses an empty hour on Monday: a half-hour draft appears in the grid at once and the event's card
+// floats beside it. She makes it a presentation, which the app saves only with a flat, so she picks the flat
+// from „Dodaj flipy", and moves its end from 12:30 to 13:00 from the hour's quarters, the draft growing with
+// it. „Zapisz" turns and the draft becomes the event. She steps to the next week and back, where the story
+// starts again. (The card and the pointer keep to the window's left 470px, which every screen that shows
+// the window beside the words shows, and above the window's fading foot.)
+const STORY: Step[] = [
+  { ms: 1300, at: "slot", set: ["draft", "card"] },
+  { ms: 1000, at: "type-Prezentacja", set: ["kind"] },
+  { ms: 1100, at: "add-flips", set: ["flips"] },
+  { ms: 1000, at: "flip-Żoliborz 2/5", unset: ["flips"], set: ["flat"] },
+  { ms: 1100, at: "end", set: ["ends"] },
+  { ms: 1000, at: "end-13", unset: ["ends"], set: ["hour"] },
+  { ms: 900, at: "save", set: ["saving"] },
+  { ms: 1300, unset: ["card", "saving"], set: ["saved"] },
+  {
+    ms: 1500,
+    at: "next",
+    set: ["next"],
+    unset: ["draft", "kind", "flat", "hour", "saved"],
+  },
+  { ms: 1400, at: "prev", unset: ["next"] },
+];
+
+// The event the story books: Monday at noon, a presentation of Żoliborz 2/5
+const BOOKED: Ev = {
+  d: 0,
+  from: 12,
+  to: 13,
+  kind: "Prezentacja",
+  place: "Żoliborz 2/5",
+  who: ["anna"],
+};
+
+// The week after, for the look Anna takes
+const NEXT: Ev[] = [
+  { d: 0, from: 10, to: 11, kind: "Akt notarialny", place: "Ursynów 8/12", who: ["pawel", "jan"] },
+  { d: 2, from: 13, to: 14, kind: "Prezentacja", place: "Mokotów 12/3", who: ["marta"] },
+  { d: 3, from: 11, to: 13, kind: "Umowa przedwstępna", place: "Żoliborz 2/5", who: ["jan"] },
+  { d: 4, from: 9.5, to: 10.5, kind: "Spotkanie", place: "Wola 7/12", who: ["pawel"] },
+];
+
+const KINDS = ["Wydarzenie", "Prezentacja", "Spotkanie", "Podpisanie", "Zadanie"];
+
+// The event's card (EventCalendar's floating card): the kind, the title, the day and hours, the rows to fill
+function EventCard() {
+  const flags = useFlags();
+  if (!flags("card")) return null;
+  const kind = flags("kind") ? "Prezentacja" : "Wydarzenie";
+  const end = flags("hour") ? 13 : 12.5;
+  return (
+    <div className="ft-lcard" style={{ left: 160, top: 96, width: 304 }}>
+      <p className="ft-c" style={{ gap: 2, flexWrap: "wrap" }}>
+        {KINDS.map((k) => (
+          <span
+            key={k}
+            className="ft-ltab"
+            data-on={k === kind ? "1" : undefined}
+            data-pt={`type-${k}`}
+          >
+            {k}
+          </span>
+        ))}
+      </p>
+      <p
+        className="ft-faint"
+        style={{ marginTop: 10, fontSize: 16, lineHeight: "22px", fontWeight: 600 }}
+      >
+        <Swap v={kind} />
+      </p>
+      <p className="ft-c ft-mut" style={{ gap: 8, marginTop: 8 }}>
+        <Ic n="calendar" s={14} />
+        poniedziałek, 30 listopada
+      </p>
+      <p className="ft-c ft-mut" style={{ gap: 8, marginTop: 6, position: "relative" }}>
+        <Ic n="clock" s={14} />
+        {hh(12)} →{" "}
+        <span className="ft-ltime" data-pt="end">
+          <Swap v={hh(end)} />
+        </span>
+        <span className="ft-faint">
+          <Swap v={flags("hour") ? "1 godz." : "30 min"} room={["30 min", "1 godz."]} />
+        </span>
+        <Pop open={flags("ends")} w={120} top="calc(100% + 4px)" left={64}>
+          {[12.75, 13, 13.25, 13.5].map((h) => (
+            <Opt key={h} pt={`end-${h}`} on={h === end}>
+              {`${Math.floor(h)}:${String((h % 1) * 60).padStart(2, "0")}`}
+            </Opt>
+          ))}
+        </Pop>
+      </p>
+      {[
+        ["users", "Dodaj osoby"],
+        ["user", "Dodaj klienta"],
+      ].map(([icon, label]) => (
+        <p key={label} className="ft-c ft-faint" style={{ gap: 8, marginTop: 6 }}>
+          <Ic n={icon as "users"} s={14} />
+          {label}
+        </p>
+      ))}
+      <p className="ft-c" style={{ gap: 8, marginTop: 6, position: "relative" }}>
+        <Ic n="rail-flips" s={14} className={flags("flat") ? "ft-mut" : "ft-faint"} />
+        {flags("flat") ? (
+          <Swap v="flat">
+            <Pill t="brand">Żoliborz 2/5</Pill>
+          </Swap>
+        ) : (
+          <span className="ft-faint" data-pt="add-flips">
+            Dodaj flipy
+          </span>
+        )}
+        <Pop open={flags("flips")} w={190} left={22} up>
+          <span className="ft-lmh">Flipy</span>
+          {["Mokotów 12/3", "Żoliborz 2/5", "Wola 7/12", "Ochota 4/8"].map((flip) => (
+            <Opt key={flip} pt={`flip-${flip}`}>
+              <Ic n="rail-flips" s={14} className="ft-mut" />
+              {flip}
+            </Opt>
+          ))}
+        </Pop>
+      </p>
+      <p className="ft-c ft-faint" style={{ gap: 8, marginTop: 6 }}>
+        <Ic n="map-pin" s={14} />
+        Dodaj miejsce
+      </p>
+      <p className="ft-c" style={{ justifyContent: "space-between", marginTop: 12 }}>
+        <span className="ft-btn-a" data-k="s" style={{ height: 28 }}>
+          <Ic n="users" s={13} />
+          Wszyscy
+        </span>
+        <span
+          className="ft-btn-a"
+          data-pt="save"
+          style={{ height: 28, ...(flags("flat") ? {} : { opacity: 0.4 }) }}
+        >
+          <Busy on={flags("saving")} s={12}>
+            Zapisz
+            <span style={{ opacity: 0.6, fontWeight: 500 }}>⌘↵</span>
+          </Busy>
+        </span>
+      </p>
+    </div>
+  );
+}
+
 const TASKS: [number, string][] = [
   [1, "Odbiór elektryki"],
   [3, "Pomiar okien"],
@@ -91,9 +239,15 @@ function CalendarBar({ view, period }: { view: "Tydzień" | "Miesiąc" | "Lista"
     <div className="ft-bar" style={{ paddingTop: 12, paddingBottom: 12 }}>
       <b className="ft-ph">Kalendarz</b>
       <Chip>Dziś</Chip>
-      <Ic n="chevron-left" s={16} className="ft-mut" />
-      <Ic n="chevron-right" s={16} className="ft-mut" />
-      <b style={{ fontSize: 14 }}>{period}</b>
+      <span data-pt="prev" style={{ display: "inline-flex" }}>
+        <Ic n="chevron-left" s={16} className="ft-mut" />
+      </span>
+      <span data-pt="next" style={{ display: "inline-flex" }}>
+        <Ic n="chevron-right" s={16} className="ft-mut" />
+      </span>
+      <b style={{ fontSize: 14 }}>
+        <Swap v={period} />
+      </b>
       <span className="ft-bar-r">
         <Views
           items={[
@@ -113,22 +267,44 @@ function CalendarBar({ view, period }: { view: "Tydzień" | "Miesiąc" | "Lista"
 }
 
 // Tydzień: the whole-day row of tasks, then the hours with the week's events
+function Event({ e }: { e: Ev }) {
+  return (
+    <>
+      <b>{e.kind}</b>
+      <span>{hh(e.from)}</span>
+      <span>{e.place}</span>
+      {e.to - e.from > 1 ? <Faces list={e.who} s={16} /> : null}
+    </>
+  );
+}
+
+const place = (e: Ev) =>
+  ({
+    "--c": COLOR[e.kind],
+    top: (e.from - 9) * ROW + 2,
+    height: (e.to - e.from) * ROW - 4,
+  }) as CSSProperties;
+
 function WeekGrid({ only = 7 }: { only?: number }) {
   const cols = `46px repeat(${only}, minmax(0,1fr))`;
+  const story = useInStory();
+  const flags = useFlags();
+  const next = flags("next");
+  const events = next ? NEXT : EVENTS;
   return (
     <div className="ft-wk" style={{ "--cols": cols, "--row": `${ROW}px` } as CSSProperties}>
       <div className="ft-wk-h">
         <span />
         {WEEK.slice(0, only).map(([name, n], i) => (
-          <span key={name} data-on={i === 0 ? "1" : undefined}>
-            {name} <b>{n}</b>
+          <span key={name} data-on={i === 0 && !next ? "1" : undefined}>
+            {name} <b>{next ? (n === 30 ? 7 : n + 7) : n}</b>
           </span>
         ))}
       </div>
       <div className="ft-wk-a">
         <span className="ft-faint">cały dzień</span>
         {WEEK.slice(0, only).map(([name], i) => {
-          const task = TASKS.find(([d]) => d === i);
+          const task = next ? undefined : TASKS.find(([d]) => d === i);
           return (
             <span key={name}>
               {task ? (
@@ -141,47 +317,83 @@ function WeekGrid({ only = 7 }: { only?: number }) {
           );
         })}
       </div>
-      <div className="ft-wk-b" style={{ height: HOURS.length * ROW }}>
-        <div className="ft-wk-t">
-          {HOURS.map((h) => (
-            <span key={h} style={{ height: ROW }}>
-              {h}:00
-            </span>
-          ))}
-        </div>
-        {WEEK.slice(0, only).map(([name], i) => (
-          <div key={name} className="ft-wk-d">
-            {i === 0 ? <i className="ft-now" style={{ top: (11.4 - 9) * ROW }} /> : null}
-            {EVENTS.filter((e) => e.d === i).map((e) => (
-              <div
-                key={e.kind + e.from}
-                className="ft-ev"
-                style={
-                  {
-                    "--c": COLOR[e.kind],
-                    top: (e.from - 9) * ROW + 2,
-                    height: (e.to - e.from) * ROW - 4,
-                  } as CSSProperties
-                }
-              >
-                <b>{e.kind}</b>
-                <span>{hh(e.from)}</span>
-                <span>{e.place}</span>
-                {e.to - e.from > 1 ? <Faces list={e.who} s={16} /> : null}
-              </div>
+      <View k={next ? "next" : "this"}>
+        <div className="ft-wk-b" style={{ height: HOURS.length * ROW }}>
+          <div className="ft-wk-t">
+            {HOURS.map((h) => (
+              <span key={h} style={{ height: ROW }}>
+                {h}:00
+              </span>
             ))}
           </div>
-        ))}
-      </div>
+          {WEEK.slice(0, only).map(([name], i) => (
+            <div key={name} className="ft-wk-d">
+              {i === 0 && !next ? <i className="ft-now" style={{ top: (11.4 - 9) * ROW }} /> : null}
+              {events
+                .filter((e) => e.d === i)
+                .map((e) => (
+                  <div key={e.kind + e.from} className="ft-ev" style={place(e)}>
+                    <Event e={e} />
+                  </div>
+                ))}
+              {story && !next && i === BOOKED.d ? <Booked /> : null}
+            </div>
+          ))}
+        </div>
+      </View>
     </div>
   );
 }
 
+// The story's event in the grid: the empty half hour pressed, then the draft, half an hour of „Wydarzenie"
+// at first and an hour of the presentation once its end moves, and then the saved event
+function Booked() {
+  const flags = useFlags();
+  const kind = flags("kind") ? BOOKED.kind : "Wydarzenie";
+  const hour = flags("hour");
+  return (
+    <>
+      <i
+        data-pt="slot"
+        style={{
+          position: "absolute",
+          left: 3,
+          right: 3,
+          top: (BOOKED.from - 9) * ROW + 2,
+          height: ROW / 2 - 4,
+        }}
+      />
+      {flags("draft") ? (
+        <div
+          className={"ft-ev ft-lin" + (flags("saved") ? "" : " ft-ldraft")}
+          style={
+            {
+              "--c": kind === "Wydarzenie" ? "#71717a" : COLOR[BOOKED.kind],
+              top: (BOOKED.from - 9) * ROW + 2,
+              height: (hour ? ROW : ROW / 2) - 4,
+              transition: "height .3s cubic-bezier(.22,1,.36,1)",
+            } as CSSProperties
+          }
+        >
+          <b>
+            <Swap v={kind} />
+          </b>
+          {hour ? <span>{hh(BOOKED.from)}</span> : null}
+          {hour && flags("flat") ? <span>{BOOKED.place}</span> : null}
+        </div>
+      ) : null}
+    </>
+  );
+}
+
 function WeekWindow({ top = true, tab }: { top?: boolean; tab?: boolean }) {
+  const story = useInStory();
+  const flags = useFlags();
   return (
     <App top={top} tab={tab ? "calendar" : undefined} row={tab ? "team" : undefined}>
-      <CalendarBar view="Tydzień" period="30 lis - 6 gru" />
+      <CalendarBar view="Tydzień" period={flags("next") ? "7 - 13 gru" : "30 lis - 6 gru"} />
       <WeekGrid />
+      {story ? <EventCard /> : null}
     </App>
   );
 }
@@ -854,6 +1066,7 @@ export function CalendarPage() {
         height={560}
         title="Każdy termin flipa w jednym kalendarzu."
         sub="Prezentacje, spotkania i akty notarialne planujesz obok terminów zadań. Wydarzenie przypinasz do nieruchomości, inwestycji albo klienta."
+        story={STORY}
       >
         <WeekWindow />
       </Hero>
