@@ -363,8 +363,10 @@ export function Security() {
       <div className="ft-w">
         <div className="ft-secu" data-rv="1">
           <h2>
-            Bezpieczeństwo
-            <span>na każdym kroku</span>
+            <span className="hfade">
+              Bezpieczeństwo
+              <span>na każdym kroku</span>
+            </span>
           </h2>
           <ul className="ft-secu-g">
             {/* the names stand under the tiles on a wide screen and inside them on a narrow one */}

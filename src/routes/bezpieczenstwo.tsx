@@ -1128,7 +1128,7 @@ function SecurityPage() {
       <section className="sxcta">
         <div className="w">
           <h2>
-            Masz pytania o bezpieczeństwo <span>lub zgodność?</span>
+            <span className="hfade">Masz pytania o bezpieczeństwo lub zgodność?</span>
           </h2>
           <p>
             Bezpieczeństwo danych naszych klientów to dla Estats absolutny priorytet. Jeśli chcesz

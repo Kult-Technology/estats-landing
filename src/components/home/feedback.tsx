@@ -99,7 +99,7 @@ export function Feedback() {
           <div className="hc" data-rv="1">
             <span className="eb">Rozwijany z użytkownikami</span>
             <h3>
-              Twoje pomysły <span className="g">trafiają do Estats</span>
+              <span className="hfade">Twoje pomysły trafiają do Estats</span>
             </h3>
             <p>
               Zgłaszaj pomysły, głosuj na kolejne funkcjonalności i śledź ważne zmiany w Estats.
@@ -150,7 +150,7 @@ export function Feedback() {
           <div className="hc" data-rv="2">
             <span className="eb">Centrum pomocy</span>
             <h3>
-              Pomoc <span className="g">na każdym kroku</span>
+              <span className="hfade">Pomoc na każdym kroku</span>
             </h3>
             <p>
               Wdrożenie na start, filmy i artykuły krok po kroku oraz kontakt z zespołem Estats.

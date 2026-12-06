@@ -40,7 +40,7 @@ export function Features() {
           {/* What every reader gains, flipper, investor or agency alike; "zarabiać na nieruchomościach" is a
               phrase people search for */}
           <h2 className="h2" data-rv="1">
-            Zarabiaj więcej <span className="g">na nieruchomościach</span>
+            <span className="hfade">Zarabiaj więcej na nieruchomościach</span>
           </h2>
           <p className="sub" data-rv="2">
             {nb(

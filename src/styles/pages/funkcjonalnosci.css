@@ -103,7 +103,7 @@
 /* ---------- security ---------- */
 .ft-secu{display:grid;grid-template-columns:420px 1fr;max-width:1080px;margin:0 auto}
 .ft-secu h2{padding-top:13px;font-size:34px;line-height:40.8px;font-weight:650;letter-spacing:-1.6px;color:#202020}
-.ft-secu h2 span{display:block;color:#838383}
+.ft-secu h2 .hfade span{display:block}
 .ft-secu-g{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;justify-self:end;width:100%;max-width:604px;background:var(--line)}
 .ft-secu-g li{display:flex;align-items:center;justify-content:center;height:154px;border-radius:0 0 12px 12px;background:#fff;color:#202020}
 .ft-secu-g li span{display:none;font-family:var(--mono);font-size:14px;line-height:18px;font-weight:500;text-transform:uppercase;color:#838383}

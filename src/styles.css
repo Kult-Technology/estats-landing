@@ -40,7 +40,13 @@ a{color:#005ecc;text-decoration:none}
 
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .h2{margin:0;font-size:48px;line-height:60px;letter-spacing:-1.68px;font-weight:650;color:#202020;text-wrap:balance}
-.g{color:#7c7c7c}
+/* A heading's fade, as ClickUp draws its section titles and FAQ (clickup.com, measured 2026-12-06): one gradient
+   over the whole heading, the type's own colour at the left fading to grey towards the right, where a second
+   colour on the last words used to be. The heading's words go in <span class="hfade">. The span hugs the text, so
+   the fade runs across the words whatever the heading's width or alignment, and it reaches past the line box so
+   accents and descenders (Ś, ę, j) keep their colour. A dark page sets --hfade-a and --hfade-b, its white and grey. */
+.hfade{display:inline-block;vertical-align:top;padding:.08em .08em .22em;margin:-.08em -.08em -.22em;background:linear-gradient(98deg,var(--hfade-a,#202020) 43.06%,var(--hfade-b,#8f8f8f) 91.81%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@media (forced-colors:active){.hfade{background:none;-webkit-text-fill-color:currentColor}}
 .sub{margin:0;font-size:18px;line-height:24px;letter-spacing:-.36px;font-weight:500;color:#707070;text-wrap:pretty}
 .eb{font-family:"Sometype Mono",ui-monospace,Menlo,Monaco,monospace;font-size:14px;line-height:18px;font-weight:500;text-transform:uppercase;color:#005ecc}
 .eb-g{color:#707070}

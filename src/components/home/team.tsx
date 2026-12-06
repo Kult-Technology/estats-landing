@@ -24,7 +24,7 @@ export function Team() {
         }}
       >
         <h2 className="h76" data-rv="1">
-          Flipuj w zespole. <span className="g">Skaluj bez chaosu.</span>
+          <span className="hfade">Flipuj w zespole. Skaluj bez chaosu.</span>
         </h2>
         <p className="sub" data-rv="2" style={{ maxWidth: "650px" }}>
           {nb(

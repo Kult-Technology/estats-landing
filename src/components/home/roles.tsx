@@ -39,7 +39,6 @@ const glyph = (...paths: string[]) => (
 
 type Panel = {
   title: string;
-  grey: string;
   text: string;
   // The tools the audience leaves behind, drawn with their logos as ClickUp's "Replaces" row
   replaces: { name: string; logo: string }[];
@@ -52,8 +51,7 @@ type Panel = {
 // "Przyjmij", an investor sees flips from every workspace that funds them, Agencja counts commissions
 const PANELS: Panel[] = [
   {
-    title: "Każdy flip",
-    grey: "z większym zyskiem",
+    title: "Każdy flip z większym zyskiem",
     text: "Widzisz, gdzie remont zjada marżę, zanim będzie za późno. Prognoza zysku zmienia się z każdym kosztem.",
     replaces: [
       { name: "Excel", logo: "excel" },
@@ -102,8 +100,7 @@ const PANELS: Panel[] = [
     img: "flipy",
   },
   {
-    title: "Wiesz, ile zarabiają",
-    grey: "Twoje pieniądze",
+    title: "Wiesz, ile zarabiają Twoje pieniądze",
     text: "Wszystkie flipy, które finansujesz, masz w jednym miejscu. Zysk, wypłaty i postęp remontu sprawdzasz bez dzwonienia do flippera.",
     replaces: [
       { name: "Excel", logo: "excel" },
@@ -140,8 +137,7 @@ const PANELS: Panel[] = [
     img: "inwestor",
   },
   {
-    title: "Więcej transakcji",
-    grey: "z tym samym zespołem",
+    title: "Więcej transakcji z tym samym zespołem",
     text: "Żaden klient i żaden termin aktu nie umyka. Prowizje liczą się same, a Ty widzisz, kto sprzedaje najwięcej.",
     replaces: [
       { name: "Excel", logo: "excel" },
@@ -312,7 +308,7 @@ export function Roles() {
                 }}
               >
                 <h3 className="rpt">
-                  {nb(panel.title)} <span className="g">{nb(panel.grey)}</span>
+                  <span className="hfade">{nb(panel.title)}</span>
                 </h3>
                 <p className="rpp">{nb(panel.text)}</p>
                 <div className="rep">
@@ -354,7 +350,7 @@ export function Roles() {
             >
               <span className="tag">Wkrótce</span>
               <h3 className="rpt">
-                Estats Deweloper, <span className="g">lokal po lokalu</span>
+                <span className="hfade">Estats Deweloper, lokal po lokalu</span>
               </h3>
               <p className="rpp">
                 Wkrótce udostępnimy Estats deweloperom i&nbsp;firmom, które wykańczają wiele lokali

@@ -16,7 +16,7 @@ export function Pricing() {
         >
           <div style={{ display: "flex", flexDirection: "column", gap: "12px", maxWidth: "760px" }}>
             <h2 className="h2" data-rv="1">
-              Zacznij za darmo. <span className="g">Rośnij we własnym tempie.</span>
+              <span className="hfade">Zacznij za darmo. Rośnij we własnym tempie.</span>
             </h2>
             <p className="sub" data-rv="2">
               Plan darmowy nie ma limitu czasu. Plan płatny wybierzesz, gdy Twój zespół urośnie.

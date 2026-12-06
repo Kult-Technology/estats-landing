@@ -53,7 +53,9 @@ export function Hero() {
     <section className="fy-hero" ref={ref}>
       <div className="fy-w">
         <h1 className="fy-h1">
-          Flipy nieruchomości.<span>Cały flip w&nbsp;jednej aplikacji.</span>
+          <span className="hfade">
+            Flipy nieruchomości.<span>Cały flip w&nbsp;jednej aplikacji.</span>
+          </span>
         </h1>
         <p className="fy-lede">
           Zarządzanie flipami nieruchomości od&nbsp;zakupu po&nbsp;sprzedaż.

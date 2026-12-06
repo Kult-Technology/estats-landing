@@ -33,7 +33,7 @@ function VsTrelloPage() {
             <div>
               <span className="vse">Estats vs. Trello</span>
               <h1>
-                Trello przesuwa karty. <span>Estats dopina flipy.</span>
+                <span className="hfade">Trello przesuwa karty. Estats dopina flipy.</span>
               </h1>
               <p className="vsp">
                 Tablica dobrze pokazuje zadania. Flip to także budżet, finansowanie, sprzedaż i
@@ -177,7 +177,7 @@ function VsTrelloPage() {
           <div className="vsw">
             <span className="vse">Flip to więcej niż zadania</span>
             <h2>
-              Zadania to dopiero <span>początek flipa</span>
+              <span className="hfade">Zadania to dopiero początek flipa</span>
             </h2>
             <div className="vsfr">
               <div>
@@ -404,7 +404,7 @@ function VsTrelloPage() {
           <div className="vsw">
             <span className="vse">Porównanie</span>
             <h2>
-              Estats daje flipperom <span>więcej niż tablica</span>
+              <span className="hfade">Estats daje flipperom więcej niż tablica</span>
             </h2>
             <div className="vstw">
               <table className="vst">
@@ -681,7 +681,7 @@ function VsTrelloPage() {
         <section className="vscta">
           <div className="vsw">
             <h2>
-              Wszystko, czego potrzebuje flip. <span>Nie tylko zadania.</span>
+              <span className="hfade">Wszystko, czego potrzebuje flip. Nie tylko zadania.</span>
             </h2>
             <p className="vsp">
               Wpuszczamy kolejne osoby do zamkniętych testów.

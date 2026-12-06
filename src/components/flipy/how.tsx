@@ -260,7 +260,9 @@ export function How() {
           <div className="fy-head" data-rv="1">
             <p className="fy-label">Jak to działa</p>
             <h2 className="fy-h2 fy-h2-how">
-              Od zakupu do podziału zysku. <em>Każdy flip w&nbsp;jednym miejscu.</em>
+              <span className="hfade">
+                Od zakupu do podziału zysku. Każdy flip w&nbsp;jednym miejscu.
+              </span>
             </h2>
           </div>
           <div className="fy-acc" ref={listRef} data-rv="1">

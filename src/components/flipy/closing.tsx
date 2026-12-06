@@ -534,7 +534,7 @@ export function Faq() {
         <div className="fy-head fy-center" data-rv="1">
           <p className="fy-label">FAQ</p>
           <h2 className="fy-h2">
-            Często zadawane <span>pytania</span>
+            <span className="hfade">Często zadawane pytania</span>
           </h2>
         </div>
         <div className="fy-qs" data-rv="1">

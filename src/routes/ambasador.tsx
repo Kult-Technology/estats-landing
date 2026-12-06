@@ -150,7 +150,7 @@ function Hero() {
       <div className="w amhw">
         <div className="amht">
           <h1 className="amh1">
-            Polecaj Estats. <span className="g">Zarabiaj na poleceniach.</span>
+            <span className="hfade">Polecaj Estats. Zarabiaj na poleceniach.</span>
           </h1>
           <p className="amhs">
             Udostępniaj swój link flipperom, inwestorom i&nbsp;klientom. Za każde konto założone
@@ -263,7 +263,7 @@ function Terms() {
         <div className="amhd" data-rv="1">
           <span className="eb">Wynagrodzenie</span>
           <h2 className="h2">
-            Bez skomplikowanych warunków. <span className="g">Liczy się założone konto.</span>
+            <span className="hfade">Bez skomplikowanych warunków. Liczy się założone konto.</span>
           </h2>
           <p className="sub">
             Konta założone z&nbsp;Twojego linku są przypisane do Ciebie. Każdą prowizję i&nbsp;każdy
@@ -300,7 +300,7 @@ function Steps() {
         <div className="amhd" data-rv="1">
           <span className="eb">Jak to działa</span>
           <h2 className="h2">
-            Od rejestracji do przelewu. <span className="g">W&nbsp;trzech krokach.</span>
+            <span className="hfade">Od rejestracji do przelewu. W&nbsp;trzech krokach.</span>
           </h2>
         </div>
         <div className="amj3">
@@ -537,7 +537,9 @@ function AppPreview() {
         <div className="amhd" data-rv="1">
           <span className="eb">Estats Ambassador</span>
           <h2 className="h2">
-            Wszystko w&nbsp;jednym miejscu. <span className="g">Linki, konta i&nbsp;przelewy.</span>
+            <span className="hfade">
+              Wszystko w&nbsp;jednym miejscu. Linki, konta i&nbsp;przelewy.
+            </span>
           </h2>
           <p className="sub">
             Na ambassador.estats.pl masz swoje linki, konta z nich założone i status każdej prowizji
@@ -843,7 +845,9 @@ function Audiences() {
         <div className="amhd" data-rv="1">
           <span className="eb">Dla kogo</span>
           <h2 className="h2">
-            Rozmawiasz z&nbsp;flipperami? <span className="g">Ten program jest dla Ciebie.</span>
+            <span className="hfade">
+              Rozmawiasz z&nbsp;flipperami? Ten program jest dla Ciebie.
+            </span>
           </h2>
           <p className="sub">
             Szkolisz, flipujesz albo obsługujesz flipy - polecasz Estats tam, gdzie już rozmawiasz o
@@ -1017,7 +1021,7 @@ function Guidelines() {
         <div className="amhd" data-rv="1">
           <span className="eb">Zasady polecania</span>
           <h2 className="h2">
-            Polecaj uczciwie. <span className="g">Wtedy to działa.</span>
+            <span className="hfade">Polecaj uczciwie. Wtedy to działa.</span>
           </h2>
         </div>
         <div className="amz2">
@@ -1198,7 +1202,7 @@ function Application() {
           <div className="amgl">
             <span className="eb">Zgłoszenie</span>
             <h2 className="h2">
-              Chcesz polecać Estats? <span className="g">Zgłoś się.</span>
+              <span className="hfade">Chcesz polecać Estats? Zgłoś się.</span>
             </h2>
             <p className="sub">
               Do programu dołącza się z&nbsp;zaproszenia. Przeczytamy zgłoszenie i&nbsp;odpowiemy

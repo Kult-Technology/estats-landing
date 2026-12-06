@@ -82,7 +82,7 @@ export function Live() {
     <section className="fy-sec fy-live">
       <div className="fy-w" ref={ref}>
         <h2 className="fy-h2" data-rv="1">
-          Koszty trafiają do budżetu. <em>Zysk liczy się sam.</em>
+          <span className="hfade">Koszty trafiają do budżetu. Zysk liczy się sam.</span>
         </h2>
         <div className="fy-live-bar" data-rv="1">
           <div className="fy-utabs" ref={tabsRef} role="tablist" aria-label="Co się zmienia">

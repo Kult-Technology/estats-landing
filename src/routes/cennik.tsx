@@ -64,7 +64,7 @@ function PricingPage() {
           <div className="w">
             <span className="eb">Cennik</span>
             <h1>
-              Zacznij za darmo. <span className="g">Rośnij we własnym tempie.</span>
+              <span className="hfade">Zacznij za darmo. Rośnij we własnym tempie.</span>
             </h1>
             <p className="censub">
               Plan darmowy nie ma limitu czasu. Plan płatny wybierzesz, gdy będziesz potrzebować

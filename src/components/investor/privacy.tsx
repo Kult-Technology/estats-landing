@@ -32,10 +32,9 @@ export function Privacy() {
         <SectionHead
           label="Bezpieczeństwo"
           title={
-            <>
-              Twoich kwot <u>nie&nbsp;widzi</u>
-              <span> żaden inny inwestor</span>
-            </>
+            <span className="hfade">
+              Twoich kwot <u>nie&nbsp;widzi</u> żaden inny inwestor
+            </span>
           }
         />
         <div className="iw-sc" ref={ref} data-rv="1">

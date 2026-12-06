@@ -41,7 +41,7 @@ export function MobileApp() {
             {/* For every audience at once: the flipper's renovations, the investor's payouts and the
                 agency's reservations */}
             <h3 className="rpt">
-              Twój biznes w&nbsp;kieszeni. <span className="g">Aplikacja już wkrótce.</span>
+              <span className="hfade">Twój biznes w&nbsp;kieszeni. Aplikacja już wkrótce.</span>
             </h3>
             <p className="rpp">
               {nb(

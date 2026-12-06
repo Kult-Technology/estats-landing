@@ -10,7 +10,7 @@ export function Numbers() {
         <div className="imh" data-rv="1">
           <div className="imt">
             <h2 className="h2">
-              To jak dodatkowy pracownik <span className="g">przy każdym flipie</span>
+              <span className="hfade">To jak dodatkowy pracownik przy każdym flipie</span>
             </h2>
             <p className="sub">
               Zespoły flipperów prowadzą w Estats ponad 200 flipów: zakup, remont, sprzedaż i

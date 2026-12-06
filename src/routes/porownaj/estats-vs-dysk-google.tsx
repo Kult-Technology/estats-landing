@@ -40,7 +40,9 @@ function VsDrivePage() {
             <div>
               <span className="vse">Estats vs. Dysk Google</span>
               <h1>
-                Dysk przechowuje pliki. <span>Estats wie, do którego flipa należą.</span>
+                <span className="hfade">
+                  Dysk przechowuje pliki. Estats wie, do którego flipa należą.
+                </span>
               </h1>
               <p className="vsp">
                 Umowy, faktury i zdjęcia z remontu trafiają do flipa, w którym powstały - z dostępem
@@ -293,7 +295,7 @@ function VsDrivePage() {
           <div className="vsw">
             <span className="vse">Porównanie</span>
             <h2>
-              Co potrafi Estats, <span>czego nie zrobi sam dysk</span>
+              <span className="hfade">Co potrafi Estats, czego nie zrobi sam dysk</span>
             </h2>
             <div className="vstw">
               <table className="vst">
@@ -544,7 +546,7 @@ function VsDrivePage() {
         <section className="vscta">
           <div className="vsw">
             <h2>
-              Dokumenty flipa <span>tam, gdzie reszta flipa.</span>
+              <span className="hfade">Dokumenty flipa tam, gdzie reszta flipa.</span>
             </h2>
             <p className="vsp">
               Wpuszczamy kolejne osoby do zamkniętych testów.

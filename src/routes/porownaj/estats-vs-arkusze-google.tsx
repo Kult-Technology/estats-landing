@@ -33,7 +33,7 @@ function VsSheetsPage() {
             <div>
               <span className="vse">Estats vs. Arkusze Google</span>
               <h1>
-                Arkusz liczy komórki. <span>Estats prowadzi flipy.</span>
+                <span className="hfade">Arkusz liczy komórki. Estats prowadzi flipy.</span>
               </h1>
               <p className="vsp">
                 Alternatywa dla arkuszy przy flipach: etapy, budżet, finansowanie, sprzedaż i widok
@@ -186,7 +186,7 @@ function VsSheetsPage() {
           <div className="vsw">
             <span className="vse">Zobacz różnicę</span>
             <h2>
-              Estats i Arkusze Google <span>w szczegółach</span>
+              <span className="hfade">Estats i Arkusze Google w szczegółach</span>
             </h2>
             <p className="vsp">
               Co każde narzędzie robi samo, a co trzeba w nim zbudować i pilnować ręcznie.
@@ -895,7 +895,7 @@ function VsSheetsPage() {
         <section className="vscta">
           <div className="vsw">
             <h2>
-              Zamień arkusz na aplikację, <span>która zna Twoje flipy.</span>
+              <span className="hfade">Zamień arkusz na aplikację, która zna Twoje flipy.</span>
             </h2>
             <p className="vsp">
               Wpuszczamy kolejne osoby do zamkniętych testów.

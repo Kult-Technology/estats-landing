@@ -556,11 +556,7 @@ export function Questions() {
       <div className="iw-fr">
         <SectionHead
           label="Bez dopytywania"
-          title={
-            <>
-              Nie musisz pytać flippera. <span>Odpowiedź już masz.</span>
-            </>
-          }
+          title={<span className="hfade">Nie musisz pytać flippera. Odpowiedź już masz.</span>}
         />
         <p className="iw-tx iw-under" data-rv="1">
           Sześć pytań zwykle kierowanych do flippera. W&nbsp;aplikacji odpowiedź jest od razu.

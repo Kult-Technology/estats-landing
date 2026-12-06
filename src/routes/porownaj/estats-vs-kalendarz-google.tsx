@@ -33,7 +33,7 @@ function VsCalendarPage() {
             <div className="vshct">
               <span className="vse">Estats vs. Kalendarz Google</span>
               <h1>
-                Kalendarz zna datę. <span>Estats wie, co się za nią kryje.</span>
+                <span className="hfade">Kalendarz zna datę. Estats wie, co się za nią kryje.</span>
               </h1>
               <p className="vsp">
                 Akt, odbiór etapu, rata inwestora - w Estats termin jest połączony z flipem, kwotą i
@@ -147,7 +147,7 @@ function VsCalendarPage() {
           <div className="vsw">
             <span className="vse">Jedna data, pełny kontekst</span>
             <h2>
-              Ten sam termin. <span>Zupełnie inna wiedza.</span>
+              <span className="hfade">Ten sam termin. Zupełnie inna wiedza.</span>
             </h2>
             <p className="vsp">
               W kalendarzu wydarzenie ma tytuł i godzinę. W Estats wiadomo też, którego flipa
@@ -357,7 +357,7 @@ function VsCalendarPage() {
           <div className="vsw">
             <span className="vse">Porównanie</span>
             <h2>
-              Kalendarz flipów <span>kontra kalendarz ogólny</span>
+              <span className="hfade">Kalendarz flipów kontra kalendarz ogólny</span>
             </h2>
             <div className="vstw">
               <table className="vst">
@@ -553,7 +553,7 @@ function VsCalendarPage() {
         <section className="vscta">
           <div className="vsw">
             <h2>
-              Każdy termin flipa <span>z flipem w tle.</span>
+              <span className="hfade">Każdy termin flipa z flipem w tle.</span>
             </h2>
             <p className="vsp">
               Wpuszczamy kolejne osoby do zamkniętych testów.

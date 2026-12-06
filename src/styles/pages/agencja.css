@@ -36,12 +36,12 @@
 /* /agencja, built on ClickUp's Process Miner page (clickup.com/solutions/process-miner, measured 2026-11-25):
    black, framed in dashed lines, its pictures drawn in green and red, the button orange. Classes are prefixed
    ag. */
-.agm{--cu:cubic-bezier(.16,1,.3,1);--out:cubic-bezier(.215,.61,.355,1);--estd:cubic-bezier(.4,0,.2,1);--pop:cubic-bezier(.34,1.56,.64,1);--gr:#4be18c;--grb:#6ff2a5;--red:#ff5147;--amb:#eab24e;--dim:#8fa396;--viz:#020503;--line:#2f2f2f;--mono:"Sometype Mono",ui-monospace,Menlo,monospace;position:relative;background:#000;color:#eee;overflow:visible;overflow-x:clip;font-size:16px;line-height:22px}
+.agm{--hfade-a:#eee;--hfade-b:#7b7b7b;--cu:cubic-bezier(.16,1,.3,1);--out:cubic-bezier(.215,.61,.355,1);--estd:cubic-bezier(.4,0,.2,1);--pop:cubic-bezier(.34,1.56,.64,1);--gr:#4be18c;--grb:#6ff2a5;--red:#ff5147;--amb:#eab24e;--dim:#8fa396;--viz:#020503;--line:#2f2f2f;--mono:"Sometype Mono",ui-monospace,Menlo,monospace;position:relative;background:#000;color:#eee;overflow:visible;overflow-x:clip;font-size:16px;line-height:22px}
 :where(.agm) p,:where(.agm) ul,:where(.agm) ol{margin:0;padding:0;list-style:none}
 .agm h1,.agm h2,.agm h3{margin:0;font-family:"Plus Jakarta Sans",-apple-system,Roboto,Helvetica,Arial,sans-serif;color:#eee;text-wrap:balance}
 .agm h1{font-size:60px;line-height:66px;letter-spacing:-2.1px;font-weight:700}
 .agm h2{font-size:60px;line-height:66px;letter-spacing:-2.1px;font-weight:650}
-.agm h2 span{display:block;color:#7b7b7b}
+.agm h2 .hfade span{display:block}
 .agm h2 u{text-decoration:underline dotted;text-decoration-thickness:3px;text-underline-offset:.18em}
 .agm h3{font-size:34px;line-height:40.8px;letter-spacing:-1.6px;font-weight:650}
 .ag-w{position:relative;max-width:1280px;margin:0 auto;padding:0 32px}

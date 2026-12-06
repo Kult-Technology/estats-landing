@@ -115,10 +115,10 @@ export function Roles() {
         <SectionHead
           label="Role"
           title={
-            <>
+            <span className="hfade">
               Każdy w biurze <u>od razu</u> widzi
               <span>swoją część sprzedaży</span>
-            </>
+            </span>
           }
         />
         <div className="ag-bleed">

@@ -33,7 +33,9 @@ function VsWhatsAppPage() {
             <div>
               <span className="vse">Estats vs. WhatsApp</span>
               <h1>
-                Koniec z szukaniem w czacie. <span>Flip ma swoje miejsce w Estats.</span>
+                <span className="hfade">
+                  Koniec z szukaniem w czacie. Flip ma swoje miejsce w Estats.
+                </span>
               </h1>
               <p className="vsp">
                 WhatsApp zostaje do rozmów. Zdjęcia z remontu, koszty, terminy i ustalenia trafiają
@@ -137,7 +139,7 @@ function VsWhatsAppPage() {
         <section className="vss vsc">
           <div className="vsw">
             <h2>
-              Grupa na WhatsAppie <span>to nie system</span>
+              <span className="hfade">Grupa na WhatsAppie to nie system</span>
             </h2>
             <p className="vsp">Rozmowa jest szybka. Gorzej, gdy trzeba do niej wrócić.</p>
             <div className="vspn">
@@ -200,7 +202,7 @@ function VsWhatsAppPage() {
           <div className="vsw">
             <span className="vse">Rozmowa, poznaj flipa</span>
             <h2>
-              Czat do rozmów. <span>Estats do flipów.</span>
+              <span className="hfade">Czat do rozmów. Estats do flipów.</span>
             </h2>
             <p className="vsp">
               To, co ważne, przestaje być wiadomością i staje się częścią flipa.
@@ -383,7 +385,7 @@ function VsWhatsAppPage() {
           <div className="vsw">
             <span className="vse">Porównanie</span>
             <h2>
-              Flip i rozmowa <span>to dwie różne rzeczy</span>
+              <span className="hfade">Flip i rozmowa to dwie różne rzeczy</span>
             </h2>
             <p className="vsp">
               Estats nie zastępuje komunikatora. Zastępuje szukanie w nim informacji o flipie.
@@ -672,7 +674,7 @@ function VsWhatsAppPage() {
         <section className="vscta">
           <div className="vsw">
             <h2>
-              Rozmowy zostaw w czacie. <span>Flipy przenieś do Estats.</span>
+              <span className="hfade">Rozmowy zostaw w czacie. Flipy przenieś do Estats.</span>
             </h2>
             <p className="vsp">
               Wpuszczamy kolejne osoby do zamkniętych testów.

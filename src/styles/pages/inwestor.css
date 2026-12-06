@@ -38,7 +38,7 @@
    are prefixed iw. */
 @property --iw-a{syntax:"<angle>";inherits:false;initial-value:200deg}
 .iw{background-color:#000}
-.iwm{--cu:cubic-bezier(.16,1,.3,1);--out:cubic-bezier(.215,.61,.355,1);--estd:cubic-bezier(.4,0,.2,1);--pop:cubic-bezier(.34,1.56,.64,1);--gr:#42cc77;--grb:#93ecb7;--amb:#ffa64d;--line:#2a2a2a;--mono:"Sometype Mono",ui-monospace,Menlo,monospace;--disp:"Plus Jakarta Sans",-apple-system,Roboto,Helvetica,Arial,sans-serif;position:relative;background:#000;color:#eee;overflow:visible;overflow-x:clip;font-size:16px;line-height:22px}
+.iwm{--hfade-a:#eee;--hfade-b:#7b7b7b;--cu:cubic-bezier(.16,1,.3,1);--out:cubic-bezier(.215,.61,.355,1);--estd:cubic-bezier(.4,0,.2,1);--pop:cubic-bezier(.34,1.56,.64,1);--gr:#42cc77;--grb:#93ecb7;--amb:#ffa64d;--line:#2a2a2a;--mono:"Sometype Mono",ui-monospace,Menlo,monospace;--disp:"Plus Jakarta Sans",-apple-system,Roboto,Helvetica,Arial,sans-serif;position:relative;background:#000;color:#eee;overflow:visible;overflow-x:clip;font-size:16px;line-height:22px}
 :where(.iwm) p,:where(.iwm) ul,:where(.iwm) ol,:where(.iwm) h4{margin:0;padding:0;list-style:none}
 :where(.iwm) i,:where(.iwm) em{font-style:normal}
 .iwm h1,.iwm h2,.iwm h3{margin:0;font-family:var(--disp);color:#eee;text-wrap:balance}
@@ -46,7 +46,6 @@
 .iwm h1 span{display:block}
 .iwm h1 em,.iwm h2 em{font-style:italic}
 .iwm h2{font-size:48px;line-height:55.2px;letter-spacing:-1.68px;font-weight:700}
-.iwm h2 span{color:#7b7b7b}
 .iwm h2 u{text-decoration:underline dotted;text-decoration-thickness:3px;text-underline-offset:.16em}
 .iw-w{position:relative;max-width:1120px;margin:0 auto;padding:0 20px}
 .iw-sec{position:relative;border-top:1px solid var(--line)}
